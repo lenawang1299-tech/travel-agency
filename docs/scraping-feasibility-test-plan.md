@@ -13,6 +13,22 @@ The answer per site is one of **Green** (works reliably), **Amber** (works with 
 
 This plan is honest about the risk: most large travel sites (Google Flights, Skyscanner, Kayak, Expedia, major airlines, Ryanair) invest heavily in bot detection and many forbid automated access in their terms. We expect a large share of Red results. The test is designed so that a Red result is still useful data, and so that we find out cheaply, before the expensive build.
 
+### What scraping must achieve (Lena's goals, 2026-11-30)
+
+Each source is scored against these seven goals, and the final report shows which goals have at least one Green source.
+
+| Goal | Description |
+|---|---|
+| S1 | Compare booking prices: check supported airlines and ticket websites for the same itinerary |
+| S2 | Explore cheaper combinations: prices across alternative departure airports, arrival cities, dates, and connections |
+| S3 | Find airline promotions: sale routes, travel dates, booking deadlines, discount codes, and conditions |
+| S4 | Identify unusually low fares: compare new prices with previous observations and the target price |
+| S5 | Monitor a user's trip: repeat selected searches on a schedule after the user enables tracking |
+| S6 | Collect the details behind the price: baggage, taxes, mandatory fees, connection times, ticket conditions, where available |
+| S7 | Verify deals before alerting: revisit shortlisted offers to check the fare is still available |
+
+No single tool is expected to cover all seven. The working hypothesis is APIs (Duffel, SerpApi) for S1, S2, S5, S7; page crawlers (Firecrawl, Crawl4AI) for S3; Duffel plus targeted Playwright for S6; and our own price history for S4.
+
 ## 2. Ground rules
 
 1. **No spending without Lena's approval.** Stages 0 to 2 are designed to cost $0. Any paid API credit, proxy service, or LLM browsing budget is requested first with an exact cap (Section 11).
@@ -239,7 +255,7 @@ One row per attempt in `tracking/scraping-test-results.csv`:
 
 Critical fields (zero tolerance): dates, airports, price, currency, passengers, baggage coverage status.
 
-Also reported per source: highest method needed, cost per successful search, median latency, extractor build effort, supported query types (one-way, return, multi-city, baggage, rail).
+Also reported per source: which of goals S1 to S7 it supports, highest method needed, cost per successful search, median latency, extractor build effort, supported query types (one-way, return, multi-city, baggage, rail).
 
 ## 10. Go / no-go decision
 

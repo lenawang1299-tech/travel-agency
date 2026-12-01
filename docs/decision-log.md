@@ -13,6 +13,7 @@ Status values: **Decided** (Lena has confirmed), **Recommended** (Claude's propo
 | D3 | 2026-11-30 | Run a scraping feasibility test before building the portal. The build starts only if the test passes. | Web scraping is the biggest risk to the product; Lena wants it proven first, on as many sites as practical. | Decided |
 | D4 | 2026-11-30 | No scraping at scale and no spending until Lena approves. | Standing rule in the product plan (Section 14, item 8) and the test plan (Section 2). | Decided |
 | D5 | 2026-11-30 | Keep a decision log in the repo. | Lena asked for one. | Decided |
+| D6 | 2026-11-30 | Scraping must serve seven goals: compare booking prices, explore cheaper combinations, find promotions, identify unusually low fares, monitor a user's trip, collect the details behind the price, and verify deals before alerting. | Lena's statement of what she wants from scraping. Each source in the test is scored against them (test plan, Section 1). | Decided |
 
 ## Facts that changed the plan
 
