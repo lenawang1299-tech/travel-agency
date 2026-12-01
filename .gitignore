@@ -5,3 +5,5 @@ __pycache__/
 # some sites do not allow redistribution.
 evidence/
 .venv/
+# Price service local database (cache, tracked trips, events)
+*.db
