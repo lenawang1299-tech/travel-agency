@@ -10,6 +10,7 @@ Building starts only after we confirm we can reliably get real prices from at le
 
 - Plan: [docs/scraping-feasibility-test-plan.md](docs/scraping-feasibility-test-plan.md)
 - Decision log: [docs/decision-log.md](docs/decision-log.md)
+- Test harness: [feasibility/](feasibility/README.md)
 - Per-source tracker: [tracking/scraping-test-tracker.csv](tracking/scraping-test-tracker.csv)
 - Per-attempt log: [tracking/scraping-test-results.csv](tracking/scraping-test-results.csv)
 
@@ -17,6 +18,7 @@ Building starts only after we confirm we can reliably get real prices from at le
 
 ### Feasibility test (before Phase 0/1)
 - [x] Test plan written
+- [x] Test harness built (offline tests pass; not yet run on real sites)
 - [ ] Owner decisions on budget, prohibited sites, residential runs, accounts (plan Section 13)
 - [ ] Stage 0: desk review of ToS, robots.txt, APIs for all sources
 - [ ] Stage 1: reachability probe (cloud and residential)

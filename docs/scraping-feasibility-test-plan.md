@@ -57,10 +57,10 @@ Difficulty is our **hypothesis before testing**, not a finding. The test replace
 | A2 | SerpApi Google Flights API | Paid, free tier | Structured Google Flights results; check field completeness, baggage, multi-city, cost per search, terms on reuse | Low |
 | A3 | Amadeus Enterprise | Contract only | Confirm whether any route exists for a class project. Expected: no | High |
 | A4 | Kiwi Tequila | Invitation only | Apply or confirm closed | High |
-| A5 | Travelpayouts / Aviasales Data API | Affiliate sign-up | Cached prices, not live quotes. Useful for leads and promotion detection, not verified totals | Low |
+| A5 | ~~Travelpayouts / Aviasales Data API~~ **Ruled out by Lena, 2026-11-30** | Affiliate sign-up | Cached prices, not live quotes. Useful for leads and promotion detection, not verified totals | Low |
 | A6 | Skyscanner Partners API | Approval required | Apply; record response | Medium |
 | A7 | Ignav and other newer flight APIs | Self-serve | Real inventory or resold scraping? Coverage, price, terms | Unknown |
-| A8 | Third-party scraper marketplaces (for example Apify flight actors) | Paid | Who carries the ToS risk, reliability, cost | Medium |
+| A8 | ~~Third-party scraper marketplaces (for example Apify flight actors)~~ **Ruled out by Lena, 2026-11-30** | Paid | Who carries the ToS risk, reliability, cost | Medium |
 
 ### B. Metasearch
 
@@ -165,7 +165,7 @@ Each site is tried from the cheapest, most deterministic method upward. We stop 
 | M2 | Hidden JSON endpoint the site's own frontend calls, discovered in browser DevTools | Fast and cheap, but may need session tokens; check ToS carefully |
 | M3 | Headless Playwright, one browser context, real page interaction | Proposal's default browser worker |
 | M3h | Headed Playwright or the same script run from a residential connection (Lena's computer) | Separates "blocked because datacenter IP" from "blocked everywhere" |
-| M4 | Stealth plugins or rotating residential proxies | **Opt-in only**, needs Lena's approval and cost cap; results reported separately and never counted toward GO without explicit sign-off |
+| M4 | Stealth plugins or rotating residential proxies | **Proxy networks are ruled out (Lena, 2026-11-30).** Stealth mode is not used unless Lena opts in; results reported separately and never counted toward GO without explicit sign-off |
 | M5 | AI browser agent (for example Browser Use with Claude) | For exploring layouts and repairing adapters, not routine monitoring. Track token cost per search |
 
 ### Open-source tools to compare
@@ -266,6 +266,8 @@ Also reported per source: which of goals S1 to S7 it supports, highest method ne
 4. The 72-hour soak meets the Phase 1 gate for those two sources.
 5. Projected cost per search, multiplied by the Plan Section 12 formula for a small pilot (for example 20 tracked trips, 6 checks a day), stays under a budget Lena accepts.
 
+**Combination rule (Lena, 2026-11-30).** The outcome is a recommended combination of tools, not limited to two, that together covers goals S1 to S7 with the lowest risk and best performance. The report lists, for each goal, the tool that serves it, and names any goal left uncovered. Conditions 1 to 5 above still decide whether live prices are reliable enough to build on.
+
 **GO-narrow (build a smaller prototype)** when only one Green source exists, or the second source is Amber. We build on the one source, cannot claim cross-provider comparison (Plan Phase 1), and keep looking for a second source in parallel.
 
 **NO-GO (rethink before building)** when no source is Green. Options then: pay for a commercial data API, narrow scope to promotion monitoring and leads (groups G and A5), or change the product's promise.
@@ -285,7 +287,7 @@ Also reported per source: which of goals S1 to S7 it supports, highest method ne
 | 4 72-hour soak | 3 days elapsed | $10 | Yes |
 | **Total** | **about 2 weeks** | **$50 ceiling** (matches Plan Phase 0) | |
 
-Residential proxies (M4) are **not** in this budget. If wanted, they are a separate request with its own cap.
+Proxy networks are ruled out and are not in this budget.
 
 Time is the larger cost: expect 1 to 4 hours of extractor work per site that gets past Stage 1, and repairs when sites change layout.
 

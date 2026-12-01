@@ -3,10 +3,10 @@ A1,Duffel,api,,,,,,,,,,,,,,,,,,
 A2,SerpApi Google Flights,api,,,,,,,,,,,,,,,,,,
 A3,Amadeus Enterprise,api,,,,,,,,,,,,,,,,,,
 A4,Kiwi Tequila,api,,,,,,,,,,,,,,,,,,
-A5,Travelpayouts / Aviasales Data API,api,,,,,,,,,,,,,,,,,,
+A5,Travelpayouts / Aviasales Data API,api,,,,,,,,,,,,,,,,,out_of_scope,Ruled out by Lena 2026-11-30
 A6,Skyscanner Partners API,api,,,,,,,,,,,,,,,,,,
 A7,Ignav / newer flight APIs,api,,,,,,,,,,,,,,,,,,
-A8,Third-party scraper marketplaces,api,,,,,,,,,,,,,,,,,,
+A8,Apify / scraper marketplaces,api,,,,,,,,,,,,,,,,,out_of_scope,Ruled out by Lena 2026-11-30
 B1,Google Flights,metasearch,,,,,,,,,,,,,,,,,,
 B2,Skyscanner,metasearch,,,,,,,,,,,,,,,,,,
 B3,Kayak,metasearch,,,,,,,,,,,,,,,,,,

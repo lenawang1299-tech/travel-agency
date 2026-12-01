@@ -1,0 +1,260 @@
+notes: URLs are starting points and are confirmed in Stage 0. in_scope:false sources are never contacted. Add a source id to residential_skip if Lena holds an account or miles there; those never run from
+  her home connection.
+residential_skip: []
+sources:
+- id: A1
+  name: Duffel
+  group: api
+  url: https://api.duffel.com
+  in_scope: true
+- id: A2
+  name: SerpApi Google Flights
+  group: api
+  url: https://serpapi.com
+  in_scope: true
+- id: A3
+  name: Amadeus Enterprise
+  group: api
+  url: https://developers.amadeus.com
+  in_scope: false
+  note: contract only
+- id: A4
+  name: Kiwi Tequila
+  group: api
+  url: https://tequila.kiwi.com
+  in_scope: false
+  note: invitation only
+- id: A5
+  name: Travelpayouts / Aviasales Data API
+  group: api
+  url: https://www.travelpayouts.com
+  in_scope: false
+  note: ruled out by Lena 2026-11-30
+- id: A6
+  name: Skyscanner Partners API
+  group: api
+  url: https://www.partners.skyscanner.net
+  in_scope: false
+  note: needs partner approval
+- id: A7
+  name: Ignav / newer flight APIs
+  group: api
+  url: https://ignav.com
+  in_scope: true
+- id: A8
+  name: Apify scrapers
+  group: api
+  url: https://apify.com
+  in_scope: false
+  note: ruled out by Lena 2026-11-30
+- id: B1
+  name: Google Flights
+  group: metasearch
+  url: https://www.google.com/travel/flights
+  in_scope: true
+- id: B2
+  name: Skyscanner
+  group: metasearch
+  url: https://www.skyscanner.com
+  in_scope: true
+- id: B3
+  name: Kayak
+  group: metasearch
+  url: https://www.kayak.com
+  in_scope: true
+- id: B4
+  name: Momondo
+  group: metasearch
+  url: https://www.momondo.com
+  in_scope: true
+- id: B5
+  name: Kiwi.com
+  group: metasearch
+  url: https://www.kiwi.com
+  in_scope: true
+- id: B6
+  name: Trip.com
+  group: metasearch
+  url: https://www.trip.com
+  in_scope: true
+- id: C1
+  name: Expedia
+  group: ota
+  url: https://www.expedia.com
+  in_scope: true
+- id: C2
+  name: Booking.com flights
+  group: ota
+  url: https://flights.booking.com
+  in_scope: true
+- id: C3
+  name: Priceline
+  group: ota
+  url: https://www.priceline.com
+  in_scope: true
+- id: C4
+  name: eDreams
+  group: ota
+  url: https://www.edreams.com
+  in_scope: true
+- id: C5
+  name: CheapOair
+  group: ota
+  url: https://www.cheapoair.com
+  in_scope: true
+- id: D1
+  name: Iberia
+  group: airline
+  url: https://www.iberia.com
+  in_scope: true
+- id: D2
+  name: American Airlines
+  group: airline
+  url: https://www.aa.com
+  in_scope: true
+- id: D3
+  name: United
+  group: airline
+  url: https://www.united.com
+  in_scope: true
+- id: D4
+  name: Delta
+  group: airline
+  url: https://www.delta.com
+  in_scope: true
+- id: D5
+  name: British Airways
+  group: airline
+  url: https://www.britishairways.com
+  in_scope: true
+- id: D6
+  name: Air France
+  group: airline
+  url: https://wwws.airfrance.us
+  in_scope: true
+- id: D7
+  name: Lufthansa
+  group: airline
+  url: https://www.lufthansa.com
+  in_scope: true
+- id: D8
+  name: Air Europa
+  group: airline
+  url: https://www.aireuropa.com
+  in_scope: true
+- id: D9
+  name: LEVEL
+  group: airline
+  url: https://www.flylevel.com
+  in_scope: true
+- id: D10
+  name: Norse Atlantic
+  group: airline
+  url: https://flynorse.com
+  in_scope: true
+- id: D11
+  name: French bee
+  group: airline
+  url: https://www.frenchbee.com
+  in_scope: true
+- id: D12
+  name: Aer Lingus
+  group: airline
+  url: https://www.aerlingus.com
+  in_scope: true
+- id: E1
+  name: Ryanair
+  group: budget
+  url: https://www.ryanair.com
+  in_scope: true
+  note: legal review first; litigates against scrapers
+- id: E2
+  name: easyJet
+  group: budget
+  url: https://www.easyjet.com
+  in_scope: true
+- id: E3
+  name: Vueling
+  group: budget
+  url: https://www.vueling.com
+  in_scope: true
+- id: E4
+  name: Wizz Air
+  group: budget
+  url: https://wizzair.com
+  in_scope: true
+- id: E5
+  name: Volotea
+  group: budget
+  url: https://www.volotea.com
+  in_scope: true
+- id: E6
+  name: Transavia
+  group: budget
+  url: https://www.transavia.com
+  in_scope: true
+- id: E7
+  name: Southwest
+  group: budget
+  url: https://www.southwest.com
+  in_scope: true
+- id: E8
+  name: Alaska Airlines
+  group: budget
+  url: https://www.alaskaair.com
+  in_scope: true
+- id: F1
+  name: Eurostar
+  group: rail
+  url: https://www.eurostar.com
+  in_scope: true
+- id: F2
+  name: Renfe
+  group: rail
+  url: https://www.renfe.com
+  in_scope: true
+- id: F3
+  name: SNCF Connect
+  group: rail
+  url: https://www.sncf-connect.com
+  in_scope: true
+- id: F4
+  name: Trainline
+  group: rail
+  url: https://www.thetrainline.com
+  in_scope: true
+- id: F5
+  name: iryo
+  group: rail
+  url: https://iryo.eu
+  in_scope: true
+- id: G1
+  name: Iberia offers
+  group: promo
+  url: https://www.iberia.com/us/offers/
+  in_scope: true
+- id: G2
+  name: British Airways offers
+  group: promo
+  url: https://www.britishairways.com/en-us/offers
+  in_scope: true
+- id: G3
+  name: Norse Atlantic deals
+  group: promo
+  url: https://flynorse.com/en-US/deals
+  in_scope: true
+- id: G4
+  name: Vueling offers
+  group: promo
+  url: https://www.vueling.com/en/vueling-services/offers
+  in_scope: true
+- id: G5
+  name: Air France promotions
+  group: promo
+  url: https://wwws.airfrance.us/en/deals
+  in_scope: true
+- id: G6
+  name: Secret Flying
+  group: promo
+  url: https://www.secretflying.com
+  in_scope: true
