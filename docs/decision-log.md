@@ -18,6 +18,7 @@ Status values: **Decided** (Lena has confirmed), **Recommended** (Claude's propo
 | D8 | 2026-11-30 | The final answer can be a combination of several tools, not limited to two, chosen as the safest and best-performing mix that together covers all seven goals. For example Firecrawl or Crawl4AI for promotions, combined with other tools for prices. | Lena's direction. No single tool covers every goal. | Decided |
 | D9 | 2026-11-30 | Build the test now. | Lena's go-ahead. The harness lives in `feasibility/`. | Decided |
 | D10 | 2026-11-30 | No personal accounts on any tool or website. No site or API may be able to block Lena's personal account. | Lena's requirement. The harness never logs in, uses an empty browser profile, and takes API keys only from separate-email accounts. | Decided |
+| D11 | 2026-12-01 | Low-volume tests may touch sites whose terms ban automated access, within the harness limits (10 s gap, 30 a day per site, stop after two challenges). No logins, no CAPTCHA solving, no proxies. Ryanair stays held back pending the legal-review note in the test plan. | Lena's answer to P2 on a decision card. | Decided |
 
 ## Facts that changed the plan
 
@@ -46,7 +47,7 @@ Status values: **Decided** (Lena has confirmed), **Recommended** (Claude's propo
 | # | Date raised | Question | Why it matters | Status |
 |---|---|---|---|---|
 | P1 | 2026-11-30 | Is the $50 total spending cap for the test OK, with the per-stage caps in the test plan? | No paid step starts without it. | Pending |
-| P2 | 2026-11-30 | May the test touch sites whose terms ban automated access (at low volume), or should they be excluded? | Decides how many of the big sites are tested at all. | Pending |
+| P2 | 2026-11-30 | May the test touch sites whose terms ban automated access (at low volume), or should they be excluded? | Decides how many of the big sites are tested at all. | Answered: yes, low volume (D11) |
 | P3 | 2026-11-30 | May tests run from Lena's own computer as well as a cloud server? | Home connections are blocked less, but her home internet could be flagged by a site. | Pending |
 | P4 | 2026-11-30 | Lena to open Duffel, SerpApi and (optional) Firecrawl accounts with a separate, non-personal email and provide the keys as environment secrets. | Needed for the API part of the test; free tiers cover the test. Claude cannot open accounts on her behalf. | Pending |
 | P5 | 2026-11-30 | Proxy networks are ruled out (D7). Still open: is Scrapling's stealth mode also ruled out? Until answered it is not used. | Raises reach but also terms-of-service risk. | Pending (proxies decided) |

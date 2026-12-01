@@ -132,3 +132,8 @@ def test_log_append(tmp_path, monkeypatch):
     rows = list(csv.DictReader(out.open()))
     assert list(rows[0]) == log.COLUMNS and len(rows) == 2
     assert rows[0]["outcome"] == "blocked" and rows[0]["challenge_type"] == "captcha" and rows[0]["origin_network"] == "cloud"
+
+
+def test_stage1b_price_count():
+    from feasibility.stage1b_search import count_prices
+    assert count_prices("Fly from $1,234 or US$ 689; bags $35, $9") == 2

@@ -9,6 +9,7 @@ solving. Anything that looks like a challenge is logged as `blocked`.
 from __future__ import annotations
 
 import argparse
+import os
 import time
 
 import httpx
@@ -60,7 +61,8 @@ def probe_m3(src: dict) -> AttemptResult:
     t = time.time()
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch(headless=True)
+            # CHROMIUM_PATH lets a machine with a preinstalled browser reuse it.
+            browser = p.chromium.launch(headless=True, executable_path=os.environ.get("CHROMIUM_PATH") or None)
             # Fresh, empty context every time: no saved logins, cookies or profile.
             ctx = browser.new_context(user_agent=BROWSER_HEADERS["User-Agent"], locale="en-US")
             page = ctx.new_page()
