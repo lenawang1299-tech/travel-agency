@@ -15,6 +15,7 @@ Building starts only after we confirm we can reliably get real prices from at le
 - Per-attempt log: [tracking/scraping-test-results.csv](tracking/scraping-test-results.csv)
 - Other risk checks (seller links, multi-city, AI cost, WhatsApp, hosting): [docs/other-risk-checks.md](docs/other-risk-checks.md)
 - Agent prototype: [agents/](agents/feiwise_agents/run.py)
+- Handoff prompt for the teacher-provided Claude (agents, website, WhatsApp): [docs/HANDOFF_PROMPT.md](docs/HANDOFF_PROMPT.md)
 
 ## Project checklist
 
