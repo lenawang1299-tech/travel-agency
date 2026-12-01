@@ -1,0 +1,46 @@
+# Decision Log
+
+One row per decision. Newest entries go at the bottom of each table. Dates are in Pacific time.
+
+Status values: **Decided** (Lena has confirmed), **Recommended** (Claude's proposal, awaiting Lena), **Pending** (open question, no answer yet), **Superseded** (replaced by a later entry).
+
+## Decided
+
+| # | Date | Decision | Reason | Status |
+|---|---|---|---|---|
+| D1 | 2026-11-30 | The Feiwise proposal and implementation plan stay as written. | Lena reviewed it and said it needs no changes. | Decided |
+| D2 | 2026-11-30 | This GitHub repository tracks the project (plans, trackers, checklist, code). | Lena linked the repo and asked for it to be used for tracking. | Decided |
+| D3 | 2026-11-30 | Run a scraping feasibility test before building the portal. The build starts only if the test passes. | Web scraping is the biggest risk to the product; Lena wants it proven first, on as many sites as practical. | Decided |
+| D4 | 2026-11-30 | No scraping at scale and no spending until Lena approves. | Standing rule in the product plan (Section 14, item 8) and the test plan (Section 2). | Decided |
+| D5 | 2026-11-30 | Keep a decision log in the repo. | Lena asked for one. | Decided |
+
+## Facts that changed the plan
+
+| # | Date | Finding | Effect | Status |
+|---|---|---|---|---|
+| F1 | 2026-11-30 | Amadeus shut down its Self-Service API on 17 July 2026. Only contract-based Enterprise access remains. Source: news coverage, not yet re-checked against Amadeus's own site. | The proposal's first data source is unavailable. The test evaluates Duffel and SerpApi (Google Flights data) as replacements. | Recommended |
+| F2 | 2026-11-30 | Kiwi's Tequila API is invitation-only; Skyscanner's API needs partner approval; the Aviasales live-search API requires 50,000 monthly users. | These are listed as not available for now. | Recommended |
+| F3 | 2026-11-30 | Duffel charges $0.005 per search beyond 1,500 searches per booking. Feiwise does not sell tickets. | Expect to pay for every Duffel search. | Recommended |
+
+## Recommended by Claude, awaiting Lena's confirmation
+
+| # | Date | Recommendation | Reason | Status |
+|---|---|---|---|---|
+| R1 | 2026-11-30 | Test plan as written in `docs/scraping-feasibility-test-plan.md`: about 45 sources, 9 standard searches, 5 stages, GO / GO-narrow / NO-GO criteria. | Matches the product plan's Phase 1 gate (18 of 20, zero critical-field errors, blocked vs no-offers, 72-hour run). | Recommended |
+| R2 | 2026-11-30 | Also try the open-source tools Lena named: Crawl4AI, Firecrawl, Browser Use, Scrapling. | Lower software cost; the test shows which sites each can reach. | Recommended |
+| R3 | 2026-11-30 | Volume limits for personal use: at most 30 searches per site per day, at least 10 seconds apart, one browser at a time; price checks every 6 hours; 1 to 3 tracked trips; stop a site for 24 hours after two CAPTCHAs or blocks. | Keeps the risk of blocks low and paid API costs small. These are conservative judgment, not published site limits. | Recommended |
+| R4 | 2026-11-30 | Account-separation rules: never log in while scraping; use a clean browser profile, not everyday Chrome; sign up for API services with a separate email; use a dedicated inbox for promotional emails; keep airlines where Lena holds miles off her home connection. | Prevents a scraper block from affecting Lena's personal accounts. | Recommended |
+| R5 | 2026-11-30 | Do not use CAPTCHA-solving services. Record a CAPTCHA or block as "blocked" and move on. | Avoids defeating access controls and the legal risk that comes with it. | Recommended |
+| R6 | 2026-11-30 | If a public launch is possible later, build on sources a public product can keep using (paid APIs and sites whose terms allow access). | Avoids a rebuild when going live. | Recommended |
+
+## Pending: open questions for Lena
+
+| # | Date raised | Question | Why it matters | Status |
+|---|---|---|---|---|
+| P1 | 2026-11-30 | Is the $50 total spending cap for the test OK, with the per-stage caps in the test plan? | No paid step starts without it. | Pending |
+| P2 | 2026-11-30 | May the test touch sites whose terms ban automated access (at low volume), or should they be excluded? | Decides how many of the big sites are tested at all. | Pending |
+| P3 | 2026-11-30 | May tests run from Lena's own computer as well as a cloud server? | Home connections are blocked less, but her home internet could be flagged by a site. | Pending |
+| P4 | 2026-11-30 | Should Duffel and SerpApi accounts be opened now? | Needed for the API part of the test; free tiers cover the test. | Pending |
+| P5 | 2026-11-30 | Are proxy networks and anti-detection tools (including Scrapling's stealth mode) ruled out, or allowed as a separate opt-in experiment? | Raises reach but also terms-of-service risk and cost. | Pending |
+| P6 | 2026-11-30 | Plan the test for private, personal use first, with public launch as a later decision? Or plan for public launch from the start? | Private-first relaxes the "works from a cloud server" requirement and lowers legal exposure; public-first keeps the stricter bar. | Pending |
+| P7 | 2026-11-30 | Start Stage 0 (desk review of terms, robots.txt and APIs; free, touches no search pages)? | First step of the test. | Pending |

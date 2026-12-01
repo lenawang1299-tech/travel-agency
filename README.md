@@ -9,6 +9,7 @@ The full product plan lives in the project files (`Feiwise_Product_Implementatio
 Building starts only after we confirm we can reliably get real prices from at least two independent sources.
 
 - Plan: [docs/scraping-feasibility-test-plan.md](docs/scraping-feasibility-test-plan.md)
+- Decision log: [docs/decision-log.md](docs/decision-log.md)
 - Per-source tracker: [tracking/scraping-test-tracker.csv](tracking/scraping-test-tracker.csv)
 - Per-attempt log: [tracking/scraping-test-results.csv](tracking/scraping-test-results.csv)
 
