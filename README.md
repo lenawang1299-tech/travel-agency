@@ -4,6 +4,54 @@ Feiwise is a multi-agent bargain-flight research product, built as AI agents in 
 
 The full product plan lives in the project files (`Feiwise_Product_Implementation_Plan.md`). This repository tracks the build.
 
+## Status
+
+**In progress.** The price service and an agent prototype work today. The full agent system, the website and WhatsApp alerts are not built yet. The checklist at the bottom of this page tracks each stage.
+
+## What works today
+
+- **Price service** (`price_service/`): give it a trip and it returns normalized prices plus every place to buy. It covers one-way, return and multi-city searches, seller lists with bag fees, tracked trips with price-drop events, and a search budget with caching. It is available as an HTTP API and a command line tool. Contract: [docs/price-service.md](docs/price-service.md).
+- **Agent prototype** (`agents/`): an orchestrator agent calls the search tools and a deal analyst returns a structured report. Code then checks every price and seller in the report against the price data and refuses to alert if anything does not match.
+- **Feasibility study** (`feasibility/`, `tracking/`, `docs/stage*-results.md`): the tests that decided which data sources the product is built on.
+
+## Try it without API keys
+
+Sample mode replays saved real responses, so it needs no keys and uses no quota.
+
+```bash
+cd price_service
+python -m venv .venv && . .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+PRICE_SERVICE_MODE=sample uvicorn feiwise_prices.api:app --port 8000
+```
+
+Then open http://localhost:8000/docs to try every endpoint, or run the offline tests with `python -m pytest`.
+
+## How it fits together
+
+```
+traveller's request
+      |
+orchestrator agent  ->  specialist agents (planned)
+      |
+price service  ->  Google Flights data via SerpApi (prices, sellers, bag fees)
+      |        ->  airline sale pages via Firecrawl / Crawl4AI (promotions)
+      |
+grounding check: every price and seller the AI mentions must exist in the price data
+      |
+result shown with links to each seller (Feiwise never books)
+```
+
+## Repository layout
+
+| Folder | Contents |
+|---|---|
+| `price_service/` | The price service package, its API, saved samples and tests |
+| `agents/` | Agent prototype, output schemas and grounding tests |
+| `feasibility/` | Test harness used for the data-source feasibility study |
+| `tracking/` | Result logs from the feasibility runs |
+| `docs/` | Decision log, price service contract, test plan and stage results |
+
 ## Current stage: scraping feasibility test
 
 Building starts only after we confirm we can reliably get real prices from at least two independent sources.
