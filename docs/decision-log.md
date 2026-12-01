@@ -32,6 +32,7 @@ Status values: **Decided** (Lena has confirmed), **Recommended** (Claude's propo
 | R4 | 2026-11-30 | Account-separation rules: never log in while scraping; use a clean browser profile, not everyday Chrome; sign up for API services with a separate email; use a dedicated inbox for promotional emails; keep airlines where Lena holds miles off her home connection. | Prevents a scraper block from affecting Lena's personal accounts. | Recommended |
 | R5 | 2026-11-30 | Do not use CAPTCHA-solving services. Record a CAPTCHA or block as "blocked" and move on. | Avoids defeating access controls and the legal risk that comes with it. | Recommended |
 | R6 | 2026-11-30 | If a public launch is possible later, build on sources a public product can keep using (paid APIs and sites whose terms allow access). | Avoids a rebuild when going live. | Recommended |
+| R7 | 2026-11-30 | Lena's idea: search only after a user asks for a trip, and have an agent check in ("Do you still plan to travel?") and stop scraping when the answer is no. Claude's suggested timing: check in every two weeks, pause if there is no reply within a few days, and stop automatically once the travel dates pass. | Volume follows real demand; abandoned trips stop using searches. Extends the product plan's existing expiry and "booked" stop rules (Section 4.7). | Recommended (direction from Lena; timing awaits her confirmation) |
 
 ## Pending: open questions for Lena
 
