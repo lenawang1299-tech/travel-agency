@@ -152,6 +152,19 @@ Each site is tried from the cheapest, most deterministic method upward. We stop 
 | M4 | Stealth plugins or rotating residential proxies | **Opt-in only**, needs Lena's approval and cost cap; results reported separately and never counted toward GO without explicit sign-off |
 | M5 | AI browser agent (for example Browser Use with Claude) | For exploring layouts and repairing adapters, not routine monitoring. Track token cost per search |
 
+### Open-source tools to compare
+
+Alongside hand-written `httpx` and Playwright scripts, the test tries these open-source tools (requested by Lena) and records which one reached each site and at what effort:
+
+| Tool | Level | Role |
+|---|---|---|
+| Crawl4AI | M1–M3 | Browser-based crawler that outputs LLM-friendly text. Promotion pages (group G), simple results pages |
+| Firecrawl (self-hosted; hosted version is paid) | M1–M3 | Page-to-structured-data. Promotion pages, simple results pages |
+| Scrapling | M1–M3; its stealth fetcher is M4 | Adaptive selectors that survive layout changes. Stealth mode is opt-in only, like all M4 |
+| Browser Use | M5 | AI agent for interactive search forms |
+
+Verify each tool's current licence and capabilities at Stage 0. None of them is expected to defeat heavy bot protection on its own.
+
 Every site is attempted from **two network origins**: a cloud container (datacenter IP, like production hosting) and Lena's own computer (residential IP). The difference is one of the most important findings, because production will run from a datacenter.
 
 ## 7. Test stages
