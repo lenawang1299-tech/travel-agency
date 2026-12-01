@@ -12,7 +12,7 @@ All paths are in the GitHub repository `lenawang1299-tech/travel-agency`.
 
 1. `README.md`: project summary and checklist.
 2. `docs/decision-log.md`: every decision Lena made (D1 to D16), facts found (F1 to F13), Claude's recommendations still waiting for her (R1 to R8) and open questions (P1 to P11). **Decided items are rules. Recommended and Pending items are not decided; ask Lena before treating them as rules.** Add every new decision here.
-3. `docs/price-service.md`: how to call the price service. This is your only interface to flight prices and promotions.
+3. `docs/price-service.md`: the full contract of the price service (`price_service/`, package `feiwise_prices`). This is your only interface to flight prices, sellers, tracking and promotions.
 4. `docs/other-risk-checks.md`: seller links, multi-city, AI cost, WhatsApp, hosting cost. Most of what you build is shaped by it.
 5. `Feiwise_Product_Implementation_Plan.md` (Lena keeps it in her project files; ask her to upload it if you cannot see it): the full product spec. Sections 4 to 7, 9 to 11 and 14 matter most for you.
 6. `agents/`: a small working prototype of the agent pattern to build on.
@@ -49,21 +49,34 @@ Reference scenario: Los Angeles to Spain, Paris and the UK, one adult, flexible 
 | Multi-city | Works leg by leg, about 4 searches per 3-leg trip | same, section 2 |
 | Agent prototype | Orchestrator with two tools + a deal analyst with structured output + grounding check (4 tests pass). Never run on a real model yet | `agents/` |
 | Cost estimate | About $40 a month for 5 trips checked every 6 hours, about $10 once a day; AI about $0.06 per full search on Opus 5.5 | `docs/other-risk-checks.md` section 5 |
-| **Price service** | Built by the other Claude: give it a trip, get back prices, sellers and buy links in a fixed format; also promotions and the scheduled re-check | `docs/price-service.md` |
+| **Price service** | Built by the other Claude. HTTP API (FastAPI) and Python: give it a trip, get back itineraries with totals, every seller with price, bag fee and buy link, and a `google_flights_url`. It also stores tracked trips, runs due re-checks, keeps price history, finds promotions, serves the seller redirect `/go/{id}`, and creates events for you to turn into WhatsApp messages. It sends nothing itself | `docs/price-service.md`, `price_service/` |
 
-**Do not modify the price service or any scraping code** (`price_service/`, `feasibility/`, or whatever folder `docs/price-service.md` names). Call it. If it is missing something you need, or a source breaks, write the request down in `docs/price-service-requests.md` and tell Lena; the other Claude handles it.
+**Do not modify the price service or any scraping code** (`price_service/`, `feasibility/`). Call it. If it is missing something you need, or a source breaks, write the request down in `docs/price-service-requests.md` and tell Lena; the other Claude handles it.
+
+### Price service quick reference (details in `docs/price-service.md`)
+
+- Start: `cd price_service && pip install -r requirements.txt && uvicorn feiwise_prices.api:app --port 8000`. Interactive docs at `http://localhost:8000/docs`.
+- **`PRICE_SERVICE_MODE=sample`** runs on saved real data with no keys and no SerpApi quota. Use it for all website and agent development.
+- CLI: `python -m feiwise_prices search|run-due|promotions|usage`. Tests: `python -m pytest`.
+- Python: `from feiwise_prices import search_prices, PriceService`. `search_prices(dict)` returns a `PriceResult`; `PriceService.from_env()` has `.track`, `.update_tracking`, `.run_due_checks`, `.events`, `.ack_event`, `.history`, `.promotions`.
+- `POST /v1/search` takes `{trip_type: one_way|return|multi_city, legs: [{from, to, date}], adults, cabin, checked_bags, currency, max_stops, with_sellers, sellers_for_top}` and returns `{status, cheapest, itineraries: [{total, complete, segments, sellers: [{name, price, checked_bag, link}], google_flights_url}], insights, promotion_leads, notes}`.
+- Tracking: `POST/GET /v1/tracking`, `PATCH /v1/tracking/{id}` (status `active`, `paused`, `stopped`, `booked`, or change target and interval), `GET /v1/tracking/{id}/history`, `POST /v1/tracking/{id}/check`. Each trip has `check_interval_hours` (default 6; 24 = daily).
+- Scheduling: your backend calls `POST /v1/jobs/run-due` every 15 to 60 minutes; only trips that are due get checked.
+- Events: `GET /v1/events` returns `price_drop`, `target_reached`, `check_failing`, `checkin_due` (the "still travelling?" prompt, every `CHECKIN_EVERY_DAYS`, default 14) and `expired`. Your code sends the WhatsApp message, then calls `POST /v1/events/{id}/ack`. Answer a check-in by PATCHing the trip's status.
+- Links: put `google_flights_url` in WhatsApp; use `sellers[].link` (`/go/{id}`) on the website.
+- Other: `GET /v1/promotions`, `GET /health`. If `PRICE_SERVICE_API_KEY` is set, every `/v1/...` call needs header `X-API-Key`.
 
 ## 5. What is left, in order
 
 Each step should end with something that runs, a test, a commit, and a short note to Lena.
 
-1. **Set up and smoke test.** Install the price service per `docs/price-service.md`, run one search from its saved samples or test mode, and confirm the response format. Run `agents/` tests (`cd agents && pip install -r requirements.txt && python -m pytest`).
+1. **Set up and smoke test.** Start the price service in sample mode, run its tests, call `POST /v1/search` for LAX to MAD once, and look at the response. Run `agents/` tests (`cd agents && pip install -r requirements.txt && python -m pytest`).
 2. **Run the agent prototype on a real model** once Lena adds `ANTHROPIC_API_KEY` (`python -m feiwise_agents.run --repeat 5`, uses saved samples). Record real token cost and pass rate in `docs/decision-log.md` (it closes F11).
 3. **Data model and storage.** PostgreSQL (Supabase or Render Postgres proposed) with User (WhatsApp number, opt-in), TripRequest, SearchRun, CandidateItinerary, quotes/price observations, Notification. Plan Section 9. Migrations plus tests.
 4. **Agents in code (plan Section 6).** Orchestrator plus six specialists, as Anthropic tool calls: Airport and access, Dates and trip structure, Route combinations, Fare search (thin wrapper that calls the price service), Cost and feasibility (deterministic code: totals, bags, connection times, separate-ticket warnings), Recommendation. Structured records between them, bounded revision loops, a per-run search budget. Start with one-way LAX to MAD, then return, then multi-city.
-5. **Backend API.** Endpoints for: create trip, start search, get results, start/pause/stop tracking, seller redirect (`/go/<id>`). Server-side secrets only.
-6. **Monitoring job.** Scheduled every 6 hours (configurable): find active trips, call the price service, compare in code with the last observation, re-verify before alerting, deduplicate so the same deal alerts once. AI runs only when there is a change to explain. Stop at expiry, on "booked", on "no longer travelling", or on pause.
-7. **"Still travelling?" check-ins.** Ask the user on WhatsApp on a configurable schedule (suggested: every two weeks; pause if no reply in a few days; stop after the travel date). Confirm timing with Lena.
+5. **Backend API.** Endpoints the website uses: create trip, start search, get results, start/pause/stop tracking. They call the agents and the price service; the seller redirect already lives in the price service. Server-side secrets only.
+6. **Monitoring loop.** The price service already does the checks, comparison, history and stop rules. You add: a scheduler that calls `POST /v1/jobs/run-due` every 15 to 60 minutes, and a worker that reads `GET /v1/events`, asks the AI to write a short alert only when needed (grounded in the event's data), sends it, and acks the event so it is sent once.
+7. **"Still travelling?" check-ins.** Turn `checkin_due` events into a WhatsApp question; map the reply to `PATCH /v1/tracking/{id}` (`active`, `stopped` or `booked`). Default is every 14 days; the "pause if no reply" rule is yours to add. Confirm timing with Lena.
 8. **WhatsApp.** Meta WhatsApp Cloud API (or Twilio). Utility templates only for alerts (marketing templates are not delivered to US numbers). Inbound messages go to the orchestrator so users can describe trips or pause tracking by chat. Develop against Meta's test number; **send the first real message only with Lena's OK**. Account ownership is open question P10: ask Lena.
 9. **Website (plan Section 5).** Next.js/React, mobile first, price-first result cards, itinerary timeline and route map, cost breakdown, seller list with links, tracking dashboard with real price history, alert settings. Never show a demo action as real; label demo mode.
 10. **End-to-end demo** of the reference scenario (plan Section 10 Phase 4 and 5 gates, Section 11 scenarios), setup instructions, and the class pitch material.
@@ -79,7 +92,7 @@ Never commit keys. Lena adds them as environment variables (or a local `.env` th
 | `SERPAPI_API_KEY` | Price service (flights) | Free plan is 250 searches a month: use saved samples while developing |
 | `FIRECRAWL_API_KEY` | Price service (promotions) | 1,000 free credits a month |
 
-Check `docs/price-service.md` for the exact list it reads. In a cloud session, environment variables added after the session started are not visible: start a new session after adding a key.
+The price service also reads `PRICE_SERVICE_MODE` (`sample` for development), `PRICE_SERVICE_DB`, `PUBLIC_BASE_URL`, `PRICE_SERVICE_API_KEY`, `CHECK_INTERVAL_HOURS` (6) and SerpApi budget caps; see `price_service/.env.example`. In a cloud session, environment variables added after the session started are not visible: start a new session after adding a key.
 
 ## 7. How to work (Pro plan limits)
 

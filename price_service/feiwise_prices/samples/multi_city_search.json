@@ -1,0 +1,724 @@
+{
+ "search_metadata": {
+  "status": "Success",
+  "created_at": "2026-12-01 07:13:52 UTC",
+  "processed_at": "2026-12-01 07:13:52 UTC",
+  "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI3LTAyLTEwagcIARIDTEFYcgcIARIDTUFEGh4SCjIwMjctMDItMTVqBwgBEgNNQURyBwgBEgNDREdAAUgBcAGYAQM&tfu=EgIIAQ",
+  "total_time_taken": 11.27
+ },
+ "search_parameters": {
+  "engine": "google_flights",
+  "hl": "en",
+  "gl": "us",
+  "type": "3",
+  "travel_class": 1,
+  "adults": 1,
+  "stops": 0,
+  "currency": "USD",
+  "multi_city_json": "[{\"departure_id\": \"LAX\", \"arrival_id\": \"MAD\", \"date\": \"2027-02-10\"}, {\"departure_id\": \"MAD\", \"arrival_id\": \"CDG\", \"date\": \"2027-02-15\"}]"
+ },
+ "best_flights": [
+  {
+   "flights": [
+    {
+     "departure_airport": {
+      "name": "Los Angeles International Airport",
+      "id": "LAX",
+      "time": "2027-02-10 20:25"
+     },
+     "arrival_airport": {
+      "name": "Dublin Airport",
+      "id": "DUB",
+      "time": "2027-02-11 14:40"
+     },
+     "duration": 615,
+     "airplane": "Airbus A330",
+     "airline": "Aer Lingus",
+     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+     "travel_class": "Economy",
+     "flight_number": "EI 68",
+     "ticket_also_sold_by": [
+      "Iberia"
+     ],
+     "legroom": "31 in",
+     "extensions": [
+      "Average legroom (31 in)",
+      "In-seat power & USB outlets",
+      "On-demand video",
+      "Carbon emissions estimate: 573 kg"
+     ],
+     "overnight": true
+    },
+    {
+     "departure_airport": {
+      "name": "Dublin Airport",
+      "id": "DUB",
+      "time": "2027-02-11 16:15"
+     },
+     "arrival_airport": {
+      "name": "Adolfo Su\u00e1rez Madrid-Barajas Airport",
+      "id": "MAD",
+      "time": "2027-02-11 19:55"
+     },
+     "duration": 160,
+     "airplane": "Airbus A321neo",
+     "airline": "Aer Lingus",
+     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+     "travel_class": "Economy",
+     "flight_number": "EI 594",
+     "ticket_also_sold_by": [
+      "Iberia"
+     ],
+     "legroom": "31 in",
+     "extensions": [
+      "Average legroom (31 in)",
+      "In-seat power & USB outlets",
+      "On-demand video",
+      "Carbon emissions estimate: 125 kg"
+     ]
+    }
+   ],
+   "layovers": [
+    {
+     "duration": 95,
+     "name": "Dublin Airport",
+     "id": "DUB"
+    }
+   ],
+   "total_duration": 870,
+   "carbon_emissions": {
+    "this_flight": 700000,
+    "typical_for_this_route": 686000,
+    "difference_percent": 2
+   },
+   "price": 414,
+   "type": "Multi-city",
+   "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+   "extensions": [
+    "Checked baggage for a fee",
+    "Fare non-refundable, taxes may be refundable",
+    "Ticket changes for a fee"
+   ],
+   "departure_token": "WyJDalJJVHpscmRrRTVlVFZDVlZsQlEwNDVWM2RDUnkwdExTMHRMUzB0TFhCbVltTmxPRUZCUVVGQlIzTlBZemRuVEV0aVVrVkJFZ3BGU1RZNGZFVkpOVGswR2dzSXVNTUNFQUlhQTFWVFJEZ2NjTGpEQWc9PSIsW1siTEFYIiwiMjAyNy0wMi0xMCIsIkRVQiIsbnVsbCwiRUkiLCI2OCJdLFsiRFVCIiwiMjAyNy0wMi0xMSIsIk1BRCIsbnVsbCwiRUkiLCI1OTQiXV1d"
+  },
+  {
+   "flights": [
+    {
+     "departure_airport": {
+      "name": "Los Angeles International Airport",
+      "id": "LAX",
+      "time": "2027-02-10 18:15"
+     },
+     "arrival_airport": {
+      "name": "Adolfo Su\u00e1rez Madrid-Barajas Airport",
+      "id": "MAD",
+      "time": "2027-02-11 14:25"
+     },
+     "duration": 670,
+     "airplane": "Airbus A330",
+     "airline": "Iberia",
+     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/IB.png",
+     "travel_class": "Economy",
+     "flight_number": "IB 352",
+     "ticket_also_sold_by": [
+      "American",
+      "British Airways",
+      "Finnair",
+      "Alaska",
+      "Aer Lingus"
+     ],
+     "legroom": "31 in",
+     "extensions": [
+      "Average legroom (31 in)",
+      "Wi-Fi for a fee",
+      "In-seat power & USB outlets",
+      "On-demand video",
+      "Carbon emissions estimate: 707 kg"
+     ],
+     "overnight": true
+    }
+   ],
+   "total_duration": 670,
+   "carbon_emissions": {
+    "this_flight": 707000,
+    "typical_for_this_route": 686000,
+    "difference_percent": 3
+   },
+   "price": 416,
+   "type": "Multi-city",
+   "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/IB.png",
+   "extensions": [
+    "Checked baggage for a fee",
+    "Full refund for cancellations",
+    "Free change, possible fare difference"
+   ],
+   "departure_token": "WyJDalJJVHpscmRrRTVlVFZDVlZsQlEwNDVWM2RDUnkwdExTMHRMUzB0TFhCbVltTmxPRUZCUVVGQlIzTlBZemRuVEV0aVVrVkJFZ1ZKUWpNMU1ob0xDSURGQWhBQ0dnTlZVMFE0SEhDQXhRST0iLFtbIkxBWCIsIjIwMjctMDItMTAiLCJNQUQiLG51bGwsIklCIiwiMzUyIl1dXQ=="
+  },
+  {
+   "flights": [
+    {
+     "departure_airport": {
+      "name": "Los Angeles International Airport",
+      "id": "LAX",
+      "time": "2027-02-10 07:30"
+     },
+     "arrival_airport": {
+      "name": "Charlotte Douglas International Airport",
+      "id": "CLT",
+      "time": "2027-02-10 15:16"
+     },
+     "duration": 286,
+     "airplane": "Airbus A321",
+     "airline": "American",
+     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AA.png",
+     "travel_class": "Economy",
+     "flight_number": "AA 2808",
+     "legroom": "30 in",
+     "extensions": [
+      "Average legroom (30 in)",
+      "Free Wi-Fi",
+      "In-seat power & USB outlets",
+      "Stream media to your device",
+      "Carbon emissions estimate: 296 kg"
+     ]
+    },
+    {
+     "departure_airport": {
+      "name": "Charlotte Douglas International Airport",
+      "id": "CLT",
+      "time": "2027-02-10 16:05"
+     },
+     "arrival_airport": {
+      "name": "Adolfo Su\u00e1rez Madrid-Barajas Airport",
+      "id": "MAD",
+      "time": "2027-02-11 05:45"
+     },
+     "duration": 460,
+     "airplane": "Boeing 777",
+     "airline": "American",
+     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AA.png",
+     "travel_class": "Economy",
+     "flight_number": "AA 748",
+     "legroom": "31 in",
+     "extensions": [
+      "Average legroom (31 in)",
+      "Wi-Fi for a fee",
+      "In-seat power & USB outlets",
+      "On-demand video",
+      "Carbon emissions estimate: 446 kg"
+     ],
+     "overnight": true
+    }
+   ],
+   "layovers": [
+    {
+     "duration": 49,
+     "name": "Charlotte Douglas International Airport",
+     "id": "CLT"
+    }
+   ],
+   "total_duration": 795,
+   "carbon_emissions": {
+    "this_flight": 743000,
+    "typical_for_this_route": 686000,
+    "difference_percent": 8
+   },
+   "price": 915,
+   "type": "Multi-city",
+   "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AA.png",
+   "extensions": [
+    "1 checked bag up to 23 kg included",
+    "Fare non-refundable, taxes may be refundable",
+    "Free change, possible fare difference"
+   ],
+   "departure_token": "WyJDalJJVHpscmRrRTVlVFZDVlZsQlEwNDVWM2RDUnkwdExTMHRMUzB0TFhCbVltTmxPRUZCUVVGQlIzTlBZemRuVEV0aVVrVkJFZzVCUVRJNE1EaDhRVUUzTkRnak1Sb0xDT0xLQlJBQ0dnTlZVMFE0SEhEaXlnVT0iLFtbIkxBWCIsIjIwMjctMDItMTAiLCJDTFQiLG51bGwsIkFBIiwiMjgwOCJdLFsiQ0xUIiwiMjAyNy0wMi0xMCIsIk1BRCIsbnVsbCwiQUEiLCI3NDgiXV1d"
+  }
+ ],
+ "other_flights": [
+  {
+   "flights": [
+    {
+     "departure_airport": {
+      "name": "Los Angeles International Airport",
+      "id": "LAX",
+      "time": "2027-02-10 10:00"
+     },
+     "arrival_airport": {
+      "name": "John F. Kennedy International Airport",
+      "id": "JFK",
+      "time": "2027-02-10 18:29"
+     },
+     "duration": 329,
+     "airplane": "Boeing 787",
+     "airline": "American",
+     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AA.png",
+     "travel_class": "Economy",
+     "flight_number": "AA 238",
+     "ticket_also_sold_by": [
+      "Iberia",
+      "British Airways"
+     ],
+     "legroom": "31 in",
+     "extensions": [
+      "Average legroom (31 in)",
+      "Wi-Fi for a fee",
+      "In-seat power & USB outlets",
+      "On-demand video",
+      "Carbon emissions estimate: 268 kg"
+     ],
+     "often_delayed_by_over_30_min": true
+    },
+    {
+     "departure_airport": {
+      "name": "John F. Kennedy International Airport",
+      "id": "JFK",
+      "time": "2027-02-10 19:40"
+     },
+     "arrival_airport": {
+      "name": "Adolfo Su\u00e1rez Madrid-Barajas Airport",
+      "id": "MAD",
+      "time": "2027-02-11 08:50"
+     },
+     "duration": 430,
+     "airplane": "Boeing 777",
+     "airline": "American",
+     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AA.png",
+     "travel_class": "Economy",
+     "flight_number": "AA 94",
+     "ticket_also_sold_by": [
+      "Iberia",
+      "British Airways"
+     ],
+     "legroom": "31 in",
+     "extensions": [
+      "Average legroom (31 in)",
+      "Wi-Fi for a fee",
+      "In-seat power & USB outlets",
+      "On-demand video",
+      "Carbon emissions estimate: 471 kg"
+     ],
+     "overnight": true
+    }
+   ],
+   "layovers": [
+    {
+     "duration": 71,
+     "name": "John F. Kennedy International Airport",
+     "id": "JFK"
+    }
+   ],
+   "total_duration": 830,
+   "carbon_emissions": {
+    "this_flight": 741000,
+    "typical_for_this_route": 686000,
+    "difference_percent": 8
+   },
+   "price": 915,
+   "type": "Multi-city",
+   "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AA.png",
+   "extensions": [
+    "1 checked bag up to 23 kg included",
+    "Fare non-refundable, taxes may be refundable",
+    "Free change, possible fare difference"
+   ],
+   "departure_token": "WyJDalJJVHpscmRrRTVlVFZDVlZsQlEwNDVWM2RDUnkwdExTMHRMUzB0TFhCbVltTmxPRUZCUVVGQlIzTlBZemRuVEV0aVVrVkJFZ3hCUVRJek9IeEJRVGswSXpFYUN3aml5Z1VRQWhvRFZWTkVPQnh3NHNvRiIsW1siTEFYIiwiMjAyNy0wMi0xMCIsIkpGSyIsbnVsbCwiQUEiLCIyMzgiXSxbIkpGSyIsIjIwMjctMDItMTAiLCJNQUQiLG51bGwsIkFBIiwiOTQiXV1d"
+  },
+  {
+   "flights": [
+    {
+     "departure_airport": {
+      "name": "Los Angeles International Airport",
+      "id": "LAX",
+      "time": "2027-02-10 10:34"
+     },
+     "arrival_airport": {
+      "name": "Chicago O'Hare International Airport",
+      "id": "ORD",
+      "time": "2027-02-10 16:54"
+     },
+     "duration": 260,
+     "airplane": "Airbus A321neo",
+     "airline": "American",
+     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AA.png",
+     "travel_class": "Economy",
+     "flight_number": "AA 1436",
+     "ticket_also_sold_by": [
+      "Iberia",
+      "British Airways"
+     ],
+     "legroom": "30 in",
+     "extensions": [
+      "Average legroom (30 in)",
+      "Free Wi-Fi",
+      "In-seat power & USB outlets",
+      "Stream media to your device",
+      "Carbon emissions estimate: 203 kg"
+     ]
+    },
+    {
+     "departure_airport": {
+      "name": "Chicago O'Hare International Airport",
+      "id": "ORD",
+      "time": "2027-02-10 17:40"
+     },
+     "arrival_airport": {
+      "name": "Adolfo Su\u00e1rez Madrid-Barajas Airport",
+      "id": "MAD",
+      "time": "2027-02-11 08:50"
+     },
+     "duration": 490,
+     "airplane": "Airbus A330",
+     "airline": "Iberia",
+     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/IB.png",
+     "travel_class": "Economy",
+     "flight_number": "IB 342",
+     "ticket_also_sold_by": [
+      "American",
+      "British Airways"
+     ],
+     "legroom": "31 in",
+     "extensions": [
+      "Average legroom (31 in)",
+      "Wi-Fi for a fee",
+      "In-seat power & USB outlets",
+      "On-demand video",
+      "Carbon emissions estimate: 450 kg"
+     ],
+     "overnight": true,
+     "often_delayed_by_over_30_min": true
+    }
+   ],
+   "layovers": [
+    {
+     "duration": 46,
+     "name": "Chicago O'Hare International Airport",
+     "id": "ORD"
+    }
+   ],
+   "total_duration": 796,
+   "carbon_emissions": {
+    "this_flight": 654000,
+    "typical_for_this_route": 686000,
+    "difference_percent": -5
+   },
+   "price": 915,
+   "type": "Multi-city",
+   "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/multi.png",
+   "extensions": [
+    "1 checked bag up to 23 kg included",
+    "Fare non-refundable, taxes may be refundable",
+    "Free change, possible fare difference"
+   ],
+   "departure_token": "WyJDalJJVHpscmRrRTVlVFZDVlZsQlEwNDVWM2RDUnkwdExTMHRMUzB0TFhCbVltTmxPRUZCUVVGQlIzTlBZemRuVEV0aVVrVkJFZzVCUVRFME16WjhTVUl6TkRJak1ob0xDT0xLQlJBQ0dnTlZVMFE0SEhEaXlnVT0iLFtbIkxBWCIsIjIwMjctMDItMTAiLCJPUkQiLG51bGwsIkFBIiwiMTQzNiJdLFsiT1JEIiwiMjAyNy0wMi0xMCIsIk1BRCIsbnVsbCwiSUIiLCIzNDIiXV1d"
+  },
+  {
+   "flights": [
+    {
+     "departure_airport": {
+      "name": "Los Angeles International Airport",
+      "id": "LAX",
+      "time": "2027-02-10 10:41"
+     },
+     "arrival_airport": {
+      "name": "Dallas Fort Worth International Airport",
+      "id": "DFW",
+      "time": "2027-02-10 15:55"
+     },
+     "duration": 194,
+     "airplane": "Airbus A321neo",
+     "airline": "American",
+     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AA.png",
+     "travel_class": "Economy",
+     "flight_number": "AA 1687",
+     "ticket_also_sold_by": [
+      "Iberia"
+     ],
+     "legroom": "30 in",
+     "extensions": [
+      "Average legroom (30 in)",
+      "Free Wi-Fi",
+      "In-seat power & USB outlets",
+      "Stream media to your device",
+      "Carbon emissions estimate: 151 kg"
+     ]
+    },
+    {
+     "departure_airport": {
+      "name": "Dallas Fort Worth International Airport",
+      "id": "DFW",
+      "time": "2027-02-10 17:20"
+     },
+     "arrival_airport": {
+      "name": "Adolfo Su\u00e1rez Madrid-Barajas Airport",
+      "id": "MAD",
+      "time": "2027-02-11 09:25"
+     },
+     "duration": 545,
+     "airplane": "Boeing 787",
+     "airline": "American",
+     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AA.png",
+     "travel_class": "Economy",
+     "flight_number": "AA 36",
+     "ticket_also_sold_by": [
+      "Iberia"
+     ],
+     "legroom": "31 in",
+     "extensions": [
+      "Average legroom (31 in)",
+      "Wi-Fi for a fee",
+      "In-seat power & USB outlets",
+      "On-demand video",
+      "Carbon emissions estimate: 468 kg"
+     ],
+     "overnight": true
+    }
+   ],
+   "layovers": [
+    {
+     "duration": 85,
+     "name": "Dallas Fort Worth International Airport",
+     "id": "DFW"
+    }
+   ],
+   "total_duration": 824,
+   "carbon_emissions": {
+    "this_flight": 620000,
+    "typical_for_this_route": 686000,
+    "difference_percent": -10
+   },
+   "price": 915,
+   "type": "Multi-city",
+   "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AA.png",
+   "extensions": [
+    "1 checked bag up to 23 kg included",
+    "Fare non-refundable, taxes may be refundable",
+    "Free change, possible fare difference"
+   ],
+   "departure_token": "WyJDalJJVHpscmRrRTVlVFZDVlZsQlEwNDVWM2RDUnkwdExTMHRMUzB0TFhCbVltTmxPRUZCUVVGQlIzTlBZemRuVEV0aVVrVkJFZzFCUVRFMk9EZDhRVUV6TmlNeEdnc0k0c29GRUFJYUExVlRSRGdjY09MS0JRPT0iLFtbIkxBWCIsIjIwMjctMDItMTAiLCJERlciLG51bGwsIkFBIiwiMTY4NyJdLFsiREZXIiwiMjAyNy0wMi0xMCIsIk1BRCIsbnVsbCwiQUEiLCIzNiJdXV0="
+  },
+  {
+   "flights": [
+    {
+     "departure_airport": {
+      "name": "Los Angeles International Airport",
+      "id": "LAX",
+      "time": "2027-02-10 12:30"
+     },
+     "arrival_airport": {
+      "name": "Miami International Airport",
+      "id": "MIA",
+      "time": "2027-02-10 20:34"
+     },
+     "duration": 304,
+     "airplane": "Airbus A321neo",
+     "airline": "American",
+     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AA.png",
+     "travel_class": "Economy",
+     "flight_number": "AA 1025",
+     "ticket_also_sold_by": [
+      "Iberia"
+     ],
+     "legroom": "30 in",
+     "extensions": [
+      "Average legroom (30 in)",
+      "Free Wi-Fi",
+      "In-seat power & USB outlets",
+      "Stream media to your device",
+      "Carbon emissions estimate: 245 kg"
+     ]
+    },
+    {
+     "departure_airport": {
+      "name": "Miami International Airport",
+      "id": "MIA",
+      "time": "2027-02-10 22:35"
+     },
+     "arrival_airport": {
+      "name": "Adolfo Su\u00e1rez Madrid-Barajas Airport",
+      "id": "MAD",
+      "time": "2027-02-11 13:15"
+     },
+     "duration": 520,
+     "airplane": "Airbus A350",
+     "airline": "Iberia",
+     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/IB.png",
+     "travel_class": "Economy",
+     "flight_number": "IB 338",
+     "legroom": "31 in",
+     "extensions": [
+      "Average legroom (31 in)",
+      "Wi-Fi for a fee",
+      "In-seat power & USB outlets",
+      "On-demand video",
+      "Carbon emissions estimate: 425 kg"
+     ],
+     "overnight": true
+    }
+   ],
+   "layovers": [
+    {
+     "duration": 121,
+     "name": "Miami International Airport",
+     "id": "MIA"
+    }
+   ],
+   "total_duration": 945,
+   "carbon_emissions": {
+    "this_flight": 671000,
+    "typical_for_this_route": 686000,
+    "difference_percent": -2
+   },
+   "price": 933,
+   "type": "Multi-city",
+   "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/multi.png",
+   "extensions": [
+    "1 checked bag up to 23 kg included",
+    "Fare non-refundable, taxes may be refundable",
+    "Free change, possible fare difference"
+   ],
+   "departure_token": "WyJDalJJVHpscmRrRTVlVFZDVlZsQlEwNDVWM2RDUnkwdExTMHRMUzB0TFhCbVltTmxPRUZCUVVGQlIzTlBZemRuVEV0aVVrVkJFZzVCUVRFd01qVjhTVUl6TXpnak1Sb0xDT3JZQlJBQ0dnTlZVMFE0SEhEcTJBVT0iLFtbIkxBWCIsIjIwMjctMDItMTAiLCJNSUEiLG51bGwsIkFBIiwiMTAyNSJdLFsiTUlBIiwiMjAyNy0wMi0xMCIsIk1BRCIsbnVsbCwiSUIiLCIzMzgiXV1d"
+  },
+  {
+   "flights": [
+    {
+     "departure_airport": {
+      "name": "Los Angeles International Airport",
+      "id": "LAX",
+      "time": "2027-02-10 18:25"
+     },
+     "arrival_airport": {
+      "name": "Heathrow Airport",
+      "id": "LHR",
+      "time": "2027-02-11 13:05"
+     },
+     "duration": 640,
+     "airplane": "Boeing 787",
+     "airline": "American",
+     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AA.png",
+     "travel_class": "Economy",
+     "flight_number": "AA 136",
+     "ticket_also_sold_by": [
+      "Iberia"
+     ],
+     "legroom": "31 in",
+     "extensions": [
+      "Average legroom (31 in)",
+      "Free Wi-Fi",
+      "In-seat power & USB outlets",
+      "On-demand video",
+      "Carbon emissions estimate: 498 kg"
+     ],
+     "overnight": true
+    },
+    {
+     "departure_airport": {
+      "name": "Heathrow Airport",
+      "id": "LHR",
+      "time": "2027-02-11 15:00"
+     },
+     "arrival_airport": {
+      "name": "Adolfo Su\u00e1rez Madrid-Barajas Airport",
+      "id": "MAD",
+      "time": "2027-02-11 18:35"
+     },
+     "duration": 155,
+     "airplane": "Airbus A320",
+     "airline": "British Airways",
+     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+     "travel_class": "Economy",
+     "flight_number": "BA 466",
+     "ticket_also_sold_by": [
+      "Iberia"
+     ],
+     "legroom": "29 in",
+     "extensions": [
+      "Below average legroom (29 in)",
+      "Wi-Fi for a fee",
+      "In-seat USB outlet",
+      "Carbon emissions estimate: 121 kg"
+     ]
+    }
+   ],
+   "layovers": [
+    {
+     "duration": 115,
+     "name": "Heathrow Airport",
+     "id": "LHR"
+    }
+   ],
+   "total_duration": 910,
+   "carbon_emissions": {
+    "this_flight": 621000,
+    "typical_for_this_route": 686000,
+    "difference_percent": -9
+   },
+   "price": 934,
+   "type": "Multi-city",
+   "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/multi.png",
+   "extensions": [
+    "1 checked bag up to 23 kg included",
+    "Fare non-refundable, taxes may be refundable",
+    "Free change, possible fare difference"
+   ],
+   "departure_token": "WyJDalJJVHpscmRrRTVlVFZDVlZsQlEwNDVWM2RDUnkwdExTMHRMUzB0TFhCbVltTmxPRUZCUVVGQlIzTlBZemRuVEV0aVVrVkJFZzFCUVRFek5ueENRVFEyTmlNeEdnc0luTmtGRUFJYUExVlRSRGdjY0p6WkJRPT0iLFtbIkxBWCIsIjIwMjctMDItMTAiLCJMSFIiLG51bGwsIkFBIiwiMTM2Il0sWyJMSFIiLCIyMDI3LTAyLTExIiwiTUFEIixudWxsLCJCQSIsIjQ2NiJdXV0="
+  }
+ ],
+ "airports": [
+  {
+   "departure": [
+    {
+     "airport": {
+      "id": "LAX",
+      "name": "Los Angeles International Airport"
+     },
+     "city": "Los Angeles",
+     "country": "United States",
+     "country_code": "US",
+     "image": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTFuS2Y5_b7ZIl-g2Hm7jnG7zoi2uk0CQltF_DFbp6gIzfYznnOB6uJm9d6ePT5PJO5XM1j8vigwCNxRA",
+     "thumbnail": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcT4B0K7etaN3KgEgtU5dJajdcmLtB5QSDRYr4KqcwH1iWxMm7TIqwtcUTTHD5AmNyeeFIpVpTnbSDeuD_HVlkYzOam-TO9w1worRSGRTUo"
+    }
+   ],
+   "arrival": [
+    {
+     "airport": {
+      "id": "MAD",
+      "name": "Adolfo Su\u00e1rez Madrid-Barajas Airport"
+     },
+     "city": "Madrid",
+     "country": "Spain",
+     "country_code": "ES",
+     "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmeVXVi8Qf2opkC-xAX9Z8sqmXLNnCUyEBCH7lY9Du60ePIdqYcgUv_X08z5SxkepA5VBR3iRIMf2cRQ",
+     "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQE3EB-Tm8oy6YFOIxbhJY-zUj5c54BiVwOKamJRAcogeUidKas9ZrofZJVWQSiCADP_jfvrpPYRJ2PM3p1Sv_lzWcdo4ph1bLVdvASdA"
+    }
+   ]
+  },
+  {
+   "departure": [
+    {
+     "airport": {
+      "id": "MAD",
+      "name": "Adolfo Su\u00e1rez Madrid-Barajas Airport"
+     },
+     "city": "Madrid",
+     "country": "Spain",
+     "country_code": "ES",
+     "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmeVXVi8Qf2opkC-xAX9Z8sqmXLNnCUyEBCH7lY9Du60ePIdqYcgUv_X08z5SxkepA5VBR3iRIMf2cRQ",
+     "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQE3EB-Tm8oy6YFOIxbhJY-zUj5c54BiVwOKamJRAcogeUidKas9ZrofZJVWQSiCADP_jfvrpPYRJ2PM3p1Sv_lzWcdo4ph1bLVdvASdA"
+    }
+   ],
+   "arrival": [
+    {
+     "airport": {
+      "id": "CDG",
+      "name": "A\u00e9roport de Paris-Charles de Gaulle"
+     },
+     "city": "Paris",
+     "country": "France",
+     "country_code": "FR",
+     "image": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQGx8ii2KbSDdbdzfKye5oDN2bwBA6audqI7XUEf2iMRZezpn_ZbQe1ZIuvUSH-8XOMe958umDwSsAF1w",
+     "thumbnail": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSyQJ-woNs0iO22mPSkmRUM5gcsTbbYeypQ6BBTeFxXr90mqTxZl57Fdq2CDuLn4w7cKZ8TT9_zZhOpF57rIpA7yWKQnqKvkKIf9Y-qJDo"
+    }
+   ]
+  }
+ ]
+}
