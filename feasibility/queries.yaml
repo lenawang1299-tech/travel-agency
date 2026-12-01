@@ -1,0 +1,34 @@
+# Standard searches. Roll the dates forward if testing starts later.
+# All: 1 adult, economy, USD.
+queries:
+  - id: Q1
+    type: one_way
+    slices: [{from: LAX, to: MAD, date: "2027-02-10"}]
+  - id: Q2
+    type: return
+    slices: [{from: LAX, to: MAD, date: "2027-02-10"}, {from: MAD, to: LAX, date: "2027-02-24"}]
+  - id: Q3
+    type: return
+    checked_bags: 1
+    slices: [{from: LAX, to: MAD, date: "2027-02-10"}, {from: MAD, to: LAX, date: "2027-02-24"}]
+  - id: Q4
+    type: one_way
+    slices: [{from: SFO, to: BCN, date: "2027-02-11"}]
+  - id: Q5
+    type: multi_city
+    slices: [{from: LAX, to: MAD, date: "2027-02-10"}, {from: MAD, to: CDG, date: "2027-02-15"}, {from: LHR, to: LAX, date: "2027-02-22"}]
+  - id: Q6
+    type: one_way
+    slices: [{from: MAD, to: LHR, date: "2027-02-17"}]
+  - id: Q7
+    type: rail
+    slices: [{from: "London St Pancras", to: "Paris Nord", date: "2027-02-18"}]
+  - id: Q8
+    type: one_way
+    expect: no_offers
+    # Beyond the usual ~330-360 day booking horizon.
+    slices: [{from: LAX, to: MAD, date: "2028-06-15"}]
+  - id: Q9
+    type: one_way
+    # Near-term: set to about 3 weeks from the run date.
+    slices: [{from: LAX, to: MAD, date: "2026-12-22"}]

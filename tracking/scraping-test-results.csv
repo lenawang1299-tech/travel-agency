@@ -1,0 +1,1 @@
+timestamp_utc,source_id,query_id,origin_network,method,outcome,http_status,challenge_type,latency_s,offers_count,cheapest_total,currency,baggage_status,critical_fields_checked,critical_field_errors,cost_usd,evidence_path,notes
