@@ -15,6 +15,7 @@ Building starts only after we confirm we can reliably get real prices from at le
 - Per-attempt log: [tracking/scraping-test-results.csv](tracking/scraping-test-results.csv)
 - Other risk checks (seller links, multi-city, AI cost, WhatsApp, hosting): [docs/other-risk-checks.md](docs/other-risk-checks.md)
 - Agent prototype: [agents/](agents/feiwise_agents/run.py)
+- **Price service** (trip in, prices and where to buy out; HTTP API + Python): [docs/price-service.md](docs/price-service.md), code in [price_service/](price_service/)
 
 ## Project checklist
 
@@ -32,7 +33,7 @@ Building starts only after we confirm we can reliably get real prices from at le
 
 ### Product build (after GO)
 - [ ] Phase 0: source capability matrix, schemas, env template, architecture, backlog
-- [ ] Phase 1: reliable quote acquisition (two sources)
+- [ ] Phase 1: reliable quote acquisition (two sources). Price service v1 built on SerpApi + Firecrawl/Crawl4AI (`price_service/`); second independent price source still to add
 - [ ] Phase 2: route comparison and seven-agent coordination
 - [ ] Phase 3: promotions and monitoring
 - [ ] Phase 4: visual website integration

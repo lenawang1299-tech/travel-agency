@@ -1,0 +1,7 @@
+httpx>=0.27
+pydantic>=2.6
+fastapi>=0.110
+uvicorn>=0.29
+pytest>=8
+# Optional, for promotion pages read with a local browser (Firecrawl needs no install):
+# crawl4ai>=0.8.7   then, in cloud containers with a pre-installed browser: pip install "playwright==1.63.0"
