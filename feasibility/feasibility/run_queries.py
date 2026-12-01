@@ -25,8 +25,10 @@ def main() -> None:
     ap.add_argument("--queries")
     ap.add_argument("--ids")
     ap.add_argument("--max-cost", type=float, default=1.0)
+    ap.add_argument("--booking", action="store_true",
+                    help="serpapi: also fetch seller-by-seller prices for one-way searches (1 extra search each)")
     a = ap.parse_args()
-    limiter = Limiter(log.REPO / "evidence" / ".ratelimit.json")
+    limiter = Limiter(log.REPO / "tracking" / "ratelimit-state.json")
     spent = 0.0
 
     if a.source == "promo":
@@ -57,6 +59,10 @@ def main() -> None:
         log.append(source_id, q.query_id, "M0", r)
         best = r.cheapest
         print(q.query_id, r.outcome.value, len(r.offers), best.total + " " + best.currency if best else "", r.notes)
+        if a.booking and a.source == "serpapi" and q.type == "one_way" and best and best.offer_ref:
+            b = serpapi.booking_options(q, best.offer_ref)
+            log.append(source_id, q.query_id, "M0booking", b)
+            print(q.query_id, "booking", b.outcome.value, b.notes)
 
 
 if __name__ == "__main__":

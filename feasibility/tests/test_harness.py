@@ -137,3 +137,31 @@ def test_log_append(tmp_path, monkeypatch):
 def test_stage1b_price_count():
     from feasibility.stage1b_search import count_prices
     assert count_prices("Fly from $1,234 or US$ 689; bags $35, $9") == 2
+
+
+def test_queue_page_is_blocked():
+    from feasibility.detect import classify
+    from feasibility.contract import Challenge
+    body = "# Welcome to ba.com\nWe are experiencing high demand on ba.com at the moment.\nThank you for your patience."
+    assert classify(200, body) is Challenge.ACCESS_DENIED
+
+
+def test_serpapi_booking_options_parse():
+    from feasibility.contract import QuoteRequest
+    q = QuoteRequest.from_dict({"id": "Q1", "type": "one_way", "slices": [{"from": "LAX", "to": "MAD", "date": "2027-02-10"}]})
+    payload = {
+        "selected_flights": [{"flights": [{"departure_airport": {"id": "LAX", "time": "2027-02-10 15:00"},
+                                           "arrival_airport": {"id": "MAD", "time": "2027-02-11 11:00"},
+                                           "airline": "Iberia", "flight_number": "IB 352"}]}],
+        "booking_options": [
+            {"together": {"book_with": "Aer Lingus", "airline": True, "price": 354,
+                          "baggage_prices": ["1 free carry-on", "1st checked bag: 55"]}},
+            {"together": {"book_with": "Gotogate", "price": 510,
+                          "baggage_prices": ["1 free carry-on", "1st checked bag free"]}},
+            {"together": {"book_with": "No price"}},
+        ],
+    }
+    offers = serpapi.parse_booking_options(payload, q)
+    assert [o.total for o in offers] == ["354", "510"]
+    assert [o.checked_bag_status for o in offers] == ["not_included", "included"]
+    assert offers[0].conditions["seller"] == "Aer Lingus" and offers[0].segments[0].carrier == "Iberia"

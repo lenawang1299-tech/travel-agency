@@ -95,7 +95,7 @@ def main() -> None:
     ap.add_argument("--ids")
     a = ap.parse_args()
     ids = a.ids.split(",") if a.ids else list(Q1_LINKS)
-    limiter = Limiter(log.REPO / "evidence" / ".ratelimit.json")
+    limiter = Limiter(log.REPO / "tracking" / "ratelimit-state.json")
     for sid in ids:
         try:
             limiter.acquire(sid)

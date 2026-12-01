@@ -4,3 +4,4 @@ __pycache__/
 # Raw pages, screenshots and API responses stay local: they can be large and
 # some sites do not allow redistribution.
 evidence/
+.venv/

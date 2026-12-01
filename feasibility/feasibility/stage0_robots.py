@@ -60,7 +60,7 @@ def main() -> None:
         groups=set(a.groups.split(",")) if a.groups else None,
         ids=set(a.ids.split(",")) if a.ids else None,
     )
-    limiter = Limiter(REPO / "evidence" / ".ratelimit.json")
+    limiter = Limiter(REPO / "tracking" / "ratelimit-state.json")
     new = not OUT.exists()
     with client() as c, OUT.open("a", newline="") as f:
         w = csv.DictWriter(f, fieldnames=COLS)

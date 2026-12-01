@@ -1,0 +1,13 @@
+# Stage 3: repeat runs (started 2026-12-01)
+
+Tools: SerpApi (Google Flights data, with seller-by-seller booking options for one-way searches), Firecrawl and Crawl4AI (promotion pages). No Duffel (decision D12).
+
+**Schedule:** one round every 8 hours for 3 days, 9 rounds in all (`bash feasibility/run_round.sh`). Each round is about 12 SerpApi searches and 6 Firecrawl credits, so the whole stage uses about 110 of the 250 free SerpApi searches and about 55 of 1,000 Firecrawl credits. $0.
+
+**What is checked:** every search returns results each round (no blocks or errors); prices move in a believable way between rounds; the same sellers and bag fees keep appearing; promotion pages keep yielding fares. Rows go to `tracking/scraping-test-results.csv`; 24-hour site stops persist in `tracking/ratelimit-state.json`.
+
+## Rounds
+
+| Round | Time (UTC) | SerpApi | Booking options | Promotions |
+|---|---|---|---|---|
+| 1 | 2026-12-01 06:38 | 7 of 7 flight searches returned results; Q8 correctly empty | Q1 11 sellers, Q4 4 Turkish fare types with change/refund rules, Q6 19 sellers, Q9 3 sellers | Fares from Iberia (both tools), Air France (both), BA (Firecrawl), Secret Flying (Crawl4AI + plain). Norse and Vueling waiting out a 24-hour stop |

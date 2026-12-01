@@ -1,6 +1,6 @@
 # Feiwise
 
-Feiwise is a multi-agent (n8n) bargain-flight research product: it explores alternative airports, dates, city orders, and ticket structures, prices the complete journey, and emails the traveler when a worthwhile option appears.
+Feiwise is a multi-agent bargain-flight research product, built as AI agents in code (no n8n): it explores alternative airports, dates, city orders, and ticket structures, prices the complete journey, and emails the traveler when a worthwhile option appears.
 
 The full product plan lives in the project files (`Feiwise_Product_Implementation_Plan.md`). This repository tracks the build.
 

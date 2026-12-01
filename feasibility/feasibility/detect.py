@@ -25,6 +25,8 @@ _DENIED = re.compile(
     r"pardon our interruption|reference #[0-9a-f.]{8,}|error 1020|forbidden",
     re.I,
 )
+# Waiting-room / queue pages (e.g. "We are experiencing high demand"): a soft block.
+_QUEUE = re.compile(r"experiencing high demand|you are (now )?in (the )?(line|queue)|queue-it\.net|waiting room", re.I)
 _LOGIN = re.compile(r"(sign|log) ?in to (continue|see|view)|please (sign|log) ?in", re.I)
 
 _VENDORS = [
@@ -49,6 +51,8 @@ def classify(status: int | None, body: str, headers: dict | None = None) -> Chal
     # A short page saying "access denied" is a block; a long real page that happens
     # to contain the word "forbidden" is not.
     if len(text) < 5_000 and _DENIED.search(text):
+        return Challenge.ACCESS_DENIED
+    if _QUEUE.search(text) and len(text) < 5_000:
         return Challenge.ACCESS_DENIED
     if _LOGIN.search(text) and len(text) < 20_000:
         return Challenge.LOGIN_WALL

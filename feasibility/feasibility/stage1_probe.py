@@ -95,7 +95,7 @@ def main() -> None:
         groups=set(a.groups.split(",")) if a.groups else None,
         ids=set(a.ids.split(",")) if a.ids else None,
     ) if s["group"] != "api"]
-    limiter = Limiter(log.REPO / "evidence" / ".ratelimit.json")
+    limiter = Limiter(log.REPO / "tracking" / "ratelimit-state.json")
     for src in sources:
         for m in a.methods.split(","):
             try:
