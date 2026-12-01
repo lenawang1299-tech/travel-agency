@@ -231,7 +231,7 @@ sources:
 - id: G1
   name: Iberia offers
   group: promo
-  url: https://www.iberia.com/us/offers/
+  url: https://www.iberia.com/us/all-offers
   in_scope: true
 - id: G2
   name: British Airways offers
@@ -246,7 +246,7 @@ sources:
 - id: G4
   name: Vueling offers
   group: promo
-  url: https://www.vueling.com/en/vueling-services/offers
+  url: https://www.vueling.com/en/find-your-flight
   in_scope: true
 - id: G5
   name: Air France promotions

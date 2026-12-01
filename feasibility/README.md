@@ -40,3 +40,7 @@ Use `--ids D1,D10` or `--groups airline,promo` to limit a run. Results append to
 - Offline tests pass. The robots check, the web-request probe and the promotion-page fetch were exercised against a local test page.
 - **Not yet run against any real site or API.** The Duffel, SerpApi and Firecrawl adapters are written from public documentation and must be confirmed on the first real call.
 - Per-site price extractors for airline and booking websites (Stage 2) are written after Stage 1 shows which sites are reachable.
+
+Crawl4AI in the cloud environment: install `crawl4ai`, then pin `playwright==1.63.0` so it matches the pre-installed browser, and run with `PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers`. Do not run `playwright install`.
+
+Run log: Duffel (test token), SerpApi and Firecrawl/Crawl4AI were first run on 2026-12-01; see `../docs/stage2-api-results.md`.

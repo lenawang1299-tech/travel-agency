@@ -137,3 +137,10 @@ def test_log_append(tmp_path, monkeypatch):
 def test_stage1b_price_count():
     from feasibility.stage1b_search import count_prices
     assert count_prices("Fly from $1,234 or US$ 689; bags $35, $9") == 2
+
+
+def test_queue_page_is_blocked():
+    from feasibility.detect import classify
+    from feasibility.contract import Challenge
+    body = "# Welcome to ba.com\nWe are experiencing high demand on ba.com at the moment.\nThank you for your patience."
+    assert classify(200, body) is Challenge.ACCESS_DENIED

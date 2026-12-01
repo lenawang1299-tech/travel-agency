@@ -91,3 +91,37 @@ timestamp_utc,source_id,query_id,origin_network,method,outcome,http_status,chall
 2026-12-01T05:30:46Z,C2,Q1,cloud,M3,no_offers,202,none,21.87,0,,,,n,,0.0000,evidence/C2/20261201T053046Z_Q1_M3.html,search page; prices_seen=0; vendor=none_seen; final_url=https://flights.booking.com/flights/LAX.AIRPORT-MAD.AIRPORT/?type=ONEWAY&adults=1&cabinClass=ECONOMY
 2026-12-01T05:31:18Z,C3,Q1,cloud,M3,success,200,none,32.12,0,,,,n,,0.0000,evidence/C3/20261201T053118Z_Q1_M3.html,search page; prices_seen=46; vendor=cloudflare; final_url=https://www.priceline.com/m/fly/search/LAX-MAD-20270210/?cabin-class=ECO&num-adults=1
 2026-12-01T05:31:40Z,D3,Q1,cloud,M3,no_offers,200,none,22.28,0,,,,n,,0.0000,evidence/D3/20261201T053140Z_Q1_M3.html,search page; prices_seen=0; vendor=akamai; final_url=https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=MAD&d=2027-02-10&tt=1&sc=7&px=1&taxng=1&newH
+2026-12-01T05:53:58Z,A1,Q1,cloud,M0,success,201,none,2.42,28,353.31,USD,included,n,,0.0000,evidence/A1/20261201T055358Z_Q1_M0.json,"TEST MODE: not real fares, never count toward the gate"
+2026-12-01T05:54:01Z,A1,Q2,cloud,M0,success,201,none,3.48,147,680.42,USD,included,n,,0.0000,evidence/A1/20261201T055401Z_Q2_M0.json,"TEST MODE: not real fares, never count toward the gate"
+2026-12-01T05:54:04Z,A1,Q3,cloud,M0,success,201,none,3.05,147,657.42,USD,included,n,,0.0000,evidence/A1/20261201T055404Z_Q3_M0.json,"TEST MODE: not real fares, never count toward the gate"
+2026-12-01T05:54:07Z,A1,Q4,cloud,M0,success,201,none,2.47,58,353.55,USD,included,n,,0.0000,evidence/A1/20261201T055407Z_Q4_M0.json,"TEST MODE: not real fares, never count toward the gate"
+2026-12-01T05:54:23Z,A1,Q5,cloud,M0,success,201,none,16.72,56,682.38,USD,included,n,,0.0000,evidence/A1/20261201T055423Z_Q5_M0.json,"TEST MODE: not real fares, never count toward the gate"
+2026-12-01T05:54:25Z,A1,Q6,cloud,M0,success,201,none,1.55,54,71.55,USD,included,n,,0.0000,evidence/A1/20261201T055425Z_Q6_M0.json,"TEST MODE: not real fares, never count toward the gate"
+2026-12-01T05:54:25Z,A1,Q7,cloud,M0,unsupported,,none,0.00,0,,,,n,,0.0000,,flights only
+2026-12-01T05:54:26Z,A1,Q8,cloud,M0,success,201,none,0.52,3,365.89,USD,included,n,,0.0000,evidence/A1/20261201T055426Z_Q8_M0.json,"TEST MODE: not real fares, never count toward the gate"
+2026-12-01T05:54:30Z,A1,Q9,cloud,M0,success,201,none,4.44,18,346.36,USD,included,n,,0.0000,evidence/A1/20261201T055430Z_Q9_M0.json,"TEST MODE: not real fares, never count toward the gate"
+2026-12-01T05:54:54Z,A2,Q1,cloud,M0,success,200,none,7.34,9,354,USD,unknown,n,,0.0000,evidence/A2/20261201T055454Z_Q1_M0.json,
+2026-12-01T05:55:00Z,A2,Q2,cloud,M0,success,200,none,6.22,8,562,USD,unknown,n,,0.0000,evidence/A2/20261201T055500Z_Q2_M0.json,outbound list only; price is round-trip total
+2026-12-01T05:55:00Z,A2,Q3,cloud,M0,success,200,none,0.33,8,562,USD,unknown,n,,0.0000,evidence/A2/20261201T055500Z_Q3_M0.json,outbound list only; price is round-trip total
+2026-12-01T05:55:04Z,A2,Q4,cloud,M0,success,200,none,4.30,9,648,USD,unknown,n,,0.0000,evidence/A2/20261201T055504Z_Q4_M0.json,
+2026-12-01T05:55:16Z,A2,Q5,cloud,M0,success,200,none,11.25,8,897,USD,unknown,n,,0.0000,evidence/A2/20261201T055516Z_Q5_M0.json,
+2026-12-01T05:55:18Z,A2,Q6,cloud,M0,success,200,none,2.73,16,47,USD,unknown,n,,0.0000,evidence/A2/20261201T055518Z_Q6_M0.json,
+2026-12-01T05:55:18Z,A2,Q7,cloud,M0,unsupported,,none,0.00,0,,,,n,,0.0000,,flights only
+2026-12-01T05:55:26Z,A2,Q8,cloud,M0,no_offers,200,none,7.94,0,,,,n,,0.0000,evidence/A2/20261201T055526Z_Q8_M0.json,Google Flights hasn't returned any results for this query.
+2026-12-01T05:55:28Z,A2,Q9,cloud,M0,success,200,none,1.92,12,965,USD,unknown,n,,0.0000,evidence/A2/20261201T055528Z_Q9_M0.json,
+2026-12-01T05:56:55Z,G1,promo,cloud,firecrawl,success,200,none,4.35,0,,,,n,,0.0000,evidence/G1/20261201T055655Z_promo_firecrawl.md,Fixed URL /us/all-offers loads; reviewed: no fares in text (prices load later by script)
+2026-12-01T05:57:05Z,G1,promo,cloud,crawl4ai,success,301,none,4.13,0,,,,n,,0.0000,evidence/G1/20261201T055705Z_promo_crawl4ai.md,Fixed URL loads; reviewed: no fares in text (prices load later by script)
+2026-12-01T05:57:12Z,G1,promo,cloud,M1,blocked,403,access_denied,0.96,0,,,,n,,0.0000,evidence/G1/20261201T055712Z_promo_M1.md,16153 chars; extraction not yet verified
+2026-12-01T05:57:15Z,G2,promo,cloud,firecrawl,success,200,none,2.91,0,,,,n,,0.0000,evidence/G2/20261201T055715Z_promo_firecrawl.md,"Reviewed: fares in text, e.g. IAD-LHR $704"
+2026-12-01T05:57:24Z,G2,promo,cloud,crawl4ai,blocked,301,access_denied,1.99,0,,,,n,,0.0000,evidence/G2/20261201T055724Z_promo_crawl4ai.md,"Reviewed by hand: ""experiencing high demand"" waiting-room page; detector updated"
+2026-12-01T05:57:33Z,G2,promo,cloud,M1,success,200,none,0.62,0,,,,n,,0.0000,evidence/G2/20261201T055733Z_promo_M1.md,"Reviewed: page shell, no fares"
+2026-12-01T05:57:38Z,G3,promo,cloud,firecrawl,success,200,none,5.00,0,,,,n,,0.0000,evidence/G3/20261201T055738Z_promo_firecrawl.md,Reviewed: page now says all Norse Atlantic flights are cancelled from 27 Nov 2026; no deals
+2026-12-01T05:57:45Z,G3,promo,cloud,crawl4ai,blocked,200,empty_results_suspected,2.29,0,,,,n,,0.0000,evidence/G3/20261201T055745Z_promo_crawl4ai.md,8 chars; extraction not yet verified
+2026-12-01T05:57:53Z,G3,promo,cloud,M1,blocked,200,js_challenge,0.51,0,,,,n,,0.0000,evidence/G3/20261201T055753Z_promo_M1.md,25075 chars; extraction not yet verified
+2026-12-01T05:57:56Z,G4,promo,cloud,firecrawl,blocked,200,empty_results_suspected,2.77,0,,,,n,,0.0000,evidence/G4/20261201T055756Z_promo_firecrawl.md,New URL /en/find-your-flight is a generic tips page; offers URL still needs finding
+2026-12-01T05:58:07Z,G4,promo,cloud,crawl4ai,blocked,200,empty_results_suspected,3.78,0,,,,n,,0.0000,evidence/G4/20261201T055807Z_promo_crawl4ai.md,472 chars; extraction not yet verified
+2026-12-01T05:58:10Z,G5,promo,cloud,firecrawl,success,200,none,3.42,0,,,,n,,0.0000,evidence/G5/20261201T055810Z_promo_firecrawl.md,"Reviewed: promo fares in text, e.g. JFK-PAR round trip from USD 548"
+2026-12-01T05:58:21Z,G5,promo,cloud,crawl4ai,success,301,none,4.14,0,,,,n,,0.0000,evidence/G5/20261201T055821Z_promo_crawl4ai.md,Reviewed: promo cards found but prices blank (script not finished)
+2026-12-01T05:58:58Z,G6,promo,cloud,firecrawl,success,200,none,0.54,0,,,,n,,0.0000,evidence/G6/20261201T055858Z_promo_firecrawl.md,"Reviewed: deal index only, no fares"
+2026-12-01T05:59:10Z,G6,promo,cloud,crawl4ai,success,200,none,2.91,0,,,,n,,0.0000,evidence/G6/20261201T055910Z_promo_crawl4ai.md,"Reviewed: deals with fares, e.g. NYC-SJU $146"
+2026-12-01T05:59:19Z,G6,promo,cloud,M1,success,200,none,1.68,0,,,,n,,0.0000,evidence/G6/20261201T055919Z_promo_M1.md,Reviewed: deals with fares
