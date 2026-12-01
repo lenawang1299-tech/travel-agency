@@ -33,8 +33,11 @@ def _finish(src, method, text, status, t, cost=0.0) -> AttemptResult:
 
 def via_firecrawl(src: dict) -> AttemptResult:
     t = time.time()
+    body = {"url": src["url"], "formats": ["markdown"]}
+    if src.get("wait_s"):  # pages that fill in prices by script after loading
+        body["waitFor"] = int(src["wait_s"] * 1000)
     r = httpx.post(FIRECRAWL_URL, headers={"Authorization": f"Bearer {os.environ['FIRECRAWL_API_KEY']}"},
-                   json={"url": src["url"], "formats": ["markdown"]}, timeout=90)
+                   json=body, timeout=120)
     data = r.json().get("data", {}) if r.status_code < 400 else {}
     status = (data.get("metadata") or {}).get("statusCode", r.status_code)
     return _finish(src, "firecrawl", data.get("markdown", r.text), status, t)
@@ -43,11 +46,16 @@ def via_firecrawl(src: dict) -> AttemptResult:
 def via_crawl4ai(src: dict) -> AttemptResult:
     import asyncio
 
-    from crawl4ai import AsyncWebCrawler
+    from crawl4ai import AsyncWebCrawler, CrawlerRunConfig
+
+    cfg = CrawlerRunConfig()
+    if src.get("wait_s"):  # let script-loaded prices appear, and scroll to load lazy cards
+        cfg = CrawlerRunConfig(wait_until="load", page_timeout=90_000, delay_before_return_html=float(src["wait_s"]),
+                               scan_full_page=True)
 
     async def run():
         async with AsyncWebCrawler() as c:
-            return await c.arun(url=src["url"])
+            return await c.arun(url=src["url"], config=cfg)
 
     t = time.time()
     res = asyncio.run(run())

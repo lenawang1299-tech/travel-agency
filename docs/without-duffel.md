@@ -1,6 +1,6 @@
 # Can Feiwise work without Duffel? (2026-12-01)
 
-Lena asked whether every goal can be met without Duffel, since Duffel's live mode needs identity checks (open question P8). Short answer: **yes for six of the seven goals, and partly for the seventh (fees and ticket conditions)**. Claude's reading, not yet decided.
+Lena asked whether every goal can be met without Duffel, since Duffel's live mode needs identity checks (open question P8). Short answer: **yes for six of the seven goals, and mostly for the seventh (fees and ticket conditions)**. Claude's reading, not yet decided.
 
 New evidence from this check: one extra SerpApi call with Google's booking token for Q1 (LAX→MAD) returned **the same flight's price from 8 sellers**, with bag fees for each. Aer Lingus sold it for $354 (1st checked bag $55), Iberia for $474 (1st bag free), and online agencies from $478 to $513 (FlightHub, Gotogate, OneTravel and others). Raw response kept in `evidence/` (not committed). SerpApi free searches used so far: 8 of 250.
 
@@ -13,7 +13,7 @@ New evidence from this check: one extra SerpApi call with Google's booking token
 | S3 Promotions | Firecrawl got fares from BA and Air France; Crawl4AI from Secret Flying | Firecrawl + Crawl4AI | Covered on 3 of 6 pages; Iberia and Vueling need work. Never depended on Duffel |
 | S4 Unusually low fares | Every SerpApi search returns Google's price level, typical price range and price history, plus our own saved history | SerpApi price insights + own history | Covered |
 | S5 Monitor a trip | Re-run the user's SerpApi search on a schedule; scraped sites as a second check | SerpApi (+ scrapers) | Covered; volume needs a paid SerpApi plan past 250 searches a month |
-| S6 Details behind the price | Booking options give carry-on and checked-bag fees per seller; some results add "ticket changes for a fee". Taxes, full fare rules and exact connection-time rules are not given | SerpApi booking options; airline pages for the rest (Stage 2, untested) | **Partly covered.** This is the one goal where Duffel was clearly stronger |
+| S6 Details behind the price | Booking options give carry-on and checked-bag fees per seller. When the airline sells directly they also list each fare type with its rules: for SFO→BCN, Turkish Airlines showed Ecofly $648 (changes for a fee, no refunds) up to Primefly $828 (free changes, full refunds). Taxes are not split out | SerpApi booking options; airline pages for the rest | **Mostly covered** (update, round 1). Missing: tax breakdown, and fare rules when only agencies sell the flight |
 | S7 Verify before alerting | Re-run the search and the booking-options call just before alerting; confirms the price is still listed, not that a seat is held | SerpApi | Covered for "still listed"; true seat availability needs the airline's site |
 
 ## Go / no-go conditions without Duffel

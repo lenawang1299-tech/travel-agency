@@ -33,6 +33,8 @@ Optional: `pip install playwright && playwright install chromium` for the browse
 | 2–3 SerpApi | `python -m feasibility.run_queries --source serpapi` | Free up to 250 searches a month | SerpApi |
 | 2 Promotions | `python -m feasibility.run_queries --source promo` | $0, or Firecrawl credits | One sale page per airline per tool |
 
+Rate-limit state (per-site request times and 24-hour stops) is kept in `tracking/ratelimit-state.json` and committed, so the stops survive a fresh cloud container.
+
 Use `--ids D1,D10` or `--groups airline,promo` to limit a run. Results append to `tracking/scraping-test-results.csv`; raw evidence goes to `evidence/` (not committed).
 
 ## Status
