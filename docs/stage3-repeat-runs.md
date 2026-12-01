@@ -11,3 +11,4 @@ Tools: SerpApi (Google Flights data, with seller-by-seller booking options for o
 | Round | Time (UTC) | SerpApi | Booking options | Promotions |
 |---|---|---|---|---|
 | 1 | 2026-12-01 06:38 | 7 of 7 flight searches returned results; Q8 correctly empty | Q1 11 sellers, Q4 4 Turkish fare types with change/refund rules, Q6 19 sellers, Q9 3 sellers | Fares from Iberia (both tools), Air France (both), BA (Firecrawl), Secret Flying (Crawl4AI + plain). Norse and Vueling waiting out a 24-hour stop |
+| 2 | 2026-12-01 14:41 | 7 of 7 returned results, cheapest prices unchanged (Q1 $354, Q6 $47); Q8 correctly empty | Q1 12 sellers, Q4 4 Turkish fare types, Q6 5 sellers, Q9 2 sellers | Fares: Iberia (both tools), BA (Firecrawl), Air France (Crawl4AI only this round; Firecrawl text had no prices), Secret Flying (Crawl4AI + plain). BA blocks Crawl4AI with a waiting room. Norse and Vueling still in 24-hour stop. SerpApi searches left: 214 |
