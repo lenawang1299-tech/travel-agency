@@ -1,0 +1,43 @@
+checked_utc,source_id,source,robots_status,root_allowed,start_path_allowed,crawl_delay,sitemaps,bot_vendor,notes
+2026-12-01T05:12:53Z,B1,Google Flights,200,y,y,,1,none_seen,
+2026-12-01T05:12:54Z,B2,Skyscanner,200,y,y,,1,perimeterx,
+2026-12-01T05:12:54Z,B3,Kayak,200,y,y,,1,akamai,
+2026-12-01T05:12:55Z,B4,Momondo,200,y,y,,1,akamai,
+2026-12-01T05:12:55Z,B5,Kiwi.com,200,y,y,,3,none_seen,
+2026-12-01T05:12:56Z,B6,Trip.com,200,y,y,,0,akamai,
+2026-12-01T05:12:57Z,C1,Expedia,200,y,y,,0,akamai,
+2026-12-01T05:12:57Z,C2,Booking.com flights,202,,,,,none_seen,robots.txt not readable (none)
+2026-12-01T05:12:58Z,C3,Priceline,200,y,y,,0,cloudflare+perimeterx,
+2026-12-01T05:12:58Z,C4,eDreams,200,y,y,,0,cloudflare,
+2026-12-01T05:12:58Z,C5,CheapOair,403,,,,,akamai,robots.txt not readable (access_denied)
+2026-12-01T05:12:59Z,D1,Iberia,403,,,,,akamai,robots.txt not readable (access_denied)
+2026-12-01T05:13:00Z,D2,American Airlines,200,y,y,,1,none_seen,
+2026-12-01T05:13:00Z,D3,United,error,,,,,,ReadTimeout
+2026-12-01T05:13:30Z,D4,Delta,200,y,y,,1,akamai,
+2026-12-01T05:13:31Z,D5,British Airways,200,y,y,,0,akamai,
+2026-12-01T05:13:31Z,D6,Air France,200,y,y,,2,akamai,
+2026-12-01T05:13:32Z,D7,Lufthansa,200,y,y,,2,cloudflare+akamai,
+2026-12-01T05:13:33Z,D8,Air Europa,403,,,,,akamai,robots.txt not readable (access_denied)
+2026-12-01T05:13:33Z,D9,LEVEL,403,,,,,akamai,robots.txt not readable (access_denied)
+2026-12-01T05:13:33Z,D10,Norse Atlantic,200,y,y,,1,cloudflare,
+2026-12-01T05:13:34Z,D11,French bee,200,y,y,,1,akamai,
+2026-12-01T05:13:35Z,D12,Aer Lingus,200,y,y,,0,imperva,
+2026-12-01T05:13:35Z,E1,Ryanair,200,y,y,,1,none_seen,
+2026-12-01T05:13:36Z,E2,easyJet,200,y,y,,1,none_seen,
+2026-12-01T05:13:36Z,E3,Vueling,403,,,,,akamai,robots.txt not readable (access_denied)
+2026-12-01T05:13:37Z,E4,Wizz Air,200,y,y,,1,none_seen,
+2026-12-01T05:13:38Z,E5,Volotea,200,y,y,,814,imperva,
+2026-12-01T05:13:38Z,E6,Transavia,200,y,y,,1,cloudflare,
+2026-12-01T05:13:38Z,E7,Southwest,200,y,y,,7,akamai,
+2026-12-01T05:13:39Z,E8,Alaska Airlines,200,y,y,,2,cloudflare,
+2026-12-01T05:13:39Z,F1,Eurostar,200,y,y,,9,none_seen,
+2026-12-01T05:13:40Z,F2,Renfe,200,y,y,,1,none_seen,
+2026-12-01T05:13:41Z,F3,SNCF Connect,403,,,,,cloudflare+datadome,robots.txt not readable (captcha)
+2026-12-01T05:13:41Z,F4,Trainline,200,y,y,,49,none_seen,
+2026-12-01T05:13:41Z,F5,iryo,403,,,,,cloudflare,robots.txt not readable (access_denied)
+2026-12-01T05:13:42Z,G1,Iberia offers,403,,,,,akamai,robots.txt not readable (access_denied)
+2026-12-01T05:13:43Z,G2,British Airways offers,200,y,y,,0,akamai,
+2026-12-01T05:13:43Z,G3,Norse Atlantic deals,200,y,y,,1,cloudflare,
+2026-12-01T05:13:44Z,G4,Vueling offers,403,,,,,akamai,robots.txt not readable (access_denied)
+2026-12-01T05:13:44Z,G5,Air France promotions,200,y,y,,2,none_seen,
+2026-12-01T05:13:45Z,G6,Secret Flying,200,y,y,1,0,cloudflare,

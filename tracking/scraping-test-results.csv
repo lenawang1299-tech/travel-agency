@@ -1,1 +1,93 @@
 timestamp_utc,source_id,query_id,origin_network,method,outcome,http_status,challenge_type,latency_s,offers_count,cheapest_total,currency,baggage_status,critical_fields_checked,critical_field_errors,cost_usd,evidence_path,notes
+2026-12-01T05:14:13Z,B1,reach,cloud,M1,success,200,none,0.75,0,,,,n,,0.0000,evidence/B1/20261201T051413Z_reach_M1.html,reachability only; vendor=none_seen
+2026-12-01T05:14:30Z,B1,reach,cloud,M3,success,200,none,7.22,0,,,,n,,0.0000,evidence/B1/20261201T051430Z_reach_M3.html,reachability only; vendor=none_seen
+2026-12-01T05:14:30Z,B2,reach,cloud,M1,success,200,none,0.50,0,,,,n,,0.0000,evidence/B2/20261201T051430Z_reach_M1.html,reachability only; vendor=none_seen
+2026-12-01T05:14:46Z,B2,reach,cloud,M3,blocked,200,captcha,6.41,0,,,,n,,0.0000,evidence/B2/20261201T051446Z_reach_M3.html,reachability only; vendor=perimeterx
+2026-12-01T05:14:47Z,B3,reach,cloud,M1,success,200,none,0.91,0,,,,n,,0.0000,evidence/B3/20261201T051447Z_reach_M1.html,reachability only; vendor=none_seen
+2026-12-01T05:15:03Z,B3,reach,cloud,M3,success,200,none,7.04,0,,,,n,,0.0000,evidence/B3/20261201T051503Z_reach_M3.html,reachability only; vendor=none_seen
+2026-12-01T05:15:04Z,B4,reach,cloud,M1,success,200,none,0.90,0,,,,n,,0.0000,evidence/B4/20261201T051504Z_reach_M1.html,reachability only; vendor=none_seen
+2026-12-01T05:15:20Z,B4,reach,cloud,M3,success,200,none,6.71,0,,,,n,,0.0000,evidence/B4/20261201T051520Z_reach_M3.html,reachability only; vendor=none_seen
+2026-12-01T05:15:21Z,B5,reach,cloud,M1,success,200,none,0.96,0,,,,n,,0.0000,evidence/B5/20261201T051521Z_reach_M1.html,reachability only; vendor=cloudflare
+2026-12-01T05:15:37Z,B5,reach,cloud,M3,success,200,none,7.19,0,,,,n,,0.0000,evidence/B5/20261201T051537Z_reach_M3.html,reachability only; vendor=cloudflare
+2026-12-01T05:15:39Z,B6,reach,cloud,M1,success,200,none,1.22,0,,,,n,,0.0000,evidence/B6/20261201T051538Z_reach_M1.html,reachability only; vendor=akamai
+2026-12-01T05:15:55Z,B6,reach,cloud,M3,success,200,none,7.92,0,,,,n,,0.0000,evidence/B6/20261201T051555Z_reach_M3.html,reachability only; vendor=akamai
+2026-12-01T05:15:56Z,C1,reach,cloud,M1,rate_limited,429,none,0.54,0,,,,n,,0.0000,evidence/C1/20261201T051556Z_reach_M1.html,reachability only; vendor=akamai
+2026-12-01T05:16:12Z,C1,reach,cloud,M3,blocked,429,captcha,6.55,0,,,,n,,0.0000,evidence/C1/20261201T051612Z_reach_M3.html,reachability only; vendor=akamai
+2026-12-01T05:16:12Z,C3,reach,cloud,M1,success,200,none,0.61,0,,,,n,,0.0000,evidence/C3/20261201T051612Z_reach_M1.html,reachability only; vendor=cloudflare+perimeterx
+2026-12-01T05:16:29Z,C3,reach,cloud,M3,success,200,none,7.16,0,,,,n,,0.0000,evidence/C3/20261201T051629Z_reach_M3.html,reachability only; vendor=cloudflare
+2026-12-01T05:16:30Z,C4,reach,cloud,M1,blocked,200,js_challenge,0.68,0,,,,n,,0.0000,evidence/C4/20261201T051630Z_reach_M1.html,reachability only; vendor=cloudflare
+2026-12-01T05:16:46Z,C4,reach,cloud,M3,success,200,none,7.34,0,,,,n,,0.0000,evidence/C4/20261201T051646Z_reach_M3.html,reachability only; vendor=cloudflare
+2026-12-01T05:16:47Z,D2,reach,cloud,M1,blocked,403,access_denied,0.40,0,,,,n,,0.0000,evidence/D2/20261201T051647Z_reach_M1.html,reachability only; vendor=none_seen
+2026-12-01T05:17:03Z,D2,reach,cloud,M3,blocked,200,access_denied,6.81,0,,,,n,,0.0000,evidence/D2/20261201T051703Z_reach_M3.html,reachability only; vendor=akamai
+2026-12-01T05:17:04Z,D4,reach,cloud,M1,success,200,none,0.67,0,,,,n,,0.0000,evidence/D4/20261201T051704Z_reach_M1.html,reachability only; vendor=akamai
+2026-12-01T05:17:20Z,D4,reach,cloud,M3,success,200,none,7.15,0,,,,n,,0.0000,evidence/D4/20261201T051720Z_reach_M3.html,reachability only; vendor=akamai
+2026-12-01T05:17:21Z,D5,reach,cloud,M1,success,200,none,0.37,0,,,,n,,0.0000,evidence/D5/20261201T051721Z_reach_M1.html,reachability only; vendor=akamai
+2026-12-01T05:17:37Z,D5,reach,cloud,M3,success,200,none,6.72,0,,,,n,,0.0000,evidence/D5/20261201T051737Z_reach_M3.html,reachability only; vendor=akamai
+2026-12-01T05:18:07Z,D6,reach,cloud,M1,timeout,,none,30.29,0,,,,n,,0.0000,,
+2026-12-01T05:18:15Z,D6,reach,cloud,M3,success,200,none,7.44,0,,,,n,,0.0000,evidence/D6/20261201T051815Z_reach_M3.html,reachability only; vendor=akamai
+2026-12-01T05:18:15Z,D7,reach,cloud,M1,blocked,403,js_challenge,0.41,0,,,,n,,0.0000,evidence/D7/20261201T051815Z_reach_M1.html,reachability only; vendor=cloudflare
+2026-12-01T05:18:32Z,D7,reach,cloud,M3,success,200,none,7.20,0,,,,n,,0.0000,evidence/D7/20261201T051832Z_reach_M3.html,reachability only; vendor=cloudflare+akamai
+2026-12-01T05:18:32Z,D10,reach,cloud,M1,blocked,200,js_challenge,0.42,0,,,,n,,0.0000,evidence/D10/20261201T051832Z_reach_M1.html,reachability only; vendor=cloudflare
+2026-12-01T05:18:49Z,D10,reach,cloud,M3,success,200,none,6.86,0,,,,n,,0.0000,evidence/D10/20261201T051849Z_reach_M3.html,reachability only; vendor=cloudflare
+2026-12-01T05:18:50Z,D11,reach,cloud,M1,success,200,none,0.92,0,,,,n,,0.0000,evidence/D11/20261201T051850Z_reach_M1.html,reachability only; vendor=akamai
+2026-12-01T05:19:06Z,D11,reach,cloud,M3,success,200,none,7.27,0,,,,n,,0.0000,evidence/D11/20261201T051906Z_reach_M3.html,reachability only; vendor=akamai
+2026-12-01T05:19:07Z,D12,reach,cloud,M1,success,200,none,0.49,0,,,,n,,0.0000,evidence/D12/20261201T051907Z_reach_M1.html,reachability only; vendor=imperva
+2026-12-01T05:19:22Z,D12,reach,cloud,M3,success,200,none,6.10,0,,,,n,,0.0000,evidence/D12/20261201T051922Z_reach_M3.html,reachability only; vendor=imperva
+2026-12-01T05:19:23Z,E2,reach,cloud,M1,blocked,403,access_denied,0.51,0,,,,n,,0.0000,evidence/E2/20261201T051923Z_reach_M1.html,reachability only; vendor=akamai
+2026-12-01T05:19:38Z,E2,reach,cloud,M3,blocked,403,access_denied,6.03,0,,,,n,,0.0000,evidence/E2/20261201T051938Z_reach_M3.html,reachability only; vendor=akamai
+2026-12-01T05:19:39Z,E4,reach,cloud,M1,success,200,none,0.97,0,,,,n,,0.0000,evidence/E4/20261201T051939Z_reach_M1.html,reachability only; vendor=cloudflare+akamai
+2026-12-01T05:19:56Z,E4,reach,cloud,M3,success,200,none,8.18,0,,,,n,,0.0000,evidence/E4/20261201T051956Z_reach_M3.html,reachability only; vendor=cloudflare+akamai
+2026-12-01T05:19:57Z,E5,reach,cloud,M1,blocked,200,js_challenge,0.44,0,,,,n,,0.0000,evidence/E5/20261201T051957Z_reach_M1.html,reachability only; vendor=imperva
+2026-12-01T05:20:14Z,E5,reach,cloud,M3,success,200,none,7.69,0,,,,n,,0.0000,evidence/E5/20261201T052014Z_reach_M3.html,reachability only; vendor=none_seen
+2026-12-01T05:20:15Z,E6,reach,cloud,M1,blocked,403,js_challenge,0.39,0,,,,n,,0.0000,evidence/E6/20261201T052015Z_reach_M1.html,reachability only; vendor=cloudflare
+2026-12-01T05:20:31Z,E6,reach,cloud,M3,blocked,200,js_challenge,6.59,0,,,,n,,0.0000,evidence/E6/20261201T052031Z_reach_M3.html,reachability only; vendor=cloudflare
+2026-12-01T05:20:31Z,E7,reach,cloud,M1,success,200,none,0.57,0,,,,n,,0.0000,evidence/E7/20261201T052031Z_reach_M1.html,reachability only; vendor=akamai
+2026-12-01T05:20:48Z,E7,reach,cloud,M3,success,200,none,6.99,0,,,,n,,0.0000,evidence/E7/20261201T052048Z_reach_M3.html,reachability only; vendor=akamai
+2026-12-01T05:20:49Z,E8,reach,cloud,M1,success,200,none,0.96,0,,,,n,,0.0000,evidence/E8/20261201T052049Z_reach_M1.html,reachability only; vendor=none_seen
+2026-12-01T05:21:04Z,E8,reach,cloud,M3,success,200,none,6.14,0,,,,n,,0.0000,evidence/E8/20261201T052104Z_reach_M3.html,reachability only; vendor=none_seen
+2026-12-01T05:21:05Z,F1,reach,cloud,M1,success,200,none,1.06,0,,,,n,,0.0000,evidence/F1/20261201T052105Z_reach_M1.html,reachability only; vendor=none_seen
+2026-12-01T05:21:22Z,F1,reach,cloud,M3,success,200,none,7.85,0,,,,n,,0.0000,evidence/F1/20261201T052122Z_reach_M3.html,reachability only; vendor=none_seen
+2026-12-01T05:21:22Z,F2,reach,cloud,M1,success,200,none,0.66,0,,,,n,,0.0000,evidence/F2/20261201T052122Z_reach_M1.html,reachability only; vendor=none_seen
+2026-12-01T05:21:39Z,F2,reach,cloud,M3,success,200,none,6.99,0,,,,n,,0.0000,evidence/F2/20261201T052139Z_reach_M3.html,reachability only; vendor=none_seen
+2026-12-01T05:21:40Z,F4,reach,cloud,M1,success,200,none,0.82,0,,,,n,,0.0000,evidence/F4/20261201T052140Z_reach_M1.html,reachability only; vendor=datadome
+2026-12-01T05:21:56Z,F4,reach,cloud,M3,success,200,none,7.24,0,,,,n,,0.0000,evidence/F4/20261201T052156Z_reach_M3.html,reachability only; vendor=datadome
+2026-12-01T05:21:56Z,G2,reach,cloud,M1,success,200,none,0.40,0,,,,n,,0.0000,evidence/G2/20261201T052156Z_reach_M1.html,reachability only; vendor=akamai
+2026-12-01T05:22:13Z,G2,reach,cloud,M3,success,200,none,6.70,0,,,,n,,0.0000,evidence/G2/20261201T052213Z_reach_M3.html,reachability only; vendor=akamai
+2026-12-01T05:22:14Z,G3,reach,cloud,M1,blocked,200,js_challenge,1.73,0,,,,n,,0.0000,evidence/G3/20261201T052214Z_reach_M1.html,reachability only; vendor=cloudflare
+2026-12-01T05:22:30Z,G3,reach,cloud,M3,blocked,200,js_challenge,7.10,0,,,,n,,0.0000,evidence/G3/20261201T052230Z_reach_M3.html,reachability only; vendor=cloudflare
+2026-12-01T05:23:00Z,G5,reach,cloud,M1,timeout,,none,30.46,0,,,,n,,0.0000,,
+2026-12-01T05:23:08Z,G5,reach,cloud,M3,success,200,none,7.77,0,,,,n,,0.0000,evidence/G5/20261201T052308Z_reach_M3.html,reachability only; vendor=akamai
+2026-12-01T05:23:10Z,G6,reach,cloud,M1,success,200,none,2.13,0,,,,n,,0.0000,evidence/G6/20261201T052310Z_reach_M1.html,reachability only; vendor=cloudflare
+2026-12-01T05:23:26Z,G6,reach,cloud,M3,success,200,none,8.33,0,,,,n,,0.0000,evidence/G6/20261201T052326Z_reach_M3.html,reachability only; vendor=cloudflare
+2026-12-01T05:23:38Z,C2,reach,cloud,M1,success,202,none,0.50,0,,,,n,,0.0000,evidence/C2/20261201T052338Z_reach_M1.html,reachability only; vendor=none_seen
+2026-12-01T05:23:54Z,C2,reach,cloud,M3,success,202,none,6.91,0,,,,n,,0.0000,evidence/C2/20261201T052354Z_reach_M3.html,reachability only; vendor=none_seen
+2026-12-01T05:23:55Z,C5,reach,cloud,M1,blocked,403,access_denied,0.44,0,,,,n,,0.0000,evidence/C5/20261201T052355Z_reach_M1.html,reachability only; vendor=akamai
+2026-12-01T05:24:12Z,C5,reach,cloud,M3,success,200,none,7.55,0,,,,n,,0.0000,evidence/C5/20261201T052412Z_reach_M3.html,reachability only; vendor=akamai
+2026-12-01T05:24:13Z,D1,reach,cloud,M1,blocked,403,access_denied,1.03,0,,,,n,,0.0000,evidence/D1/20261201T052413Z_reach_M1.html,reachability only; vendor=akamai
+2026-12-01T05:24:30Z,D1,reach,cloud,M3,success,200,none,8.10,0,,,,n,,0.0000,evidence/D1/20261201T052430Z_reach_M3.html,reachability only; vendor=akamai
+2026-12-01T05:25:01Z,D3,reach,cloud,M1,timeout,,none,30.38,0,,,,n,,0.0000,,
+2026-12-01T05:25:08Z,D3,reach,cloud,M3,success,200,none,7.90,0,,,,n,,0.0000,evidence/D3/20261201T052508Z_reach_M3.html,reachability only; vendor=akamai
+2026-12-01T05:25:09Z,D8,reach,cloud,M1,blocked,403,access_denied,0.66,0,,,,n,,0.0000,evidence/D8/20261201T052509Z_reach_M1.html,reachability only; vendor=akamai
+2026-12-01T05:25:26Z,D8,reach,cloud,M3,success,200,none,7.24,0,,,,n,,0.0000,evidence/D8/20261201T052526Z_reach_M3.html,reachability only; vendor=akamai
+2026-12-01T05:25:26Z,D9,reach,cloud,M1,blocked,403,access_denied,0.46,0,,,,n,,0.0000,evidence/D9/20261201T052526Z_reach_M1.html,reachability only; vendor=akamai
+2026-12-01T05:25:44Z,D9,reach,cloud,M3,success,200,none,8.00,0,,,,n,,0.0000,evidence/D9/20261201T052544Z_reach_M3.html,reachability only; vendor=akamai
+2026-12-01T05:25:44Z,E3,reach,cloud,M1,blocked,403,access_denied,0.44,0,,,,n,,0.0000,evidence/E3/20261201T052544Z_reach_M1.html,reachability only; vendor=akamai
+2026-12-01T05:26:02Z,E3,reach,cloud,M3,success,200,none,7.88,0,,,,n,,0.0000,evidence/E3/20261201T052602Z_reach_M3.html,reachability only; vendor=akamai
+2026-12-01T05:26:02Z,F3,reach,cloud,M1,success,200,none,0.75,0,,,,n,,0.0000,evidence/F3/20261201T052602Z_reach_M1.html,reachability only; vendor=cloudflare
+2026-12-01T05:26:18Z,F3,reach,cloud,M3,blocked,403,captcha,6.48,0,,,,n,,0.0000,evidence/F3/20261201T052618Z_reach_M3.html,reachability only; vendor=cloudflare+datadome
+2026-12-01T05:26:19Z,F5,reach,cloud,M1,blocked,403,js_challenge,0.65,0,,,,n,,0.0000,evidence/F5/20261201T052619Z_reach_M1.html,reachability only; vendor=cloudflare
+2026-12-01T05:26:34Z,F5,reach,cloud,M3,blocked,403,captcha,6.10,0,,,,n,,0.0000,evidence/F5/20261201T052634Z_reach_M3.html,reachability only; vendor=cloudflare
+2026-12-01T05:26:35Z,G1,reach,cloud,M1,blocked,403,access_denied,1.10,0,,,,n,,0.0000,evidence/G1/20261201T052635Z_reach_M1.html,reachability only; vendor=akamai
+2026-12-01T05:27:30Z,G1,reach,cloud,M3,timeout,,none,45.85,0,,,,n,,0.0000,,
+2026-12-01T05:27:31Z,G4,reach,cloud,M1,blocked,403,access_denied,0.59,0,,,,n,,0.0000,evidence/G4/20261201T052731Z_reach_M1.html,reachability only; vendor=akamai
+2026-12-01T05:27:49Z,G4,reach,cloud,M3,error,404,none,8.53,0,,,,n,,0.0000,evidence/G4/20261201T052749Z_reach_M3.html,reachability only; vendor=akamai
+2026-12-01T05:28:12Z,B1,Q1,cloud,M3,success,200,none,22.73,0,,,,n,,0.0000,evidence/B1/20261201T052812Z_Q1_M3.html,search page; prices_seen=10; vendor=none_seen; final_url=https://www.google.com/travel/flights?q=Flights%20to%20MAD%20from%20LAX%20on%202027-02-10%20oneway&c
+2026-12-01T05:28:33Z,B2,Q1,cloud,M3,blocked,200,captcha,21.45,0,,,,n,,0.0000,evidence/B2/20261201T052833Z_Q1_M3.html,search page; prices_seen=0; vendor=perimeterx; final_url=https://www.skyscanner.com/sttc/px/captcha-v2/index.html?url=L3RyYW5zcG9ydC9mbGlnaHRzL2xheC9tYWQvMjc
+2026-12-01T05:28:55Z,B3,Q1,cloud,M3,success,200,none,22.24,0,,,,n,,0.0000,evidence/B3/20261201T052855Z_Q1_M3.html,search page; prices_seen=95; vendor=none_seen; final_url=https://www.kayak.com/flights/LAX-MAD/2027-02-10?sort=bestflight_a
+2026-12-01T05:29:17Z,B4,Q1,cloud,M3,success,200,none,21.75,0,,,,n,,0.0000,evidence/B4/20261201T052917Z_Q1_M3.html,search page; prices_seen=92; vendor=none_seen; final_url=https://www.momondo.com/flight-search/LAX-MAD/2027-02-10?sort=bestflight_a
+2026-12-01T05:29:39Z,B5,Q1,cloud,M3,success,200,none,22.26,0,,,,n,,0.0000,evidence/B5/20261201T052939Z_Q1_M3.html,search page; prices_seen=13; vendor=cloudflare; final_url=https://www.kiwi.com/en/search/results/los-angeles-california-united-states/madrid-spain/2027-02-10/
+2026-12-01T05:30:02Z,B6,Q1,cloud,M3,success,200,none,22.74,0,,,,n,,0.0000,evidence/B6/20261201T053002Z_Q1_M3.html,search page; prices_seen=53; vendor=akamai; final_url=https://www.trip.com/flights/showfarefirst?dcity=lax&acity=mad&ddate=2027-02-10&triptype=ow&class=y&
+2026-12-01T05:30:24Z,C1,Q1,cloud,M3,blocked,429,captcha,21.70,0,,,,n,,0.0000,evidence/C1/20261201T053024Z_Q1_M3.html,"search page; prices_seen=0; vendor=akamai; final_url=https://www.expedia.com/Flights-Search?trip=oneway&leg1=from:LAX,to:MAD,departure:2/10/2027TANYT&pas"
+2026-12-01T05:30:46Z,C2,Q1,cloud,M3,no_offers,202,none,21.87,0,,,,n,,0.0000,evidence/C2/20261201T053046Z_Q1_M3.html,search page; prices_seen=0; vendor=none_seen; final_url=https://flights.booking.com/flights/LAX.AIRPORT-MAD.AIRPORT/?type=ONEWAY&adults=1&cabinClass=ECONOMY
+2026-12-01T05:31:18Z,C3,Q1,cloud,M3,success,200,none,32.12,0,,,,n,,0.0000,evidence/C3/20261201T053118Z_Q1_M3.html,search page; prices_seen=46; vendor=cloudflare; final_url=https://www.priceline.com/m/fly/search/LAX-MAD-20270210/?cabin-class=ECO&num-adults=1
+2026-12-01T05:31:40Z,D3,Q1,cloud,M3,no_offers,200,none,22.28,0,,,,n,,0.0000,evidence/D3/20261201T053140Z_Q1_M3.html,search page; prices_seen=0; vendor=akamai; final_url=https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=MAD&d=2027-02-10&tt=1&sc=7&px=1&taxng=1&newH

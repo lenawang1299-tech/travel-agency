@@ -18,6 +18,7 @@ Status values: **Decided** (Lena has confirmed), **Recommended** (Claude's propo
 | D8 | 2026-11-30 | The final answer can be a combination of several tools, not limited to two, chosen as the safest and best-performing mix that together covers all seven goals. For example Firecrawl or Crawl4AI for promotions, combined with other tools for prices. | Lena's direction. No single tool covers every goal. | Decided |
 | D9 | 2026-11-30 | Build the test now. | Lena's go-ahead. The harness lives in `feasibility/`. | Decided |
 | D10 | 2026-11-30 | No personal accounts on any tool or website. No site or API may be able to block Lena's personal account. | Lena's requirement. The harness never logs in, uses an empty browser profile, and takes API keys only from separate-email accounts. | Decided |
+| D11 | 2026-12-01 | Low-volume tests may touch sites whose terms ban automated access, within the harness limits (10 s gap, 30 a day per site, stop after two challenges). No logins, no CAPTCHA solving, no proxies. Ryanair stays held back pending the legal-review note in the test plan. | Lena's answer to P2 on a decision card. | Decided |
 
 ## Facts that changed the plan
 
@@ -28,6 +29,7 @@ Status values: **Decided** (Lena has confirmed), **Recommended** (Claude's propo
 | F3 | 2026-11-30 | Duffel charges $0.005 per search beyond 1,500 searches per booking. Feiwise does not sell tickets. | Expect to pay for every Duffel search. | Recommended |
 | F4 | 2026-11-30 | Duffel says it offers more than 300 airlines. Its own pages confirm American Airlines, British Airways, Iberia, Lufthansa, Air France and KLM, and report easyJet going live in 2021. A new account gets most airlines at once; some need an extra request. The full current list was not readable from here. | Coverage for the specific LAX to Spain, Paris and UK airlines, and for budget carriers, is confirmed in the test, from the account's own airline list. | Recommended |
 | F5 | 2026-11-30 | The cloud workspace this project runs in cannot reach travel websites (its network settings block them). | Real-site test stages need a cloud environment with network access, or another approved place to run. | Recommended |
+| F6 | 2026-12-01 | First live run from a cloud server: real LAX to MAD fares loaded on Kayak, Momondo, Trip.com, Priceline, Kiwi.com and Google Flights. Skyscanner, Expedia, American, easyJet and Transavia blocked. Most airline sites need a headless browser. Details: `docs/stage1-results.md`. | Aggregators look like the main scraped price source; blocked sites need APIs or are dropped. One visit each, so reliability is still unproven. | Recommended |
 
 ## Recommended by Claude, awaiting Lena's confirmation
 
@@ -46,9 +48,9 @@ Status values: **Decided** (Lena has confirmed), **Recommended** (Claude's propo
 | # | Date raised | Question | Why it matters | Status |
 |---|---|---|---|---|
 | P1 | 2026-11-30 | Is the $50 total spending cap for the test OK, with the per-stage caps in the test plan? | No paid step starts without it. | Pending |
-| P2 | 2026-11-30 | May the test touch sites whose terms ban automated access (at low volume), or should they be excluded? | Decides how many of the big sites are tested at all. | Pending |
+| P2 | 2026-11-30 | May the test touch sites whose terms ban automated access (at low volume), or should they be excluded? | Decides how many of the big sites are tested at all. | Answered: yes, low volume (D11) |
 | P3 | 2026-11-30 | May tests run from Lena's own computer as well as a cloud server? | Home connections are blocked less, but her home internet could be flagged by a site. | Pending |
 | P4 | 2026-11-30 | Lena to open Duffel, SerpApi and (optional) Firecrawl accounts with a separate, non-personal email and provide the keys as environment secrets. | Needed for the API part of the test; free tiers cover the test. Claude cannot open accounts on her behalf. | Pending |
 | P5 | 2026-11-30 | Proxy networks are ruled out (D7). Still open: is Scrapling's stealth mode also ruled out? Until answered it is not used. | Raises reach but also terms-of-service risk. | Pending (proxies decided) |
 | P6 | 2026-11-30 | Plan the test for private, personal use first, with public launch as a later decision? Or plan for public launch from the start? | Private-first relaxes the "works from a cloud server" requirement and lowers legal exposure; public-first keeps the stricter bar. | Pending |
-| P7 | 2026-11-30 | Where should the real-site stages run? Options: a cloud environment with network access to travel sites, or Lena's computer. | The current cloud workspace is blocked from travel sites (F5). Building the test is approved (D9). | Pending |
+| P7 | 2026-11-30 | Where should the real-site stages run? Options: a cloud environment with network access to travel sites, or Lena's computer. | The current cloud workspace is blocked from travel sites (F5). Building the test is approved (D9). | Answered: Lena set up an unrestricted cloud environment; Stage 0 and 1 ran there on 2026-12-01 |
