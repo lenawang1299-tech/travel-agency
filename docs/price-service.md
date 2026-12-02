@@ -1,10 +1,10 @@
-# Feiwise price service
+# Flywise price service
 
-The price service is the part of Feiwise that gets real flight prices. You give it a trip, and it returns normalized prices plus every place to buy. Everything else (agents, website, WhatsApp) calls it. **You do not need to read its code to use it.** This page is the whole contract.
+The price service is the part of Flywise that gets real flight prices. You give it a trip, and it returns normalized prices plus every place to buy. Everything else (agents, website, WhatsApp) calls it. **You do not need to read its code to use it.** This page is the whole contract.
 
 - Code: `price_service/` (Python package `feiwise_prices`)
 - Sources: Google Flights data through SerpApi (prices, sellers, bag fees, fare types), and airline sale pages read with Firecrawl or Crawl4AI (promotion leads). Decided in D12; Duffel can be added later.
-- Feiwise never books (D14). Each price comes with links to the sellers.
+- Flywise never books (D14). Each price comes with links to the sellers.
 - WhatsApp is **not** in here. The service produces *events* (price drop, target reached, …); the agents/website send the messages.
 
 ## 1. Run it

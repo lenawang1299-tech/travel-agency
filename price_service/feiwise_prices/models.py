@@ -99,7 +99,7 @@ class Segment(BaseModel):
 
 
 class Seller(BaseModel):
-    """One place to buy. Feiwise never books: it sends the user here."""
+    """One place to buy. Flywise never books: it sends the user here."""
 
     name: str
     price: str = Field(description="Decimal string in `currency`, for the part named in `covers`")
@@ -113,7 +113,7 @@ class Seller(BaseModel):
     checked_bag_fee: Optional[str] = Field(None, description="First checked bag fee when the seller states an amount")
     price_with_bags: Optional[str] = Field(
         None, description="One-way only: price + stated bag fee x checked_bags x adults. None when unknown")
-    link: Optional[str] = Field(None, description="Feiwise redirect URL (/go/<id>) that opens this seller's page for the flight")
+    link: Optional[str] = Field(None, description="Flywise redirect URL (/go/<id>) that opens this seller's page for the flight")
     booking_request: Optional[dict] = Field(None, description="Raw {url, post_data} form from Google; /go/<id> submits it for you")
 
 

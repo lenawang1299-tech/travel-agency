@@ -1,4 +1,4 @@
-# Feiwise System Design Plan
+# Flywise System Design Plan
 
 **Version:** 1.0, 2 December 2026
 **Author:** Lena Wang
@@ -9,11 +9,11 @@
 
 ## 1. Summary
 
-Feiwise is a multi-agent system that finds the cheapest way to fly somewhere. It does the manual work a careful bargain hunter does today. That person checks the nonstop flight, then normal tickets with a layover, then nearby airports and dates. Then they try building the trip from **two separate tickets** through a hub city (for example Los Angeles to New York on one ticket, and New York to Madrid on another). Finally they check airline sale pages. Feiwise compares all of these ways to travel, returns the cheapest ones, and always shows the **baseline** (the nonstop flight's price) next to them so the saving is clear.
+Flywise is a multi-agent system that finds the cheapest way to fly somewhere. It does the manual work a careful bargain hunter does today. That person checks the nonstop flight, then normal tickets with a layover, then nearby airports and dates. Then they try building the trip from **two separate tickets** through a hub city (for example Los Angeles to New York on one ticket, and New York to Madrid on another). Finally they check airline sale pages. Flywise compares all of these ways to travel, returns the cheapest ones, and always shows the **baseline** (the nonstop flight's price) next to them so the saving is clear.
 
-Six AI agents share the work. They decide **what to search and how to explain it**. Plain code does everything that involves a number: fetching prices, adding up totals, checking connection times, and verifying that every price the AI mentions really exists in the data. Feiwise never books or sells tickets. It links the traveler to the airline or agency that sells the flight. Tracked trips are re-checked every 6 hours, and price drops are sent on WhatsApp.
+Six AI agents share the work. They decide **what to search and how to explain it**. Plain code does everything that involves a number: fetching prices, adding up totals, checking connection times, and verifying that every price the AI mentions really exists in the data. Flywise never books or sells tickets. It links the traveler to the airline or agency that sells the flight. Tracked trips are re-checked every 6 hours, and price drops are sent on WhatsApp.
 
-**What makes it different from Google Flights or Kayak:** those sites search the trip you type. Feiwise searches the trips you didn't think to type. It tries separate-ticket combinations through hub cities, nearby airports and dates, and an AI picks the deal sites to check for each destination. Then it explains the trade-off (saving vs. risk) in plain words.
+**What makes it different from Google Flights or Kayak:** those sites search the trip you type. Flywise searches the trips you didn't think to type. It tries separate-ticket combinations through hub cities, nearby airports and dates, and an AI picks the deal sites to check for each destination. Then it explains the trade-off (saving vs. risk) in plain words.
 
 ---
 
@@ -32,8 +32,8 @@ Six AI agents share the work. They decide **what to search and how to explain it
 
 ### 2.2 Out of scope
 
-- **Booking or payment.** Feiwise links to sellers only (decision D14).
-- **Visa advice.** Feiwise flags routes that may need entry or transit documents and links to the official government page. It never says a visa is not needed (D28).
+- **Booking or payment.** Flywise links to sellers only (decision D14).
+- **Visa advice.** Flywise flags routes that may need entry or transit documents and links to the official government page. It never says a visa is not needed (D28).
 - **Trains.** Nice to have later (D16).
 
 ---
@@ -112,7 +112,7 @@ The agent layer reaches the tool layer only through documented HTTP calls ([pric
 
 ### 5.1 External services
 
-| Tool | What it is | What Feiwise uses it for | Cost |
+| Tool | What it is | What Flywise uses it for | Cost |
 |---|---|---|---|
 | **Claude API** (Anthropic) | Large language models | Runs the six agents | Per token (Section 12) |
 | **SerpApi**, Google Flights engine | A service that runs a Google Flights search on its own servers and returns the results as structured data | All flight prices: flight options, prices, stops, times, Google's "typical price" range, and the **seller list** for one flight (every airline and agency selling it, with price, bag fees and fare rules). The only flight data source for now (D24) | Free: 250 searches a month. Starter: $25 for 1,000 |
@@ -378,7 +378,7 @@ All prices in this mock are illustrative (Section 10).
 ### 9.2 WhatsApp alert
 
 ```
-Feiwise: LA -> Madrid on 10 Feb dropped to $340 (was $401), JetBlue + Iberia, 2 tickets.
+Flywise: LA -> Madrid on 10 Feb dropped to $340 (was $401), JetBlue + Iberia, 2 tickets.
 Nonstop is $612. See all sellers: https://www.google.com/travel/flights?...
 ```
 
@@ -539,7 +539,7 @@ These are estimates. The agents will log `usage` from every API response, so the
 - **Test set (D30).** 10 to 20 fixed trips (for example LA to Madrid, LA to London, LA to Tokyo, San Francisco to Paris), each with a known good answer recorded from a manual search. After every change the test set is re-run.
 - **Metrics:** cheapest true total found vs. the manual answer; saving vs. baseline; how often a combo wins; grounding errors (target 0); invalid connections shown (target 0); SerpApi searches per trip (target 18 or fewer); time to answer (target under 3 minutes); Claude cost per trip.
 - **Combo log.** Every pairing tried, with its total and the reason it was kept or rejected, is stored. It feeds the "we compared 31 options" line and makes mistakes easy to trace.
-- **Does the combo idea pay off?** The test set doubles as the experiment: on how many routes does a separate-ticket combo beat the best one-ticket price by the margin? Because Feiwise compares every way to travel, the product still returns the cheapest option when combos do not win.
+- **Does the combo idea pay off?** The test set doubles as the experiment: on how many routes does a separate-ticket combo beat the best one-ticket price by the margin? Because Flywise compares every way to travel, the product still returns the cheapest option when combos do not win.
 
 ---
 
@@ -561,7 +561,7 @@ These are estimates. The agents will log `usage` from every API response, so the
 
 - **Baseline:** the price of the nonstop flight on the traveler's route; shown with every answer.
 - **One-ticket trip:** a journey on one booking, even with a layover. If the first flight is late, the airline must rebook the traveler.
-- **Separate tickets (combo):** two bookings joined at a hub city by Feiwise. Cheaper sometimes, but the connection is not protected.
+- **Separate tickets (combo):** two bookings joined at a hub city by Flywise. Cheaper sometimes, but the connection is not protected.
 - **Hub:** a large airport where many routes meet (New York JFK, Boston, London Heathrow).
 - **Seller list:** every airline and agency selling one specific itinerary, with its price.
 - **Grounding check:** code that confirms every price and seller in the AI's answer exists in the search data.

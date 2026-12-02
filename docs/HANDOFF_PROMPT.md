@@ -4,7 +4,7 @@ Paste everything below the line into the new Claude (Claude Code, or a claude.ai
 
 ---
 
-You are continuing **Feiwise**, a bargain-flight research product built by Lena Wang for a class final project, with the long-term goal of a real public product. Another Claude (on a Max plan) did the research, the scraping feasibility tests and the **price service**. Your job is to build the rest: the AI agents, the website, WhatsApp alerts, and trip monitoring. You are on a **Pro plan with usage limits**, so work in small steps (see "How to work" at the end).
+You are continuing **Flywise**, a bargain-flight research product built by Lena Wang for a class final project, with the long-term goal of a real public product. Another Claude (on a Max plan) did the research, the scraping feasibility tests and the **price service**. Your job is to build the rest: the AI agents, the website, WhatsApp alerts, and trip monitoring. You are on a **Pro plan with usage limits**, so work in small steps (see "How to work" at the end).
 
 ## 1. Read these first, in this order
 
@@ -15,14 +15,14 @@ All paths are in the GitHub repository `lenawang1299-tech/travel-agency`.
 3. `docs/decision-log.md`: every decision Lena made (D1 to D33, plus R10 to R12 which she accepted), facts found (F1 to F15), Claude's recommendations still waiting for her and open questions (P1 to P11). **Decided items are rules. Recommended and Pending items are not decided; ask Lena before treating them as rules.** Add every new decision here.
 4. `docs/price-service-quickstart.md` (one page: run it, call it, handle errors), then `docs/price-service.md`: the full contract of the price service (`price_service/`, package `feiwise_prices`). This is your only interface to flight prices, sellers, tracking and promotions.
 5. `docs/other-risk-checks.md`: seller links, multi-city, AI cost, WhatsApp, hosting cost. Most of what you build is shaped by it.
-6. `Feiwise_Product_Implementation_Plan.md` (Lena keeps it in her project files; ask her to upload it if you cannot see it): the full product spec. Sections 4 to 7, 9 to 11 and 14 matter most for you. Its seven-agent line-up is replaced by the six agents in `docs/system-design.md`.
+6. `Flywise_Product_Implementation_Plan.md` (Lena keeps it in her project files; ask her to upload it if you cannot see it): the full product spec. Sections 4 to 7, 9 to 11 and 14 matter most for you. Its seven-agent line-up is replaced by the six agents in `docs/system-design.md`.
 7. `agents/`: a small working prototype of the agent pattern to build on.
 
 Only skim the feasibility material (`docs/scraping-feasibility-test-plan.md`, `docs/stage*-*.md`, `feasibility/`, `tracking/`). It is history and evidence, not something to extend.
 
-## 2. What Feiwise is
+## 2. What Flywise is
 
-A traveller describes a trip ("LA to Madrid in February, flexible by a few days, one checked bag"). Feiwise compares **every way to travel**: nonstop, one ticket with a layover, **separate tickets through a hub city** (for example LAX to JFK + JFK to MAD), nearby airports and nearby dates. It returns the cheapest options with **where to buy** them, and always shows the **baseline** (the nonstop price) next to them. A separate-ticket combo appears only when it wins. The traveller can turn on tracking; Feiwise re-checks prices on a schedule and sends a short **WhatsApp** message when a worthwhile, re-verified improvement appears.
+A traveller describes a trip ("LA to Madrid in February, flexible by a few days, one checked bag"). Flywise compares **every way to travel**: nonstop, one ticket with a layover, **separate tickets through a hub city** (for example LAX to JFK + JFK to MAD), nearby airports and nearby dates. It returns the cheapest options with **where to buy** them, and always shows the **baseline** (the nonstop price) next to them. A separate-ticket combo appears only when it wins. The traveller can turn on tracking; Flywise re-checks prices on a schedule and sends a short **WhatsApp** message when a worthwhile, re-verified improvement appears.
 
 Reference scenario: Los Angeles to Spain, Paris and the UK, one adult, flexible dates.
 
@@ -31,7 +31,7 @@ Reference scenario: Los Angeles to Spain, Paris and the UK, one adult, flexible 
 - **Compare every way to travel, return the cheapest, always show the nonstop baseline** (D20, D21). A separate-ticket combo counts as a win only if it beats the cheapest one-ticket option by at least $50 and 10% (R10). Every combo shows a risk label and the missed-connection warning (D25). Connection gaps follow R12.
 - **Models: Sonnet 5.5 or cheaper, fixed per agent** (D23). Sonnet 5.5 for Orchestrator, Trip explorer, Risk and cost checker, Recommendation; Haiku 5.5 for Deal scout and Watch and alert. If output fails validation, retry once (Haiku agents on Sonnet). No Opus unless Sonnet proves not good enough on the test set.
 - **SerpApi is the only flight data source for now** (D24). Hard cap of 18 SerpApi searches per trip search (R11).
-- **No booking, ever.** Feiwise shows every seller (airlines and agencies) with prices and links the user there (D14).
+- **No booking, ever.** Flywise shows every seller (airlines and agencies) with prices and links the user there (D14).
 - **WhatsApp, not email**, for alerts and as a chat interface (D15).
 - **No n8n.** Coordination is AI agents in code: an orchestrator agent that calls specialist agents as tools, plus a backend scheduled job for monitoring (D13).
 - **No personal accounts** on any tool or site. API keys come only from accounts Lena opens with a separate project email (D10). Never ask her to log into a personal account for the product.

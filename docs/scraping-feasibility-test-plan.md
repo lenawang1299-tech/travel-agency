@@ -1,11 +1,11 @@
 # Scraping Feasibility Test Plan
 
 Status: Draft for owner review · Created 2026-12-01 · Owner: Lena
-Related: Feiwise Product and Implementation Plan v1.0, Sections 7, 8, 10 (Phase 0 and Phase 1)
+Related: Flywise Product and Implementation Plan v1.0, Sections 7, 8, 10 (Phase 0 and Phase 1)
 
 ## 1. Why this test exists
 
-Feiwise only works if it can get real, correct flight and rail prices from more than one source. Before we build the portal, agents, or monitoring, we test that one question on as many sites as practical:
+Flywise only works if it can get real, correct flight and rail prices from more than one source. Before we build the portal, agents, or monitoring, we test that one question on as many sites as practical:
 
 > For each candidate site, can we retrieve correct prices for a realistic trip, repeatedly, without a person stepping in, through a method we are comfortable using?
 
@@ -274,7 +274,7 @@ Also reported per source: which of goals S1 to S7 it supports, highest method ne
 
 **Coverage bonus (Lena's "the more the better").** Beyond the gate, the final report gives a coverage score: the count of Green and Amber sources per group (A to G). This sets the realistic source list for the product, and anything Amber becomes backlog rather than a launch promise.
 
-**Honest expectation going in:** the most likely result is GO or GO-narrow driven by APIs (Duffel, SerpApi) plus a handful of smaller airline, rail, and promotion sites, with most big metasearch and OTA sites Red from a datacenter. That would still support the product, because Feiwise's value is in combining, costing, and monitoring, not in matching every site's coverage.
+**Honest expectation going in:** the most likely result is GO or GO-narrow driven by APIs (Duffel, SerpApi) plus a handful of smaller airline, rail, and promotion sites, with most big metasearch and OTA sites Red from a datacenter. That would still support the product, because Flywise's value is in combining, costing, and monitoring, not in matching every site's coverage.
 
 ## 11. Budget and timeline
 

@@ -1,4 +1,4 @@
-"""Tiny Feiwise prototype: an orchestrator agent that calls specialist tools, then a deal analyst.
+"""Tiny Flywise prototype: an orchestrator agent that calls specialist tools, then a deal analyst.
 
     python -m feiwise_agents.run --trip "LAX to Madrid on 10 Feb 2027, one way" [--live] [--model ...]
 
@@ -27,12 +27,12 @@ from .schemas import DealReport, grounding_errors
 # $ per million tokens (input, output), Anthropic list prices, checked 2026-12-01.
 PRICES = {"claude-opus-5-5": (4.0, 20.0), "claude-sonnet-5-5": (2.0, 10.0), "claude-haiku-5-5": (0.10, 0.50)}
 
-ORCH_SYSTEM = """You are Feiwise's orchestrator. A traveller describes a trip. Work out origin and
+ORCH_SYSTEM = """You are Flywise's orchestrator. A traveller describes a trip. Work out origin and
 destination airport codes and the date (YYYY-MM-DD), call search_flights once, then call
 get_seller_prices for the two or three most promising options (cheapest, and cheapest non-stop
 if any). Do not invent prices. When done, reply with one short line: DONE."""
 
-ANALYST_SYSTEM = """You are Feiwise's deal analyst. Using ONLY the JSON data given, pick the best
+ANALYST_SYSTEM = """You are Flywise's deal analyst. Using ONLY the JSON data given, pick the best
 1 to 3 ways to buy this trip. Copy option ids, sellers and prices exactly. Prefer the airline
 itself when it costs at most $20 more than an agency. Mention checked-bag costs when they change
 the ranking. Verdict: great_deal if the price is below Google's typical range, wait if above,

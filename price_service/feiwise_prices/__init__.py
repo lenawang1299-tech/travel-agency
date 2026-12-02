@@ -1,4 +1,4 @@
-"""Feiwise price service: trip in, normalized flight prices and where to buy out.
+"""Flywise price service: trip in, normalized flight prices and where to buy out.
 
 Quick use from Python:
 
