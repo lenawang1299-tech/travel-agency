@@ -39,3 +39,19 @@ def test_report_schema_rejects_bad_json():
     import pydantic, pytest
     with pytest.raises(pydantic.ValidationError):
         DealReport.model_validate_json(json.dumps({"verdict": "fair", "picks": [{"option_id": "F1"}]}))
+
+
+def test_same_seller_several_fares():
+    """One seller can list several fares (Basic, Main, ...) for the same flights.
+    Any of them passes; a price that matches none still fails."""
+    from feiwise_agents.schemas import FlightOption, SellerOffer
+    opt = FlightOption(option_id="C1", price_usd=856, carriers=["Delta"], flight_numbers=["DL 1"], stops=2,
+                       duration_min=900, departs="2026-12-23 19:10", arrives="2026-12-25 15:45")
+    offers = [SellerOffer(seller="Delta", price_usd=x, airline_direct=True) for x in (856, 1096, 1201, 1416, 2495)]
+    ok = DealReport(verdict="fair", picks=[Pick(option_id="C1", seller="Delta", price_usd=856, why="Cheapest"),
+                                           Pick(option_id="C1", seller="Delta", price_usd=1096, why="Main")],
+                    whatsapp_text="x")
+    assert grounding_errors(ok, {"C1": opt}, {"C1": offers}) == []
+    bad = DealReport(verdict="fair", picks=[Pick(option_id="C1", seller="Delta", price_usd=900, why="x")], whatsapp_text="x")
+    errs = grounding_errors(bad, {"C1": opt}, {"C1": offers})
+    assert len(errs) == 1 and "not one of 856, 1096" in errs[0]
