@@ -84,7 +84,7 @@ Building starts only after we confirm we can reliably get real prices from at le
 ### Product build (after GO)
 - [ ] Phase 0: source capability matrix, schemas, env template, architecture, backlog
 - [ ] Phase 1: reliable quote acquisition (two sources). Price service v1 built on SerpApi + Firecrawl/Crawl4AI (`price_service/`); second independent price source still to add
-- [ ] Phase 2: route comparison and seven-agent coordination
+- [ ] Phase 2: route comparison and agent coordination. Stage 1 agents built (`agents/`, D31): Orchestrator, Trip explorer, Risk and cost checker, Recommendation, combo tool, grounding check; tested with a scripted model and sample data. First real-model run waits on `ANTHROPIC_API_KEY`
 - [ ] Phase 3: promotions and monitoring
 - [ ] Phase 4: visual website integration
 - [ ] Phase 5: multi-city expansion and final delivery
