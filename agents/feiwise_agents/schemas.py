@@ -45,14 +45,19 @@ def grounding_errors(report: DealReport, options: dict[str, FlightOption],
         if p.option_id not in options:
             errs.append(f"unknown option {p.option_id}")
             continue
-        offers = {o.seller: o.price_usd for o in sellers.get(p.option_id, [])}
+        # One seller can list several fares for the same flights (e.g. Basic, Main, Premium),
+        # so keep every price per seller and accept the pick if it matches any of them.
+        offers: dict[str, list[float]] = {}
+        for o in sellers.get(p.option_id, []):
+            offers.setdefault(o.seller, []).append(o.price_usd)
         if not offers:  # no seller lookup: price must match the search price
             if abs(options[p.option_id].price_usd - p.price_usd) > 0.5:
                 errs.append(f"{p.option_id}: price {p.price_usd} not {options[p.option_id].price_usd}")
         elif p.seller not in offers:
             errs.append(f"{p.option_id}: unknown seller {p.seller}")
-        elif abs(offers[p.seller] - p.price_usd) > 0.5:
-            errs.append(f"{p.option_id}/{p.seller}: price {p.price_usd} not {offers[p.seller]}")
+        elif not any(abs(price - p.price_usd) <= 0.5 for price in offers[p.seller]):
+            listed = ", ".join(f"{x:g}" for x in offers[p.seller])
+            errs.append(f"{p.option_id}/{p.seller}: price {p.price_usd} not one of {listed}")
     if len(report.whatsapp_text) > 600:
         errs.append("whatsapp_text too long")
     return errs
