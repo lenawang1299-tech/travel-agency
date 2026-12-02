@@ -233,3 +233,29 @@ timestamp_utc,source_id,query_id,origin_network,method,outcome,http_status,chall
 2026-12-02T06:55:00Z,G6,promo,cloud,firecrawl,success,200,none,0.56,0,,,,n,,0.0000,evidence/G6/20261202T065500Z_promo_firecrawl.md,1713 chars; extraction not yet verified
 2026-12-02T06:55:13Z,G6,promo,cloud,crawl4ai,success,200,none,3.55,0,,,,n,,0.0000,evidence/G6/20261202T065513Z_promo_crawl4ai.md,27673 chars; extraction not yet verified
 2026-12-02T06:55:21Z,G6,promo,cloud,M1,success,200,none,1.87,0,,,,n,,0.0000,evidence/G6/20261202T065521Z_promo_M1.md,389497 chars; extraction not yet verified
+2026-12-02T14:57:01Z,A2,Q1,cloud,M0,success,200,none,3.39,10,354,USD,unknown,n,,0.0000,evidence/A2/20261202T145701Z_Q1_M0.json,
+2026-12-02T14:57:03Z,A2,Q1,cloud,M0booking,success,200,none,1.42,9,354,USD,not_included,n,,0.0000,evidence/A2/20261202T145703Z_Q1_M0booking.json,"9 sellers, $354 to $5390: Aer Lingus, FlightHub, Iberia, Justfly.com, OneTravel, Ovago, ScholarTrip, Travomint"
+2026-12-02T14:57:04Z,A2,Q2,cloud,M0,success,200,none,1.42,8,562,USD,unknown,n,,0.0000,evidence/A2/20261202T145704Z_Q2_M0.json,outbound list only; price is round-trip total
+2026-12-02T14:57:04Z,A2,Q3,cloud,M0,success,200,none,0.38,8,562,USD,unknown,n,,0.0000,evidence/A2/20261202T145704Z_Q3_M0.json,outbound list only; price is round-trip total
+2026-12-02T14:57:07Z,A2,Q4,cloud,M0,success,200,none,2.64,8,648,USD,unknown,n,,0.0000,evidence/A2/20261202T145707Z_Q4_M0.json,
+2026-12-02T14:57:09Z,A2,Q4,cloud,M0booking,success,200,none,1.95,5,648,USD,included,n,,0.0000,evidence/A2/20261202T145709Z_Q4_M0booking.json,"2 sellers, $648 to $828: CheapOair, Turkish Airlines"
+2026-12-02T14:57:16Z,A2,Q5,cloud,M0,success,200,none,7.45,8,772,USD,unknown,n,,0.0000,evidence/A2/20261202T145716Z_Q5_M0.json,
+2026-12-02T14:57:18Z,A2,Q6,cloud,M0,success,200,none,1.27,16,47,USD,unknown,n,,0.0000,evidence/A2/20261202T145718Z_Q6_M0.json,
+2026-12-02T14:57:20Z,A2,Q6,cloud,M0booking,success,200,none,2.76,7,47,USD,unknown,n,,0.0000,evidence/A2/20261202T145720Z_Q6_M0booking.json,"5 sellers, $47 to $144: British Airways, Gotogate, Iberia, Travomint, wego"
+2026-12-02T14:57:20Z,A2,Q7,cloud,M0,unsupported,,none,0.00,0,,,,n,,0.0000,,flights only
+2026-12-02T14:57:29Z,A2,Q8,cloud,M0,no_offers,200,none,8.56,0,,,,n,,0.0000,evidence/A2/20261202T145729Z_Q8_M0.json,Google Flights hasn't returned any results for this query.
+2026-12-02T14:57:32Z,A2,Q9,cloud,M0,success,200,none,3.41,13,965,USD,unknown,n,,0.0000,evidence/A2/20261202T145732Z_Q9_M0.json,
+2026-12-02T14:57:36Z,A2,Q9,cloud,M0booking,success,200,none,3.43,2,965,USD,unknown,n,,0.0000,evidence/A2/20261202T145736Z_Q9_M0booking.json,"2 sellers, $965 to $965: Air France, Delta"
+2026-12-02T14:57:46Z,G1,promo,cloud,firecrawl,success,200,none,0.94,0,,,,n,,0.0000,evidence/G1/20261202T145746Z_promo_firecrawl.md,45949 chars; extraction not yet verified
+2026-12-02T14:58:15Z,G1,promo,cloud,crawl4ai,success,302,none,20.60,0,,,,n,,0.0000,evidence/G1/20261202T145815Z_promo_crawl4ai.md,65410 chars; extraction not yet verified
+2026-12-02T14:58:16Z,G1,promo,cloud,M1,blocked,403,access_denied,1.10,0,,,,n,,0.0000,evidence/G1/20261202T145816Z_promo_M1.md,16153 chars; extraction not yet verified
+2026-12-02T14:58:17Z,G2,promo,cloud,firecrawl,success,200,none,0.35,0,,,,n,,0.0000,evidence/G2/20261202T145817Z_promo_firecrawl.md,8277 chars; extraction not yet verified
+2026-12-02T14:59:27Z,G2,promo,cloud,crawl4ai,error,0,none,60.80,0,,,,n,,0.0000,evidence/G2/20261202T145927Z_promo_crawl4ai.md,0 chars; extraction not yet verified
+2026-12-02T14:59:58Z,G4,promo,cloud,firecrawl,success,200,none,0.72,0,,,,n,,0.0000,evidence/G4/20261202T145958Z_promo_firecrawl.md,35146 chars; extraction not yet verified
+2026-12-02T15:00:25Z,G4,promo,cloud,crawl4ai,success,200,none,17.62,0,,,,n,,0.0000,evidence/G4/20261202T150025Z_promo_crawl4ai.md,42858 chars; extraction not yet verified
+2026-12-02T15:00:26Z,G4,promo,cloud,M1,blocked,403,access_denied,0.73,0,,,,n,,0.0000,evidence/G4/20261202T150026Z_promo_M1.md,391 chars; extraction not yet verified
+2026-12-02T15:00:26Z,G5,promo,cloud,firecrawl,success,200,none,0.38,0,,,,n,,0.0000,evidence/G5/20261202T150026Z_promo_firecrawl.md,16988 chars; extraction not yet verified
+2026-12-02T15:00:54Z,G5,promo,cloud,crawl4ai,success,301,none,17.69,0,,,,n,,0.0000,evidence/G5/20261202T150054Z_promo_crawl4ai.md,24207 chars; extraction not yet verified
+2026-12-02T15:01:25Z,G6,promo,cloud,firecrawl,success,200,none,0.54,0,,,,n,,0.0000,evidence/G6/20261202T150125Z_promo_firecrawl.md,1713 chars; extraction not yet verified
+2026-12-02T15:01:38Z,G6,promo,cloud,crawl4ai,success,200,none,3.78,0,,,,n,,0.0000,evidence/G6/20261202T150138Z_promo_crawl4ai.md,26119 chars; extraction not yet verified
+2026-12-02T15:01:46Z,G6,promo,cloud,M1,success,200,none,1.86,0,,,,n,,0.0000,evidence/G6/20261202T150146Z_promo_M1.md,387356 chars; extraction not yet verified
