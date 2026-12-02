@@ -64,6 +64,7 @@ Building starts only after we confirm we can reliably get real prices from at le
 - Other risk checks (seller links, multi-city, AI cost, WhatsApp, hosting): [docs/other-risk-checks.md](docs/other-risk-checks.md)
 - Agent prototype: [agents/](agents/feiwise_agents/run.py)
 - **Price service** (trip in, prices and where to buy out; HTTP API + Python): [docs/price-service.md](docs/price-service.md), code in [price_service/](price_service/)
+- **System design plan** (six agents, models, tools, end-to-end flow, LA to Spain worked example, cost per run): [docs/system-design.md](docs/system-design.md)
 - Handoff prompt for the teacher-provided Claude (agents, website, WhatsApp): [docs/HANDOFF_PROMPT.md](docs/HANDOFF_PROMPT.md)
 
 ## Project checklist
