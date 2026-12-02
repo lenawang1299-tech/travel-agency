@@ -104,6 +104,6 @@ Decided with Lena on the night of 1 to 2 December, after a review of the plan an
 
 | # | Date | Recommendation | Reason | Status |
 |---|---|---|---|---|
-| R10 | 2026-12-02 | A separate-ticket combo "wins" only if it is cheaper than the cheapest one-ticket option by at least $50 and 10% (configurable). | The margin pays for the extra risk of separate tickets. | Recommended |
-| R11 | 2026-12-02 | Hard cap of 18 SerpApi searches per trip search (a typical run uses 12 to 17). | Keeps the free plan usable (about 15 full searches a month) and cost predictable. | Recommended |
-| R12 | 2026-12-02 | Minimum connection gaps for separate tickets: 3 h at the same airport without a checked bag; 4 h with a checked bag, an international second flight, or when arriving from abroad; 6 h plus transfer cost when changing airports. Overnight connections and stopovers are allowed but flagged. | Bags must be collected and checked in again, and check-in closes about an hour before departure. | Recommended |
+| R10 | 2026-12-02 | A separate-ticket combo "wins" only if it is cheaper than the cheapest one-ticket option by at least $50 and 10% (configurable). | The margin pays for the extra risk of separate tickets. | Decided (Lena accepted, 2026-12-02) |
+| R11 | 2026-12-02 | Hard cap of 18 SerpApi searches per trip search (a typical run uses 12 to 17). | Keeps the free plan usable (about 15 full searches a month) and cost predictable. | Decided (Lena accepted, 2026-12-02) |
+| R12 | 2026-12-02 | Minimum connection gaps for separate tickets: 3 h at the same airport without a checked bag; 4 h with a checked bag, an international second flight, or when arriving from abroad; 6 h plus transfer cost when changing airports. Overnight connections and stopovers are allowed but flagged. | Bags must be collected and checked in again, and check-in closes about an hour before departure. | Decided (Lena accepted, 2026-12-02) |

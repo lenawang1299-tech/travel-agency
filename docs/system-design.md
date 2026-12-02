@@ -268,13 +268,13 @@ Leads from the Deal scout are searched like way B on the exact route and date. O
 | Connection overnight | Allowed | `overnight_connection` (hotel cost not included; stated in the answer) |
 | Gap longer than 24 hours | Allowed only if the traveler is open to a stopover | `stopover` |
 
-These defaults are recommendations (R12) and can be changed in settings.
+These defaults are decided (R12) and can be changed in settings.
 
 ### 7.4 Choosing the winner
 
 - **True total** = all ticket prices + the checked-bag fee on each ticket + airport transfer (if any).
 - All options from all five ways are sorted by true total.
-- A **separate-ticket combo is shown only if it wins**: it must be cheaper than the cheapest one-ticket option by at least $50 and 10% (recommended margin R10, configurable). The margin pays for the extra risk. If no combo passes, the user sees one-ticket options only.
+- A **separate-ticket combo is shown only if it wins**: it must be cheaper than the cheapest one-ticket option by at least $50 and 10% (margin R10, decided; configurable). The margin pays for the extra risk. If no combo passes, the user sees one-ticket options only.
 - The **baseline** (nonstop price) is always shown, whatever wins.
 
 ### 7.5 Search budget
@@ -547,9 +547,9 @@ These are estimates. The agents will log `usage` from every API response, so the
 
 | Item | Status |
 |---|---|
-| Combo win margin ($50 and 10%) | Recommended (R10), to confirm after the test set |
-| Connection-time minimums | Recommended (R12) |
-| Per-trip search cap of 18 | Recommended (R11) |
+| Combo win margin ($50 and 10%) | Decided (R10); revisit after the test set |
+| Connection-time minimums | Decided (R12) |
+| Per-trip search cap of 18 | Decided (R11) |
 | Second flight data source (Duffel) | Later (D24) |
 | Upgrade some agents to Opus | Only if Sonnet quality falls short on the test set (D23) |
 | Trains for Europe | Nice to have (D16) |
