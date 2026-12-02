@@ -10,7 +10,7 @@ The full product plan lives in the project files (`Feiwise_Product_Implementatio
 
 ## What works today
 
-- **Price service** (`price_service/`): give it a trip and it returns normalized prices plus every place to buy. It covers one-way, return and multi-city searches, seller lists with bag fees, tracked trips with price-drop events, and a search budget with caching. It is available as an HTTP API and a command line tool. Contract: [docs/price-service.md](docs/price-service.md).
+- **Price service** (`price_service/`): give it a trip and it returns normalized prices plus every place to buy. It covers one-way, return and multi-city searches, seller lists with bag fees, tracked trips with price-drop events, and a search budget with caching. It refuses bad trips with a question to ask the traveller, and treats text from web pages as data only (instruction-like text is flagged, never followed). It is available as an HTTP API and a command line tool. Quick start for callers: [docs/price-service-quickstart.md](docs/price-service-quickstart.md). Full contract: [docs/price-service.md](docs/price-service.md).
 - **Agent prototype** (`agents/`): an orchestrator agent calls the search tools and a deal analyst returns a structured report. Code then checks every price and seller in the report against the price data and refuses to alert if anything does not match.
 - **Feasibility study** (`feasibility/`, `tracking/`, `docs/stage*-results.md`): the tests that decided which data sources the product is built on.
 

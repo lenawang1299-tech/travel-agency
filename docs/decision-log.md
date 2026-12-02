@@ -26,6 +26,7 @@ Status values: **Decided** (Lena has confirmed), **Recommended** (Claude's propo
 | D16 | 2026-12-01 | Train prices (Eurostar, Renfe, SNCF) are nice to have, not required. | Lena: better if included, fine if not. | Decided |
 | D17 | 2026-12-01 | Work split: the price service (scraping and API work) is built in this project; the agents, website and WhatsApp are built later by Lena in the teacher-provided Claude Pro account, using this repository. The price service therefore exposes a simple documented interface (`docs/price-service.md`). Build started before the 3-day repeat test finished, at Lena's request. | Lena: keep the hard parts here; she has her own Anthropic and WhatsApp keys for the other account. | Decided |
 | D18 | 2026-12-01 | Tracked trips are re-checked every 6 hours by default; once a day is also fine. Kept configurable (`CHECK_INTERVAL_HOURS`, and per trip). Answers P11. | Lena's answer. | Decided |
+| D19 | 2026-12-02 | No AI agents are built in this project, not even for the class demo; they stay in the other Claude account (D17). The price service here is the production service, not a prototype: it goes into use as soon as the 3-day repeat test passes. It now refuses bad trips with a `needs_clarification` answer and flags instruction-like text in scraped data as data only. | Lena, 2 Dec, before her class demo. | Decided |
 
 ## Facts that changed the plan
 

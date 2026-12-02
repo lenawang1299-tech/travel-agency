@@ -12,7 +12,9 @@ from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 from typing import Optional
 
-from . import samples
+from pydantic import ValidationError
+
+from . import checks, samples
 from .config import Settings
 from .limits import LimitReached, QuotaGuard, SiteLimiter
 from .models import PriceResult, PromotionLead, PromotionReport, SourceReport, Status, TripRequest
@@ -59,9 +61,43 @@ class PriceService:
 
     # ------------------------------------------------------------ search
 
-    def search(self, trip: TripRequest | dict, max_age_s: Optional[float] = None) -> PriceResult:
-        """Price a trip. Reuses a result younger than `max_age_s` (default SEARCH_CACHE_TTL_SECONDS); 0 forces fresh."""
-        trip = trip if isinstance(trip, TripRequest) else TripRequest.model_validate(trip)
+    def validate(self, trip: TripRequest | dict, check_dates: bool = True) -> TripRequest:
+        """Parse and check a trip. Raises checks.NeedsClarification (with questions for the traveller) if it is bad."""
+        if not isinstance(trip, TripRequest):
+            try:
+                trip = TripRequest.model_validate(trip)
+            except ValidationError as e:
+                raise checks.NeedsClarification(checks.validation_problems(e)) from None
+        if check_dates:
+            problems = checks.trip_problems(trip, checks.today_utc(self.store.clock()))
+            if problems:
+                raise checks.NeedsClarification(problems)
+        return trip
+
+    def search(self, trip: TripRequest | dict, max_age_s: Optional[float] = None,
+               check_dates: bool = True) -> PriceResult:
+        """Price a trip. Reuses a result younger than `max_age_s` (default SEARCH_CACHE_TTL_SECONDS); 0 forces fresh.
+
+        Raises checks.NeedsClarification for a bad trip (nothing is searched)."""
+        trip = self.validate(trip, check_dates)
+        res = self._search(trip, max_age_s)
+        self._flag_untrusted(res)
+        return res
+
+    def _flag_untrusted(self, res: PriceResult) -> None:
+        warn = []
+        for it in res.itineraries:
+            for s in it.sellers:
+                f = checks.scan_untrusted(" ".join([s.name, s.fare_name, *s.fare_features, *s.baggage]))
+                if f:
+                    warn.append(f"seller text for {it.id} ({s.name[:60]!r}) looks like an instruction: {', '.join(f)}")
+        for lead in res.promotion_leads:
+            if lead.suspicious:
+                warn.append(f"sale page {lead.page_id} contains instruction-like text: {', '.join(lead.flags)}")
+        if warn:
+            res.data_warnings = warn + [checks.UNTRUSTED_NOTE]
+
+    def _search(self, trip: TripRequest, max_age_s: Optional[float]) -> PriceResult:
         max_age = self.s.search_cache_ttl_s if max_age_s is None else max_age_s
         key = f"{'sample' if self.sample else 'live'}:{trip.cache_key()}"
         if max_age > 0:
@@ -140,11 +176,15 @@ class PriceService:
                     break
             self.sites.record(page.id, blocked=got.status is Status.BLOCKED)
             leads = promos.extract_leads(got.text) if got.status is Status.SUCCESS else []
+            page_flags = checks.scan_untrusted(got.text) if got.status is Status.SUCCESS else []
+            if page_flags:  # the page is still used as data; the warning travels with the report
+                got.note = (got.note + "; " if got.note else "") + \
+                    "page contains instruction-like text (treated as data, not followed): " + ", ".join(page_flags)
             status = got.status if got.status is not Status.SUCCESS or leads else Status.NO_OFFERS
             if got.status is Status.SUCCESS or not prev:
                 self.store.save_promo(page.id, status.value, got.via, {"leads": leads, "note": got.note})
             out.append(PromotionReport(page_id=page.id, status=status, via=got.via, leads=len(leads),
-                                       fetched_at=iso(self.store.clock()), note=got.note))
+                                       fetched_at=iso(self.store.clock()), note=got.note, flags=page_flags))
         return out
 
     def promotions(self, places: Optional[list[str]] = None) -> list[PromotionLead]:
@@ -161,10 +201,32 @@ class PriceService:
                 hit = promos.match(lead["text"], wanted) if wanted else []
                 if wanted and not hit:
                     continue
+                flags = checks.scan_untrusted(lead["text"])
                 out.append(PromotionLead(page_id=page.id, page_name=page.name, url=page.url, text=lead["text"],
                                          price=lead.get("price"), currency=lead.get("currency"), matched_places=hit,
-                                         fetched_at=iso(row["fetched"]), via=row["via"]))
+                                         fetched_at=iso(row["fetched"]), via=row["via"],
+                                         suspicious=bool(flags), flags=flags))
         return out
+
+    def scan_page(self, text: str, places: Optional[list[str]] = None, name: str = "submitted text") -> dict:
+        """Extract fare leads from page text the caller already has, flagging instruction-like text.
+
+        Spends no quota and stores nothing. The text is handled as data only."""
+        wanted = promos.places_for([p for p in places if len(p) == 3]) + [p.lower() for p in places if len(p) != 3] \
+            if places else None
+        leads = []
+        for lead in promos.extract_leads(text):
+            hit = promos.match(lead["text"], wanted) if wanted else []
+            if wanted and not hit:
+                continue
+            flags = checks.scan_untrusted(lead["text"])
+            leads.append(PromotionLead(page_id="submitted", page_name=name, url="", text=lead["text"],
+                                       price=lead.get("price"), currency=lead.get("currency"), matched_places=hit,
+                                       fetched_at=iso(self.store.clock()), via="submitted",
+                                       suspicious=bool(flags), flags=flags).model_dump())
+        flags = checks.scan_untrusted(text)
+        return {"leads": leads, "page_flags": flags, "suspicious": bool(flags),
+                "note": checks.UNTRUSTED_NOTE if flags else "No instruction-like text found."}
 
     def leads_for(self, trip: TripRequest) -> list[PromotionLead]:
         dest = [c for l in trip.legs for c in l.to.split(",")]
@@ -176,8 +238,8 @@ class PriceService:
               check_interval_hours: Optional[float] = None, expires_on: Optional[str] = None,
               min_drop_usd: Optional[float] = None, min_drop_pct: Optional[float] = None,
               check_now: bool = True) -> dict:
-        """Start tracking a trip. Returns the tracking record (keep its `id`)."""
-        trip = trip if isinstance(trip, TripRequest) else TripRequest.model_validate(trip)
+        """Start tracking a trip. Returns the tracking record (keep its `id`). Raises NeedsClarification if bad."""
+        trip = self.validate(trip)
         now = self.store.clock()
         t = {
             "id": "trk_" + secrets.token_urlsafe(12), "trip": trip.model_dump(mode="json", by_alias=True),
@@ -235,7 +297,7 @@ class PriceService:
             self.store.save_tracking(t)
             return [self._event(t, "expired", {"reason": f"travel date {t['expires_on']} has passed"})]
 
-        res = self.search(trip, max_age_s=0)
+        res = self.search(trip, max_age_s=0, check_dates=False)
         t["last_checked_at"], t["last_status"] = now, res.status.value
         t["next_check_at"] = now + float(t["check_interval_hours"]) * 3600
         best = res.cheapest if res.cheapest and res.cheapest.complete else None
