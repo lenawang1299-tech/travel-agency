@@ -203,3 +203,33 @@ timestamp_utc,source_id,query_id,origin_network,method,outcome,http_status,chall
 2026-12-01T22:47:51Z,G6,promo,cloud,firecrawl,success,200,none,0.60,0,,,,n,,0.0000,evidence/G6/20261201T224751Z_promo_firecrawl.md,1713 chars; extraction not yet verified
 2026-12-01T22:48:04Z,G6,promo,cloud,crawl4ai,success,200,none,3.37,0,,,,n,,0.0000,evidence/G6/20261201T224804Z_promo_crawl4ai.md,27845 chars; extraction not yet verified
 2026-12-01T22:48:12Z,G6,promo,cloud,M1,success,200,none,1.55,0,,,,n,,0.0000,evidence/G6/20261201T224812Z_promo_M1.md,389856 chars; extraction not yet verified
+2026-12-02T06:51:03Z,A2,Q1,cloud,M0,success,200,none,1.44,10,354,USD,unknown,n,,0.0000,evidence/A2/20261202T065103Z_Q1_M0.json,
+2026-12-02T06:51:11Z,A2,Q1,cloud,M0booking,success,200,none,8.55,10,354,USD,not_included,n,,0.0000,evidence/A2/20261202T065111Z_Q1_M0booking.json,"10 sellers, $354 to $5390: Aer Lingus, FlightHub, Gotogate, Iberia, Justfly.com, OneTravel, Ovago, ScholarTrip"
+2026-12-02T06:51:16Z,A2,Q2,cloud,M0,success,200,none,5.13,8,562,USD,unknown,n,,0.0000,evidence/A2/20261202T065116Z_Q2_M0.json,outbound list only; price is round-trip total
+2026-12-02T06:51:17Z,A2,Q3,cloud,M0,success,200,none,0.37,8,562,USD,unknown,n,,0.0000,evidence/A2/20261202T065117Z_Q3_M0.json,outbound list only; price is round-trip total
+2026-12-02T06:51:20Z,A2,Q4,cloud,M0,success,200,none,3.46,8,648,USD,unknown,n,,0.0000,evidence/A2/20261202T065120Z_Q4_M0.json,
+2026-12-02T06:51:23Z,A2,Q4,cloud,M0booking,success,200,none,2.34,13,640,USD,unknown,n,,0.0000,evidence/A2/20261202T065123Z_Q4_M0booking.json,"10 sellers, $640 to $828: Adam Vacations, Booking.com, EaseMyTrip, Flightnetwork, Gotogate, Mytrip, Trip.com, Turkish Airlines"
+2026-12-02T06:51:34Z,A2,Q5,cloud,M0,success,200,none,11.53,9,772,USD,unknown,n,,0.0000,evidence/A2/20261202T065134Z_Q5_M0.json,
+2026-12-02T06:51:51Z,A2,Q6,cloud,M0,success,200,none,16.78,16,47,USD,unknown,n,,0.0000,evidence/A2/20261202T065151Z_Q6_M0.json,
+2026-12-02T06:51:54Z,A2,Q6,cloud,M0booking,success,200,none,3.15,7,47,USD,unknown,n,,0.0000,evidence/A2/20261202T065154Z_Q6_M0booking.json,"5 sellers, $47 to $144: British Airways, Gotogate, Iberia, Travomint, wego"
+2026-12-02T06:51:54Z,A2,Q7,cloud,M0,unsupported,,none,0.00,0,,,,n,,0.0000,,flights only
+2026-12-02T06:52:00Z,A2,Q8,cloud,M0,no_offers,200,none,6.03,0,,,,n,,0.0000,evidence/A2/20261202T065200Z_Q8_M0.json,Google Flights hasn't returned any results for this query.
+2026-12-02T06:52:03Z,A2,Q9,cloud,M0,success,200,none,3.05,12,965,USD,unknown,n,,0.0000,evidence/A2/20261202T065203Z_Q9_M0.json,
+2026-12-02T06:52:05Z,A2,Q9,cloud,M0booking,success,200,none,2.02,3,946,USD,unknown,n,,0.0000,evidence/A2/20261202T065205Z_Q9_M0booking.json,"3 sellers, $946 to $965: Adam Vacations, Air France, Delta"
+2026-12-02T06:52:25Z,G1,promo,cloud,firecrawl,success,200,none,11.85,0,,,,n,,0.0000,evidence/G1/20261202T065225Z_promo_firecrawl.md,45949 chars; extraction not yet verified
+2026-12-02T06:52:46Z,G1,promo,cloud,crawl4ai,success,302,none,20.56,0,,,,n,,0.0000,evidence/G1/20261202T065246Z_promo_crawl4ai.md,65410 chars; extraction not yet verified
+2026-12-02T06:52:47Z,G1,promo,cloud,M1,blocked,403,access_denied,1.28,0,,,,n,,0.0000,evidence/G1/20261202T065247Z_promo_M1.md,16153 chars; extraction not yet verified
+2026-12-02T06:52:51Z,G2,promo,cloud,firecrawl,success,200,none,3.45,0,,,,n,,0.0000,evidence/G2/20261202T065251Z_promo_firecrawl.md,8277 chars; extraction not yet verified
+2026-12-02T06:53:09Z,G2,promo,cloud,crawl4ai,blocked,301,empty_results_suspected,11.67,0,,,,n,,0.0000,evidence/G2/20261202T065309Z_promo_crawl4ai.md,"Reviewed: 70-char ""502 Bad Gateway"" text after redirect; Crawl4AI reported anti-bot block. Detector fixed to flag short pages on any 2xx/3xx"
+2026-12-02T06:53:09Z,G2,promo,cloud,M1,blocked,200,empty_results_suspected,0.46,0,,,,n,,0.0000,evidence/G2/20261202T065309Z_promo_M1.md,"Reviewed: 70-char ""502 Bad Gateway"" text after redirect; Crawl4AI reported anti-bot block. Detector fixed to flag short pages on any 2xx/3xx"
+2026-12-02T06:53:10Z,G3,promo,cloud,firecrawl,success,200,none,0.51,0,,,,n,,0.0000,evidence/G3/20261202T065310Z_promo_firecrawl.md,Norse page still says all flights cancelled from 27 Nov 2026
+2026-12-02T06:53:22Z,G3,promo,cloud,crawl4ai,blocked,200,empty_results_suspected,2.49,0,,,,n,,0.0000,evidence/G3/20261202T065322Z_promo_crawl4ai.md,8 chars; extraction not yet verified
+2026-12-02T06:53:30Z,G3,promo,cloud,M1,blocked,200,js_challenge,0.57,0,,,,n,,0.0000,evidence/G3/20261202T065330Z_promo_M1.md,25075 chars; extraction not yet verified
+2026-12-02T06:53:46Z,G4,promo,cloud,firecrawl,success,200,none,16.51,0,,,,n,,0.0000,evidence/G4/20261202T065346Z_promo_firecrawl.md,"Vueling cheap-flights page: route fares in text, e.g. from 13 EUR"
+2026-12-02T06:54:03Z,G4,promo,cloud,crawl4ai,success,200,none,16.31,0,,,,n,,0.0000,evidence/G4/20261202T065403Z_promo_crawl4ai.md,"Vueling cheap-flights page: route fares in text, e.g. from 13 EUR"
+2026-12-02T06:54:03Z,G4,promo,cloud,M1,blocked,403,access_denied,0.65,0,,,,n,,0.0000,evidence/G4/20261202T065403Z_promo_M1.md,"Vueling cheap-flights page: route fares in text, e.g. from 13 EUR"
+2026-12-02T06:54:14Z,G5,promo,cloud,firecrawl,success,200,none,10.41,0,,,,n,,0.0000,evidence/G5/20261202T065414Z_promo_firecrawl.md,16988 chars; extraction not yet verified
+2026-12-02T06:54:29Z,G5,promo,cloud,crawl4ai,success,301,none,15.20,0,,,,n,,0.0000,evidence/G5/20261202T065429Z_promo_crawl4ai.md,24205 chars; extraction not yet verified
+2026-12-02T06:55:00Z,G6,promo,cloud,firecrawl,success,200,none,0.56,0,,,,n,,0.0000,evidence/G6/20261202T065500Z_promo_firecrawl.md,1713 chars; extraction not yet verified
+2026-12-02T06:55:13Z,G6,promo,cloud,crawl4ai,success,200,none,3.55,0,,,,n,,0.0000,evidence/G6/20261202T065513Z_promo_crawl4ai.md,27673 chars; extraction not yet verified
+2026-12-02T06:55:21Z,G6,promo,cloud,M1,success,200,none,1.87,0,,,,n,,0.0000,evidence/G6/20261202T065521Z_promo_M1.md,389497 chars; extraction not yet verified

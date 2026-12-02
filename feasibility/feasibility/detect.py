@@ -56,7 +56,7 @@ def classify(status: int | None, body: str, headers: dict | None = None) -> Chal
         return Challenge.ACCESS_DENIED
     if _LOGIN.search(text) and len(text) < 20_000:
         return Challenge.LOGIN_WALL
-    if status == 200 and len(text.strip()) < 500:
+    if status and status < 400 and len(text.strip()) < 500:
         return Challenge.EMPTY_SUSPECTED
     return Challenge.NONE
 
