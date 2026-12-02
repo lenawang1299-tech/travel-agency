@@ -9,3 +9,7 @@ evidence/
 *.db
 # Agent run logs (combo log); team/*/record.jsonl is committed empty and grows on each run
 agents/logs/
+
+# Local data (never commit)
+inbox/
+results/

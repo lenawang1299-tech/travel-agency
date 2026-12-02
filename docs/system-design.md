@@ -2,7 +2,7 @@
 
 **Version:** 1.0, 2 December 2026
 **Author:** Lena Wang
-**Status:** Design approved by the project owner. The price service (tool layer) is built; the agents, website and WhatsApp alerts are the next build stages (Section 13).
+**Status:** Design approved by the project owner. The price service (tool layer) is built; the agents, the Flywise app and in-app alerts are the next build stages (Section 13). WhatsApp was removed on 2 December 2026: the Flywise app is the interface, for chat and alerts (D35).
 **Related documents:** [Decision log](decision-log.md) (decisions D20 to D33 come from this plan), [Price service contract](price-service.md), [Feasibility results](stage2-api-results.md)
 
 ---
@@ -11,7 +11,7 @@
 
 Flywise is a multi-agent system that finds the cheapest way to fly somewhere. It does the manual work a careful bargain hunter does today. That person checks the nonstop flight, then normal tickets with a layover, then nearby airports and dates. Then they try building the trip from **two separate tickets** through a hub city (for example Los Angeles to New York on one ticket, and New York to Madrid on another). Finally they check airline sale pages. Flywise compares all of these ways to travel, returns the cheapest ones, and always shows the **baseline** (the nonstop flight's price) next to them so the saving is clear.
 
-Six AI agents share the work. They decide **what to search and how to explain it**. Plain code does everything that involves a number: fetching prices, adding up totals, checking connection times, and verifying that every price the AI mentions really exists in the data. Flywise never books or sells tickets. It links the traveler to the airline or agency that sells the flight. Tracked trips are re-checked every 6 hours, and price drops are sent on WhatsApp.
+Six AI agents share the work. They decide **what to search and how to explain it**. Plain code does everything that involves a number: fetching prices, adding up totals, checking connection times, and verifying that every price the AI mentions really exists in the data. Flywise never books or sells tickets. It links the traveler to the airline or agency that sells the flight. Tracked trips are re-checked every 6 hours, and price drops are shown as in-app alerts in the Flywise app.
 
 **What makes it different from Google Flights or Kayak:** those sites search the trip you type. Flywise searches the trips you didn't think to type. It tries separate-ticket combinations through hub cities, nearby airports and dates, and an AI picks the deal sites to check for each destination. Then it explains the trade-off (saving vs. risk) in plain words.
 
@@ -27,7 +27,7 @@ Six AI agents share the work. They decide **what to search and how to explain it
 | G2 | Make the saving visible | The baseline (nonstop) price is always shown next to every recommendation (Section 9) |
 | G3 | Never show a wrong price | All numbers come from the price service; a grounding check in code blocks any answer that mentions a price or seller not in the data (Section 11) |
 | G4 | Be honest about risk | The Risk and cost checker labels every option low, medium or high risk, and separate tickets always carry a warning |
-| G5 | Keep watching after the search | Tracked trips are re-checked every 6 hours, with WhatsApp alerts when a worthwhile drop appears |
+| G5 | Keep watching after the search | Tracked trips are re-checked every 6 hours, with an in-app alert when a worthwhile drop appears |
 | G6 | Keep cost low and predictable | Fixed model per agent, Sonnet 5.5 or cheaper; a hard search budget per trip; caching (Section 12) |
 
 ### 2.2 Out of scope
@@ -57,7 +57,7 @@ Six AI agents share the work. They decide **what to search and how to explain it
 
 ```mermaid
 flowchart TD
-    U[Traveler<br/>website or WhatsApp] --> O
+    U[Traveler<br/>Flywise app] --> O
 
     subgraph AG[Agent layer: Claude API, built in the Pro account]
         O[1. Orchestrator<br/>Sonnet 5.5]
@@ -91,15 +91,15 @@ flowchart TD
     G -->|all prices match data| U
     SCH[Scheduler, every 6 h] --> S4
     S4 --> W
-    W --> WA[WhatsApp Cloud API<br/>Meta Business account]
-    WA --> U
+    W --> IA[In-app alerts<br/>Flywise app]
+    IA --> U
 ```
 
 ### 4.2 Layers
 
 | Layer | What it is | Where it is built | Status |
 |---|---|---|---|
-| **User interface** | Website (search form, results page) and WhatsApp (alerts, simple chat) | Lena's Claude Pro account | Planned |
+| **User interface** | The Flywise app (D35): today a class-only web app (home page and the "Ask Flywise" chat at a9.agentarena.tv, where a human approves each live search); later a public app or website. Tracked-trip price alerts are shown in the app. No WhatsApp, no email | Lena's Claude Pro account | Class web app today; in-app alerts and the public app planned |
 | **Agent layer** | Six Claude agents. The Orchestrator calls the five specialists as tools; each specialist is its own Claude API call with its own instructions, tools and model | Lena's Claude Pro account | Planned (a small prototype exists in `agents/`) |
 | **Tool layer (price service)** | A Python web service with no AI inside. It gets prices, builds and checks combinations, reads web pages safely, stores tracked trips and creates alert events | This repository, `price_service/` | Search, tracking, events and promotions are built and merged. Input checks and injection flags are in review (PR #10). Combo builder and page reader are planned |
 | **Data sources** | SerpApi (Google Flights data), Firecrawl and Crawl4AI (web pages) | External services | Tested in the feasibility study |
@@ -118,9 +118,10 @@ The agent layer reaches the tool layer only through documented HTTP calls ([pric
 | **SerpApi**, Google Flights engine | A service that runs a Google Flights search on its own servers and returns the results as structured data | All flight prices: flight options, prices, stops, times, Google's "typical price" range, and the **seller list** for one flight (every airline and agency selling it, with price, bag fees and fare rules). The only flight data source for now (D24) | Free: 250 searches a month. Starter: $25 for 1,000 |
 | **Firecrawl** | A hosted service that loads a web page in its own browser and returns clean text | Reads airline sale pages and deal sites the Deal scout picks. Also lists a site's pages, to find a moved sale page | Free: 1,000 pages a month |
 | **Crawl4AI** | Free, open-source software that runs a headless browser on our own server and returns page text | Same job as Firecrawl. It works on different sites (for example Secret Flying), so the page reader tries both | Free (runs on our server) |
-| **WhatsApp Cloud API** (Meta) | Sends WhatsApp messages from a business number | Price-drop alerts, "still traveling?" check-ins, short replies. Uses Lena's Meta Business account (D32) | About $0.0034 per alert message in North America; 1,000 free service conversations a month |
 | **SQLite** | A database stored in a single file | Search cache, tracked trips, price history, events, combo log, approved-site list | Free |
 | **Scheduler** (cron or a hosted job) | Runs a command on a timer | Calls the price service every 15 to 60 minutes; trips due for their 6-hour check are re-checked | Free or a few dollars a month |
+
+No longer used: **WhatsApp Cloud API** (Meta) and **Twilio**; alerts and check-ins are shown in the Flywise app instead (D35).
 
 Not used for now: **Duffel** (a flight booking API with full fare rules; its live mode needs identity checks, so it is deferred and may be added later as a second price source, D12 and D24) and scraping Kayak or Expedia directly (their terms forbid bots and they block automated visits).
 
@@ -150,7 +151,7 @@ Not used for now: **Duffel** (a flight booking API with full fare rules; its liv
 | 3 | **Deal scout** | Chooses which airline and deal websites to read for this destination and returns sale-price leads | Haiku 5.5 |
 | 4 | **Risk and cost checker** | Checks the true total cost and the risks of every candidate, and rejects or labels options | Sonnet 5.5 |
 | 5 | **Recommendation** | Picks the best 3 options, compares them to the baseline, and explains the saving and the risk in plain words | Sonnet 5.5 |
-| 6 | **Watch and alert** | For tracked trips, decides whether a price change is worth a WhatsApp message and writes it | Haiku 5.5 |
+| 6 | **Watch and alert** | For tracked trips, decides whether a price change is worth an in-app alert and drafts it | Haiku 5.5 |
 
 One sentence for the whole team: *one agent explores, one scouts deals, one checks, one recommends, one watches, and a manager coordinates them.*
 
@@ -215,11 +216,11 @@ Each agent receives structured JSON and must return JSON that matches a fixed sc
 
 | | |
 |---|---|
-| **Role** | Turns price-service events into WhatsApp messages, without spamming |
-| **Input** | One event from `get_events` (price drop, target reached, check failing, "still traveling?", expired), the trip, and the last message sent |
-| **Tools** | `get_events`, `send_whatsapp` (template messages only) |
-| **Output** | Either `skip` with a reason, or a message of at most 2 short lines plus a Google Flights link |
-| **Rules** | The price service has already decided whether the drop is big enough ($50 and 5% by default). The agent decides wording and suppresses repeats (for example no second message within 12 hours unless the price drops again). Every price in the message is checked against the event payload before sending |
+| **Role** | Turns price-service events into in-app alerts for the Flywise app, without spamming. It sends nothing |
+| **Input** | One event from `get_events` (price drop, target reached, check failing, "still traveling?", expired), the trip, and the last alert shown |
+| **Tools** | `get_events` only. No tool that sends anything: code saves its alert for the app to show |
+| **Output** | Either `skip` with a reason, or an in-app alert of at most 2 short lines plus a Google Flights link |
+| **Rules** | The price service has already decided whether the drop is big enough ($50 and 5% by default). The agent decides wording and suppresses repeats (for example no second alert within 12 hours unless the price drops again). Every price in the alert is checked against the event payload before it is shown |
 
 ### 6.3 What is code, not AI
 
@@ -370,12 +371,12 @@ BASELINE  Nonstop LAX -> MAD, Iberia                              $612
 
 Tip: leave Fri 12 Feb and the one-ticket price falls to $441.
 Price check: $401 is LOW for this route (Google's typical range $480 to $690).
-[Watch this trip on WhatsApp]
+[Watch this trip in Flywise]
 ```
 
 All prices in this mock are illustrative (Section 10).
 
-### 9.2 WhatsApp alert
+### 9.2 In-app alert
 
 ```
 Flywise: LA -> Madrid on 10 Feb dropped to $340 (was $401), JetBlue + Iberia, 2 tickets.
@@ -417,7 +418,7 @@ Every price carries an `itinerary_ref` back to the search it came from. That is 
 
 > The flow, search counts and model calls below follow the design exactly. **The fares are illustrative**, chosen to be realistic for February (our feasibility test saw real LAX to Madrid fares from $354 on Google Flights). Real numbers will come from the first live runs.
 
-**Traveler's message (WhatsApp or website):** *"I want to go from LA to Spain around February 10, one person, one checked bag. Cheapest possible, I don't mind a long layover."*
+**Traveler's message (in the "Ask Flywise" chat):** *"I want to go from LA to Spain around February 10, one person, one checked bag. Cheapest possible, I don't mind a long layover."*
 
 **Step 1. Orchestrator (Sonnet 5.5)** turns this into a `TripRequest`: origin LAX (nearby BUR, SNA, LGB allowed), destination MAD or BCN, 10 Feb 2027, flexible ±2 days, 1 adult, 1 checked bag, economy, separate tickets allowed, stopover not requested. `check_trip` returns OK. Budget: 18 searches.
 
@@ -455,7 +456,7 @@ Deal scout: `list_sites` for Spain returns Iberia "cheap flights from Los Angele
 
 **Step 6. Grounding check (code)** finds every price ($612, $401, $119, $40, $242, $468, $415, $441) and every seller in the price data. Passed. The answer is shown.
 
-**Step 7. Tracking.** The traveler taps "Watch this trip". The chosen combo and the baseline are tracked every 6 hours (2 to 3 searches per check). Three days later the combo falls from $401 to $372. That is a $29 drop: more than 5% but less than $50, and both rules must pass, so no alert is sent. A week later it falls to $340, a $61 (15%) drop. The price service creates a `price_drop` event, and the Watch and alert agent (Haiku 5.5) sends the WhatsApp message in Section 9.2. Every 14 days the traveler gets "Still planning this trip?"; answering "no" stops the searches.
+**Step 7. Tracking.** The traveler taps "Watch this trip". The chosen combo and the baseline are tracked every 6 hours (2 to 3 searches per check). Three days later the combo falls from $401 to $372. That is a $29 drop: more than 5% but less than $50, and both rules must pass, so no alert is sent. A week later it falls to $340, a $61 (15%) drop. The price service creates a `price_drop` event, and the Watch and alert agent (Haiku 5.5) drafts the in-app alert in Section 9.2, which the Flywise app shows. Every 14 days the app asks the traveler "Still planning this trip?"; answering "no" stops the searches.
 
 **Totals for this run:** 15 SerpApi searches, 2 page reads, 5 agent runs (8 to 12 Claude API calls), about 2 minutes, about $0.30 of Claude usage (Section 12).
 
@@ -515,7 +516,7 @@ A token is about three quarters of a word. Output includes the model's thinking.
 | Firecrawl (2 to 4 pages) | | | | $0 on the free plan |
 | **Everything, on paid plans** | | | | **about $0.70** |
 
-**Per tracking check** (every 6 hours): 2 to 3 SerpApi searches (about $0.06 on Starter) and, only when an event exists, one Haiku call (under $0.001) plus a WhatsApp message (about $0.0034).
+**Per tracking check** (every 6 hours): 2 to 3 SerpApi searches (about $0.06 on Starter) and, only when an event exists, one Haiku call (under $0.001) for the in-app alert; showing it in the app costs nothing extra (the WhatsApp message cost no longer applies, D35).
 
 **Per month, small scale:** the free SerpApi plan (250 searches) covers about 15 full searches, enough for the class demo. 5 tracked trips checked every 6 hours use about 300 searches a month on their own, which needs the Starter plan (about $40 a month in total, decision log F13).
 
@@ -529,7 +530,7 @@ These are estimates. The agents will log `usage` from every API response, so the
 |---|---|---|---|
 | **0. Done** | Feasibility study; price service with search, seller lists, tracking, events, promotions | This repo | Merged; 3-day repeat test ends 3 Dec |
 | **1. Core demo** | Orchestrator, Trip explorer, Risk and cost checker, Recommendation agent with baseline; `build_combos` tool and combo log; grounding check; progress updates | Tools in this repo; agents in the Pro account | Test set runs end to end with 0 grounding errors |
-| **2. Watching** | Watch and alert agent; WhatsApp through Lena's Meta Business account; "still traveling?" check-ins | Pro account (service events already built) | A real alert reaches a test phone |
+| **2. Watching** | Watch and alert agent; in-app alerts in the Flywise app (D35); "still traveling?" check-ins in the app | Pro account (service events already built) | A real price-drop alert appears in the Flywise app for a test trip |
 | **3. Deal scout and extras** | Approved-site list, `read_page` for any approved site, more currencies, Deal scout agent; then extras: stopover suggestions, "buy now or wait", group trips, open destinations ("where can I go for $700?"), price drop after purchase | Tools here; agent in Pro account | Leads verified on 3 destinations |
 
 ---
