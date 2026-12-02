@@ -1,8 +1,8 @@
-# Feiwise
+# Flywise
 
-Feiwise is a multi-agent bargain-flight research product, built as AI agents in code (no n8n): it explores alternative airports, dates, city orders, and ticket structures, prices the complete journey, and sends the traveler a WhatsApp message when a worthwhile option appears. It never books: it shows where to buy and links there.
+Flywise is a multi-agent bargain-flight research product, built as AI agents in code (no n8n): it explores alternative airports, dates, city orders, and ticket structures, prices the complete journey, and sends the traveler a WhatsApp message when a worthwhile option appears. It never books: it shows where to buy and links there.
 
-The full product plan lives in the project files (`Feiwise_Product_Implementation_Plan.md`). This repository tracks the build.
+The full product plan lives in the project files (`Flywise_Product_Implementation_Plan.md`). This repository tracks the build.
 
 ## Status
 
@@ -39,7 +39,7 @@ price service  ->  Google Flights data via SerpApi (prices, sellers, bag fees)
       |
 grounding check: every price and seller the AI mentions must exist in the price data
       |
-result shown with links to each seller (Feiwise never books)
+result shown with links to each seller (Flywise never books)
 ```
 
 ## Repository layout

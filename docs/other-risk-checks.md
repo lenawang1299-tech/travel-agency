@@ -17,7 +17,7 @@ Spend: $0. SerpApi searches used here: 7 (2 booking, 4 multi-city, 1 rail). No W
 
 ## 1. Where to buy: seller links
 
-Lena's rule (D14): Feiwise never books. It shows where to buy and links there.
+Lena's rule (D14): Flywise never books. It shows where to buy and links there.
 
 **What SerpApi gives.** A flight search returns 8 to 16 flight options. A second call with an option's `booking_token` returns every seller Google lists for that exact flight. For LAX to MAD on 10 Feb 2027 (Aer Lingus EI 68 / EI 594):
 
@@ -40,9 +40,9 @@ Lena's rule (D14): Feiwise never books. It shows where to buy and links there.
 **Is it every seller?** It is every seller Google Flights shows, which covers the airlines and the large agencies that sell through Google. Sites that do not list on Google (for example Kayak, Trip.com, and some budget airlines) are not in it; the scraped aggregators from Stage 1 are the way to add those.
 
 **How links should work in WhatsApp.**
-- Google's per-seller links are form submissions (a URL plus form data), not plain links, so they cannot be pasted into a message. Feiwise needs a small redirect page (`feiwise.app/go/<id>`) that submits the form when tapped. This is what the test did.
-- Better default: SerpApi's `google_flights_url` for the itinerary is a plain link to the Google Flights page that lists **all sellers with prices and bag fees** (checked: it showed the same 11 sellers, $354 lowest, and the "$354 is low, typical $425 to $660" note). Send that link in WhatsApp, and show the per-seller list on the Feiwise website.
-- Links can go stale as prices change; Feiwise should re-check right before sending an alert (already in the plan, Section 4.7).
+- Google's per-seller links are form submissions (a URL plus form data), not plain links, so they cannot be pasted into a message. Flywise needs a small redirect page (`flywise.app/go/<id>`) that submits the form when tapped. This is what the test did.
+- Better default: SerpApi's `google_flights_url` for the itinerary is a plain link to the Google Flights page that lists **all sellers with prices and bag fees** (checked: it showed the same 11 sellers, $354 lowest, and the "$354 is low, typical $425 to $660" note). Send that link in WhatsApp, and show the per-seller list on the Flywise website.
+- Links can go stale as prices change; Flywise should re-check right before sending an alert (already in the plan, Section 4.7).
 
 ## 2. Multi-city and trains
 

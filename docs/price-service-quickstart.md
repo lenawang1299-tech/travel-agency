@@ -1,6 +1,6 @@
 # Price service: quick start for callers
 
-One page for whoever calls the price service (for example Lena's agents in the other Claude account). Full contract: [price-service.md](price-service.md). Feiwise never books: the service returns prices and links to the sellers.
+One page for whoever calls the price service (for example Lena's agents in the other Claude account). Full contract: [price-service.md](price-service.md). Flywise never books: the service returns prices and links to the sellers.
 
 ## 1. Start it
 

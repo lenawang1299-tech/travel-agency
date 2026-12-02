@@ -4,30 +4,34 @@ Paste everything below the line into the new Claude (Claude Code, or a claude.ai
 
 ---
 
-You are continuing **Feiwise**, a bargain-flight research product built by Lena Wang for a class final project, with the long-term goal of a real public product. Another Claude (on a Max plan) did the research, the scraping feasibility tests and the **price service**. Your job is to build the rest: the AI agents, the website, WhatsApp alerts, and trip monitoring. You are on a **Pro plan with usage limits**, so work in small steps (see "How to work" at the end).
+You are continuing **Flywise**, a bargain-flight research product built by Lena Wang for a class final project, with the long-term goal of a real public product. Another Claude (on a Max plan) did the research, the scraping feasibility tests and the **price service**. Your job is to build the rest: the AI agents, the website, WhatsApp alerts, and trip monitoring. You are on a **Pro plan with usage limits**, so work in small steps (see "How to work" at the end).
 
 ## 1. Read these first, in this order
 
 All paths are in the GitHub repository `lenawang1299-tech/travel-agency`.
 
-1. `README.md`: project summary and checklist.
-2. `docs/decision-log.md`: every decision Lena made (D1 to D19), facts found (F1 to F13), Claude's recommendations still waiting for her (R1 to R8) and open questions (P1 to P11). **Decided items are rules. Recommended and Pending items are not decided; ask Lena before treating them as rules.** Add every new decision here.
-3. `docs/price-service-quickstart.md` (one page: run it, call it, handle errors), then `docs/price-service.md`: the full contract of the price service (`price_service/`, package `feiwise_prices`). This is your only interface to flight prices, sellers, tracking and promotions.
-4. `docs/other-risk-checks.md`: seller links, multi-city, AI cost, WhatsApp, hosting cost. Most of what you build is shaped by it.
-5. `Feiwise_Product_Implementation_Plan.md` (Lena keeps it in her project files; ask her to upload it if you cannot see it): the full product spec. Sections 4 to 7, 9 to 11 and 14 matter most for you.
-6. `agents/`: a small working prototype of the agent pattern to build on.
+1. `docs/system-design.md`: **the design you are building.** Six agents (role, model, input, output), the tools, the search strategy, the result format, a worked LA to Spain example and the cost per run. Where this prompt and the design differ, the design wins.
+2. `README.md`: project summary and checklist.
+3. `docs/decision-log.md`: every decision Lena made (D1 to D33, plus R10 to R12 which she accepted), facts found (F1 to F15), Claude's recommendations still waiting for her and open questions (P1 to P11). **Decided items are rules. Recommended and Pending items are not decided; ask Lena before treating them as rules.** Add every new decision here.
+4. `docs/price-service-quickstart.md` (one page: run it, call it, handle errors), then `docs/price-service.md`: the full contract of the price service (`price_service/`, package `feiwise_prices`). This is your only interface to flight prices, sellers, tracking and promotions.
+5. `docs/other-risk-checks.md`: seller links, multi-city, AI cost, WhatsApp, hosting cost. Most of what you build is shaped by it.
+6. `Flywise_Product_Implementation_Plan.md` (Lena keeps it in her project files; ask her to upload it if you cannot see it): the full product spec. Sections 4 to 7, 9 to 11 and 14 matter most for you. Its seven-agent line-up is replaced by the six agents in `docs/system-design.md`.
+7. `agents/`: a small working prototype of the agent pattern to build on.
 
 Only skim the feasibility material (`docs/scraping-feasibility-test-plan.md`, `docs/stage*-*.md`, `feasibility/`, `tracking/`). It is history and evidence, not something to extend.
 
-## 2. What Feiwise is
+## 2. What Flywise is
 
-A traveller describes a trip ("LA to Madrid in February, flexible by a few days, one checked bag"). Feiwise explores nearby airports, dates, city order and ticket structures, prices the **whole journey**, and shows the best options with **where to buy** them. The traveller can turn on tracking; Feiwise re-checks prices on a schedule and sends a short **WhatsApp** message when a worthwhile, re-verified improvement appears.
+A traveller describes a trip ("LA to Madrid in February, flexible by a few days, one checked bag"). Flywise compares **every way to travel**: nonstop, one ticket with a layover, **separate tickets through a hub city** (for example LAX to JFK + JFK to MAD), nearby airports and nearby dates. It returns the cheapest options with **where to buy** them, and always shows the **baseline** (the nonstop price) next to them. A separate-ticket combo appears only when it wins. The traveller can turn on tracking; Flywise re-checks prices on a schedule and sends a short **WhatsApp** message when a worthwhile, re-verified improvement appears.
 
 Reference scenario: Los Angeles to Spain, Paris and the UK, one adult, flexible dates.
 
 ## 3. Rules you must follow (decided by Lena)
 
-- **No booking, ever.** Feiwise shows every seller (airlines and agencies) with prices and links the user there (D14).
+- **Compare every way to travel, return the cheapest, always show the nonstop baseline** (D20, D21). A separate-ticket combo counts as a win only if it beats the cheapest one-ticket option by at least $50 and 10% (R10). Every combo shows a risk label and the missed-connection warning (D25). Connection gaps follow R12.
+- **Models: Sonnet 5.5 or cheaper, fixed per agent** (D23). Sonnet 5.5 for Orchestrator, Trip explorer, Risk and cost checker, Recommendation; Haiku 5.5 for Deal scout and Watch and alert. If output fails validation, retry once (Haiku agents on Sonnet). No Opus unless Sonnet proves not good enough on the test set.
+- **SerpApi is the only flight data source for now** (D24). Hard cap of 18 SerpApi searches per trip search (R11).
+- **No booking, ever.** Flywise shows every seller (airlines and agencies) with prices and links the user there (D14).
 - **WhatsApp, not email**, for alerts and as a chat interface (D15).
 - **No n8n.** Coordination is AI agents in code: an orchestrator agent that calls specialist agents as tools, plus a backend scheduled job for monitoring (D13).
 - **No personal accounts** on any tool or site. API keys come only from accounts Lena opens with a separate project email (D10). Never ask her to log into a personal account for the product.
@@ -48,7 +52,7 @@ Reference scenario: Los Angeles to Spain, Paris and the UK, one adult, flexible 
 | Seller links | Work. Send the itinerary's `google_flights_url` in WhatsApp (plain link listing all sellers); on the website show each seller through a small redirect page, because Google's per-seller links are form posts | `docs/other-risk-checks.md` section 1 |
 | Multi-city | Works leg by leg, about 4 searches per 3-leg trip | same, section 2 |
 | Agent prototype | Orchestrator with two tools + a deal analyst with structured output + grounding check (4 tests pass). Never run on a real model yet | `agents/` |
-| Cost estimate | About $40 a month for 5 trips checked every 6 hours, about $10 once a day; AI about $0.06 per full search on Opus 5.5 | `docs/other-risk-checks.md` section 5 |
+| Cost estimate | About $0.30 of Claude usage per full trip search with six agents, about $0.70 in total on paid plans; about $40 a month for 5 trips checked every 6 hours | F15, `docs/system-design.md` section 12 |
 | **Price service** | Built by the other Claude. HTTP API (FastAPI) and Python: give it a trip, get back itineraries with totals, every seller with price, bag fee and buy link, and a `google_flights_url`. It also stores tracked trips, runs due re-checks, keeps price history, finds promotions, serves the seller redirect `/go/{id}`, and creates events for you to turn into WhatsApp messages. It sends nothing itself | `docs/price-service.md`, `price_service/` |
 
 **Do not modify the price service or any scraping code** (`price_service/`, `feasibility/`). Call it. If it is missing something you need, or a source breaks, write the request down in `docs/price-service-requests.md` and tell Lena; the other Claude handles it.
@@ -93,13 +97,13 @@ Lena's class demo needs: (1) the Chief of Staff introduces the team, each agent 
 Each step should end with something that runs, a test, a commit, and a short note to Lena.
 
 1. **Set up and smoke test.** Start the price service in sample mode, run its tests, call `POST /v1/search` for LAX to MAD once, and look at the response. Run `agents/` tests (`cd agents && pip install -r requirements.txt && python -m pytest`).
-2. **Run the agent prototype on a real model** once Lena adds `ANTHROPIC_API_KEY` (`python -m feiwise_agents.run --repeat 5`, uses saved samples). Record real token cost and pass rate in `docs/decision-log.md` (it closes F11).
+2. **Run the agent prototype on a real model** once Lena adds `ANTHROPIC_API_KEY` (`python -m feiwise_agents.run --repeat 5`, uses saved samples). Record real token cost and pass rate in `docs/decision-log.md` (it replaces the F15 estimate).
 3. **Data model and storage.** PostgreSQL (Supabase or Render Postgres proposed) with User (WhatsApp number, opt-in), TripRequest, SearchRun, CandidateItinerary, quotes/price observations, Notification. Plan Section 9. Migrations plus tests.
-4. **Agents in code (plan Section 6).** Orchestrator plus six specialists, as Anthropic tool calls: Airport and access, Dates and trip structure, Route combinations, Fare search (thin wrapper that calls the price service), Cost and feasibility (deterministic code: totals, bags, connection times, separate-ticket warnings), Recommendation. Structured records between them, bounded revision loops, a per-run search budget. Start with one-way LAX to MAD, then return, then multi-city.
+4. **Agents in code (`docs/system-design.md` sections 6 to 9), build Stage 1 first (D31):** Orchestrator, Trip explorer, Risk and cost checker and Recommendation, as Anthropic tool calls with the models in D23. JSON schemas between them, the grounding check on every answer, progress updates to the traveller (D29), a per-trip search budget of 18. The combo builder (`POST /v1/combos`) and the page reader (`POST /v1/pages/read`) are price-service tools the other Claude still has to build: until then, pair hub flights in your own code using the connection rules in R12, and write the tool request in `docs/price-service-requests.md`. Keep a test set of 10 to 20 trips and log every combo tried (D30). Start with one-way LAX to MAD, then return, then multi-city. Stage 3 adds the Deal scout (approved site list, D27).
 5. **Backend API.** Endpoints the website uses: create trip, start search, get results, start/pause/stop tracking. They call the agents and the price service; the seller redirect already lives in the price service. Server-side secrets only.
 6. **Monitoring loop.** The price service already does the checks, comparison, history and stop rules. You add: a scheduler that calls `POST /v1/jobs/run-due` every 15 to 60 minutes, and a worker that reads `GET /v1/events`, asks the AI to write a short alert only when needed (grounded in the event's data), sends it, and acks the event so it is sent once.
 7. **"Still travelling?" check-ins.** Turn `checkin_due` events into a WhatsApp question; map the reply to `PATCH /v1/tracking/{id}` (`active`, `stopped` or `booked`). Default is every 14 days; the "pause if no reply" rule is yours to add. Confirm timing with Lena.
-8. **WhatsApp.** Meta WhatsApp Cloud API (or Twilio). Utility templates only for alerts (marketing templates are not delivered to US numbers). Inbound messages go to the orchestrator so users can describe trips or pause tracking by chat. Develop against Meta's test number; **send the first real message only with Lena's OK**. Account ownership is open question P10: ask Lena.
+8. **WhatsApp.** Meta WhatsApp Cloud API (or Twilio). Utility templates only for alerts (marketing templates are not delivered to US numbers). Inbound messages go to the orchestrator so users can describe trips or pause tracking by chat. Develop against Meta's test number; **send the first real message only with Lena's OK**. Use Lena's existing Meta Business account (D32).
 9. **Website (plan Section 5).** Next.js/React, mobile first, price-first result cards, itinerary timeline and route map, cost breakdown, seller list with links, tracking dashboard with real price history, alert settings. Never show a demo action as real; label demo mode.
 10. **End-to-end demo** of the reference scenario (plan Section 10 Phase 4 and 5 gates, Section 11 scenarios), setup instructions, and the class pitch material.
 
@@ -121,7 +125,7 @@ The price service also reads `PRICE_SERVICE_MODE` (`sample` for development), `P
 - One small step at a time. Plan the step in two or three lines, build it, test it, commit, push, stop and report. Do not try to do a whole phase in one go.
 - Read only the files the step needs. Do not reread the whole repository or long docs each time; use this prompt and the decision log as your map.
 - Prefer saved samples (`agents/samples/`, the price service's test mode) over live searches. Each live SerpApi search uses up the monthly quota.
-- Use a smaller model (Sonnet or Haiku) for routine agent runs; save the largest model for hard reasoning.
+- Follow the model plan in D23 (Sonnet 5.5 and Haiku 5.5 only).
 - Work on a branch and open a pull request per step, so Lena can review and merge.
 - Keep `README.md`'s checklist and `docs/decision-log.md` up to date; they are how the next session (yours or the other Claude's) picks up where you left off.
 - When you are unsure about a product choice, ask Lena with a short recommendation instead of guessing.

@@ -1,4 +1,4 @@
-# Feiwise price service
+# Flywise price service
 
 Trip in, normalized flight prices and where to buy out. **Short version for callers (agents): [../docs/price-service-quickstart.md](../docs/price-service-quickstart.md).** Full guide: **read [../docs/price-service.md](../docs/price-service.md)**: it is the full guide (how to run, every endpoint, request and response fields, tracking, events, settings).
 

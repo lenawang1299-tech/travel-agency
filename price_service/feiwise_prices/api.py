@@ -17,7 +17,7 @@ from .checks import Clarification, NeedsClarification, from_validation_error
 from .models import PriceResult, PromotionLead, PromotionReport, TripRequest
 from .service import PriceService
 
-app = FastAPI(title="Feiwise price service", version="1.0.0",
+app = FastAPI(title="Flywise price service", version="1.0.0",
               description="Trip in, flight prices and where to buy out. See docs/price-service.md.")
 _svc: Optional[PriceService] = None
 
@@ -194,6 +194,6 @@ def go(link_id: str):
     seller = html.escape(link.get("seller") or "the seller")
     return f"""<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Opening {seller}</title></head><body style="font-family:sans-serif;padding:2em">
-<p>Opening {seller}… Feiwise does not sell tickets; you will book on their site.</p>
+<p>Opening {seller}… Flywise does not sell tickets; you will book on their site.</p>
 <form id="f" method="POST" action="{html.escape(link['url'])}">{fields}<button type="submit">Continue</button></form>
 <script>document.getElementById('f').submit()</script></body></html>"""
