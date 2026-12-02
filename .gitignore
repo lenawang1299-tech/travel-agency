@@ -7,3 +7,5 @@ evidence/
 .venv/
 # Price service local database (cache, tracked trips, events)
 *.db
+# Agent run logs (combo log); team/*/record.jsonl is committed empty and grows on each run
+agents/logs/
