@@ -12,7 +12,7 @@ All paths are in the GitHub repository `lenawang1299-tech/travel-agency`.
 
 1. `README.md`: project summary and checklist.
 2. `docs/decision-log.md`: every decision Lena made (D1 to D16), facts found (F1 to F13), Claude's recommendations still waiting for her (R1 to R8) and open questions (P1 to P11). **Decided items are rules. Recommended and Pending items are not decided; ask Lena before treating them as rules.** Add every new decision here.
-3. `docs/price-service.md`: the full contract of the price service (`price_service/`, package `feiwise_prices`). This is your only interface to flight prices, sellers, tracking and promotions.
+3. `docs/price-service-quickstart.md` (one page: run it, call it, handle errors), then `docs/price-service.md`: the full contract of the price service (`price_service/`, package `feiwise_prices`). This is your only interface to flight prices, sellers, tracking and promotions.
 4. `docs/other-risk-checks.md`: seller links, multi-city, AI cost, WhatsApp, hosting cost. Most of what you build is shaped by it.
 5. `Feiwise_Product_Implementation_Plan.md` (Lena keeps it in her project files; ask her to upload it if you cannot see it): the full product spec. Sections 4 to 7, 9 to 11 and 14 matter most for you.
 6. `agents/`: a small working prototype of the agent pattern to build on.

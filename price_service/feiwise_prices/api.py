@@ -8,10 +8,12 @@ import html
 from typing import Optional
 from urllib.parse import parse_qsl, urlparse
 
-from fastapi import Depends, FastAPI, Header, HTTPException, Query
-from fastapi.responses import HTMLResponse
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel, Field
 
+from .checks import Clarification, NeedsClarification, from_validation_error
 from .models import PriceResult, PromotionLead, PromotionReport, TripRequest
 from .service import PriceService
 
@@ -31,6 +33,21 @@ def set_service(s: PriceService) -> None:
     """For tests and embedding: use this service instead of one built from the environment."""
     global _svc
     _svc = s
+
+
+@app.exception_handler(NeedsClarification)
+def _needs_clarification(request: Request, exc: NeedsClarification):
+    return JSONResponse(exc.body().model_dump(), status_code=422)
+
+
+@app.exception_handler(RequestValidationError)
+def _invalid_request(request: Request, exc: RequestValidationError):
+    """Same shape as NeedsClarification, so callers handle one kind of 422."""
+    body = Clarification(problems=from_validation_error(exc.errors()))
+    return JSONResponse(body.model_dump(), status_code=422)
+
+
+CLARIFY = {422: {"model": Clarification, "description": "The trip cannot be searched as given; ask the traveller"}}
 
 
 def auth(x_api_key: Optional[str] = Header(None)) -> None:
@@ -65,9 +82,16 @@ def health(account: bool = Query(False, description="Also fetch SerpApi's own us
     return {"ok": True} | svc().health(account)
 
 
-@app.post("/v1/search", response_model=PriceResult, dependencies=[Depends(auth)])
+@app.post("/v1/search", response_model=PriceResult, responses=CLARIFY, dependencies=[Depends(auth)])
 def search(trip: TripRequest, max_age_s: Optional[float] = Query(None, description="0 forces a fresh search")):
     return svc().search(trip, max_age_s)
+
+
+@app.post("/v1/check-trip", responses=CLARIFY, dependencies=[Depends(auth)])
+def check_trip(trip: TripRequest) -> dict:
+    """Validate a trip without searching (spends no quota). 200 = ready to search; 422 = ask the traveller."""
+    t = svc().validate(trip)
+    return {"status": "ok", "trip": t.model_dump(mode="json", by_alias=True)}
 
 
 @app.get("/v1/promotions", response_model=list[PromotionLead], dependencies=[Depends(auth)])
@@ -75,12 +99,24 @@ def promotions(places: Optional[str] = Query(None, description="Comma-separated 
     return svc().promotions([p.strip() for p in places.split(",") if p.strip()] if places else None)
 
 
+class ScanRequest(BaseModel):
+    text: str = Field(description="Page text (markdown or plain) the caller fetched itself", max_length=500_000)
+    places: Optional[list[str]] = Field(None, description="Keep only leads naming these airport codes or cities")
+    name: str = "submitted text"
+
+
+@app.post("/v1/promotions/scan", dependencies=[Depends(auth)])
+def scan(body: ScanRequest) -> dict:
+    """Extract fare leads from text you already have; flags instruction-like text (prompt injection). No quota."""
+    return svc().scan_page(body.text, body.places, body.name)
+
+
 @app.post("/v1/promotions/refresh", response_model=list[PromotionReport], dependencies=[Depends(auth)])
 def refresh_promotions(force: bool = False):
     return svc().refresh_promotions(force=force)
 
 
-@app.post("/v1/tracking", dependencies=[Depends(auth)])
+@app.post("/v1/tracking", responses=CLARIFY, dependencies=[Depends(auth)])
 def track(body: TrackRequest) -> dict:
     return svc().track(body.trip, body.label, body.target_price, body.check_interval_hours, body.expires_on,
                        body.min_drop_usd, body.min_drop_pct, body.check_now)
