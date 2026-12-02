@@ -83,6 +83,8 @@ Thinking tokens could double the output figure; still well under $10 a month. Ro
 
 ## 4. WhatsApp alerts (replaces email, D15)
 
+Superseded 2026-12-02: WhatsApp was removed from Flywise (decision D35); kept as history.
+
 Options: **Meta's WhatsApp Cloud API directly** (no middleman fee), or **Twilio** (adds $0.005 per message in or out, easier tooling). Both need a Meta business setup.
 
 | Topic | Finding (sources below) |

@@ -1,12 +1,12 @@
 # Flywise
 
-Flywise is a multi-agent bargain-flight research product, built as AI agents in code (no n8n): it explores alternative airports, dates, city orders, and ticket structures, prices the complete journey, and sends the traveler a WhatsApp message when a worthwhile option appears. It never books: it shows where to buy and links there.
+Flywise is a multi-agent bargain-flight research product, built as AI agents in code (no n8n): it explores alternative airports, dates, city orders, and ticket structures, prices the complete journey, and shows the traveler an alert in the Flywise app when a worthwhile option appears. It never books: it shows where to buy and links there.
 
 The full product plan lives in the project files (`Flywise_Product_Implementation_Plan.md`). This repository tracks the build.
 
 ## Status
 
-**In progress.** The price service and an agent prototype work today. The full agent system, the website and WhatsApp alerts are not built yet. The checklist at the bottom of this page tracks each stage.
+**In progress.** The price service and an agent prototype work today. The full agent system, the public Flywise app and its in-app price alerts are not built yet. The checklist at the bottom of this page tracks each stage.
 
 ## What works today
 
@@ -61,11 +61,11 @@ Building starts only after we confirm we can reliably get real prices from at le
 - Test harness: [feasibility/](feasibility/README.md)
 - Per-source tracker: [tracking/scraping-test-tracker.csv](tracking/scraping-test-tracker.csv)
 - Per-attempt log: [tracking/scraping-test-results.csv](tracking/scraping-test-results.csv)
-- Other risk checks (seller links, multi-city, AI cost, WhatsApp, hosting): [docs/other-risk-checks.md](docs/other-risk-checks.md)
+- Other risk checks (seller links, multi-city, AI cost, WhatsApp (dropped, D35), hosting): [docs/other-risk-checks.md](docs/other-risk-checks.md)
 - Agent prototype: [agents/](agents/feiwise_agents/run.py)
 - **Price service** (trip in, prices and where to buy out; HTTP API + Python): [docs/price-service.md](docs/price-service.md), code in [price_service/](price_service/)
 - **System design plan** (six agents, models, tools, end-to-end flow, LA to Spain worked example, cost per run): [docs/system-design.md](docs/system-design.md)
-- Handoff prompt for the teacher-provided Claude (agents, website, WhatsApp): [docs/HANDOFF_PROMPT.md](docs/HANDOFF_PROMPT.md)
+- Handoff prompt for the teacher-provided Claude (agents, Flywise app, in-app alerts): [docs/HANDOFF_PROMPT.md](docs/HANDOFF_PROMPT.md)
 
 ## Project checklist
 
@@ -78,7 +78,7 @@ Building starts only after we confirm we can reliably get real prices from at le
 - [ ] Stage 2: single-query extraction on ~15 sources
 - [ ] Stage 3: 20-task gate run on 3–5 sources
 - [ ] Stage 4: 72-hour soak
-- [x] Other risk checks: seller links, multi-city, WhatsApp, hosting cost (AI cost estimated; live run waits on an Anthropic key)
+- [x] Other risk checks: seller links, multi-city, WhatsApp (later dropped, D35), hosting cost (AI cost estimated; live run waits on an Anthropic key)
 - [ ] Feasibility report and GO / GO-narrow / NO-GO decision
 
 ### Product build (after GO)
