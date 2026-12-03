@@ -1,4 +1,4 @@
-# Can Feiwise work without Duffel? (2026-12-01)
+# Can Flywise work without Duffel? (2026-12-01)
 
 Lena asked whether every goal can be met without Duffel, since Duffel's live mode needs identity checks (open question P8). Short answer: **yes for six of the seven goals, and mostly for the seventh (fees and ticket conditions)**. Claude's reading, not yet decided.
 
@@ -34,4 +34,4 @@ New evidence from this check: one extra SerpApi call with Google's booking token
 
 1. Add booking options to the SerpApi adapter so S1 and S6 are measured on all searches.
 2. Run Stage 3 repeats on SerpApi and the best scraped aggregator (Kayak or Trip.com).
-3. Keep Duffel's test integration in the code, so it can be switched on later if Feiwise gets its own business identity.
+3. Keep Duffel's test integration in the code, so it can be switched on later if Flywise gets its own business identity.

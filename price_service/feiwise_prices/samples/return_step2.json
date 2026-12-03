@@ -1,0 +1,309 @@
+{
+ "search_metadata": {
+  "status": "Success",
+  "created_at": "2026-12-01 07:13:41 UTC",
+  "processed_at": "2026-12-01 07:13:41 UTC",
+  "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&tfs=CBwQAhpgEgoyMDI3LTAyLTEwIh8KA0xBWBIKMjAyNy0wMi0xMBoDWVVMKgJBQzIDNzc0Ih8KA1lVTBIKMjAyNy0wMi0xMBoDTUFEKgJBQzIDODM0agcIARIDTEFYcgcIARIDTUFEGh4SCjIwMjctMDItMjBqBwgBEgNNQURyBwgBEgNMQVhAAUgBcAGYAQE&tfu=EgIIAQ",
+  "total_time_taken": 8.42
+ },
+ "search_parameters": {
+  "engine": "google_flights",
+  "hl": "en",
+  "gl": "us",
+  "type": "1",
+  "departure_id": "LAX",
+  "arrival_id": "MAD",
+  "outbound_date": "2027-02-10",
+  "return_date": "2027-02-20",
+  "travel_class": 1,
+  "adults": 1,
+  "stops": 0,
+  "departure_token": "WyJDalJJVW5rMlpuaEVjRXRQWXpSQlEyWnBSWGRDUnkwdExTMHRMUzB0TFMxMmQzaG5PRUZCUVVGQlIzTlBZelpKVFVsWVowRkJFZ3RCUXpjM05IeEJRemd6TkJvTENLM2pBeEFDR2dOVlUwUTRISEN0NHdNPSIsW1siTEFYIiwiMjAyNy0wMi0xMCIsIllVTCIsbnVsbCwiQUMiLCI3NzQiXSxbIllVTCIsIjIwMjctMDItMTAiLCJNQUQiLG51bGwsIkFDIiwiODM0Il1dXQ==",
+  "currency": "USD"
+ },
+ "other_flights": [
+  {
+   "flights": [
+    {
+     "departure_airport": {
+      "name": "Adolfo Su\u00e1rez Madrid-Barajas Airport",
+      "id": "MAD",
+      "time": "2027-02-20 13:25"
+     },
+     "arrival_airport": {
+      "name": "Montr\u00e9al-Pierre Elliott Trudeau International Airport",
+      "id": "YUL",
+      "time": "2027-02-20 15:40"
+     },
+     "duration": 495,
+     "airplane": "Airbus A330",
+     "airline": "Air Canada",
+     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AC.png",
+     "travel_class": "Economy",
+     "flight_number": "AC 835",
+     "ticket_also_sold_by": [
+      "Lufthansa",
+      "United"
+     ],
+     "legroom": "31 in",
+     "extensions": [
+      "Average legroom (31 in)",
+      "Wi-Fi for a fee",
+      "In-seat power & USB outlets",
+      "On-demand video",
+      "Carbon emissions estimate: 323 kg"
+     ]
+    },
+    {
+     "departure_airport": {
+      "name": "Montr\u00e9al-Pierre Elliott Trudeau International Airport",
+      "id": "YUL",
+      "time": "2027-02-20 18:15"
+     },
+     "arrival_airport": {
+      "name": "Los Angeles International Airport",
+      "id": "LAX",
+      "time": "2027-02-20 21:39"
+     },
+     "duration": 384,
+     "airplane": "Airbus A321neo",
+     "airline": "Air Canada",
+     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AC.png",
+     "travel_class": "Economy",
+     "flight_number": "AC 781",
+     "ticket_also_sold_by": [
+      "United"
+     ],
+     "legroom": "31 in",
+     "extensions": [
+      "Average legroom (31 in)",
+      "Free Wi-Fi",
+      "In-seat USB outlet",
+      "On-demand video",
+      "Carbon emissions estimate: 312 kg"
+     ]
+    }
+   ],
+   "layovers": [
+    {
+     "duration": 155,
+     "name": "Montr\u00e9al-Pierre Elliott Trudeau International Airport",
+     "id": "YUL"
+    }
+   ],
+   "total_duration": 1034,
+   "carbon_emissions": {
+    "this_flight": 635000,
+    "typical_for_this_route": 608000,
+    "difference_percent": 4
+   },
+   "price": 619,
+   "type": "Round trip",
+   "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AC.png",
+   "booking_token": "WyJDalJJVEd0NVIyTjVZakZyWW05QlEzaG1PVkZDUnkwdExTMHRMUzB0TFMxd2FuWmtOMEZCUVVGQlIzTlBZelpqUTA1eGFEQkJFZ3RCUXpnek5YeEJRemM0TVJvTENLM2pBeEFDR2dOVlUwUTRISEN0NHdNPSIsW1siTEFYIiwiMjAyNy0wMi0xMCIsIllVTCIsbnVsbCwiQUMiLCI3NzQiXSxbIllVTCIsIjIwMjctMDItMTAiLCJNQUQiLG51bGwsIkFDIiwiODM0Il1dLFtbIk1BRCIsIjIwMjctMDItMjAiLCJZVUwiLG51bGwsIkFDIiwiODM1Il0sWyJZVUwiLCIyMDI3LTAyLTIwIiwiTEFYIixudWxsLCJBQyIsIjc4MSJdXV0="
+  },
+  {
+   "flights": [
+    {
+     "departure_airport": {
+      "name": "Adolfo Su\u00e1rez Madrid-Barajas Airport",
+      "id": "MAD",
+      "time": "2027-02-20 11:00"
+     },
+     "arrival_airport": {
+      "name": "Dulles International Airport",
+      "id": "IAD",
+      "time": "2027-02-20 14:00"
+     },
+     "duration": 540,
+     "airplane": "Boeing 767",
+     "airline": "United",
+     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/UA.png",
+     "travel_class": "Economy",
+     "flight_number": "UA 261",
+     "legroom": "31 in",
+     "extensions": [
+      "Average legroom (31 in)",
+      "Wi-Fi for a fee",
+      "In-seat power & USB outlets",
+      "On-demand video",
+      "Carbon emissions estimate: 443 kg"
+     ]
+    },
+    {
+     "departure_airport": {
+      "name": "Dulles International Airport",
+      "id": "IAD",
+      "time": "2027-02-20 15:15"
+     },
+     "arrival_airport": {
+      "name": "Los Angeles International Airport",
+      "id": "LAX",
+      "time": "2027-02-20 18:10"
+     },
+     "duration": 355,
+     "airplane": "Boeing 737MAX 9 Passenger",
+     "airline": "United",
+     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/UA.png",
+     "travel_class": "Economy",
+     "flight_number": "UA 684",
+     "legroom": "30 in",
+     "extensions": [
+      "Average legroom (30 in)",
+      "Wi-Fi for a fee",
+      "In-seat power outlet",
+      "Stream media to your device",
+      "Carbon emissions estimate: 254 kg"
+     ]
+    }
+   ],
+   "layovers": [
+    {
+     "duration": 75,
+     "name": "Dulles International Airport",
+     "id": "IAD"
+    }
+   ],
+   "total_duration": 970,
+   "carbon_emissions": {
+    "this_flight": 698000,
+    "typical_for_this_route": 608000,
+    "difference_percent": 15
+   },
+   "price": 626,
+   "type": "Round trip",
+   "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/UA.png",
+   "booking_token": "WyJDalJJVEd0NVIyTjVZakZyWW05QlEzaG1PVkZDUnkwdExTMHRMUzB0TFMxd2FuWmtOMEZCUVVGQlIzTlBZelpqUTA1eGFEQkJFZzFWUVRJMk1YeFZRVFk0TkNNeEdnc0kzK2dERUFJYUExVlRSRGdjY04vb0F3PT0iLFtbIkxBWCIsIjIwMjctMDItMTAiLCJZVUwiLG51bGwsIkFDIiwiNzc0Il0sWyJZVUwiLCIyMDI3LTAyLTEwIiwiTUFEIixudWxsLCJBQyIsIjgzNCJdXSxbWyJNQUQiLCIyMDI3LTAyLTIwIiwiSUFEIixudWxsLCJVQSIsIjI2MSJdLFsiSUFEIiwiMjAyNy0wMi0yMCIsIkxBWCIsbnVsbCwiVUEiLCI2ODQiXV1d"
+  },
+  {
+   "flights": [
+    {
+     "departure_airport": {
+      "name": "Adolfo Su\u00e1rez Madrid-Barajas Airport",
+      "id": "MAD",
+      "time": "2027-02-20 10:05"
+     },
+     "arrival_airport": {
+      "name": "Zurich Airport",
+      "id": "ZRH",
+      "time": "2027-02-20 12:20"
+     },
+     "duration": 135,
+     "airplane": "Embraer 190 E2",
+     "airline": "SWISS",
+     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LX.png",
+     "travel_class": "Economy",
+     "flight_number": "LX 2027",
+     "legroom": "29 in",
+     "extensions": [
+      "Below average legroom (29 in)",
+      "In-seat USB outlet",
+      "Carbon emissions estimate: 132 kg"
+     ],
+     "plane_and_crew_by": "Helvetic"
+    },
+    {
+     "departure_airport": {
+      "name": "Zurich Airport",
+      "id": "ZRH",
+      "time": "2027-02-20 13:10"
+     },
+     "arrival_airport": {
+      "name": "Los Angeles International Airport",
+      "id": "LAX",
+      "time": "2027-02-20 16:35"
+     },
+     "duration": 745,
+     "airplane": "Boeing 777",
+     "airline": "SWISS",
+     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LX.png",
+     "travel_class": "Economy",
+     "flight_number": "LX 40",
+     "legroom": "31 in",
+     "extensions": [
+      "Average legroom (31 in)",
+      "Wi-Fi for a fee",
+      "In-seat USB outlet",
+      "On-demand video",
+      "Carbon emissions estimate: 642 kg"
+     ]
+    }
+   ],
+   "layovers": [
+    {
+     "duration": 50,
+     "name": "Zurich Airport",
+     "id": "ZRH"
+    }
+   ],
+   "total_duration": 930,
+   "carbon_emissions": {
+    "this_flight": 775000,
+    "typical_for_this_route": 608000,
+    "difference_percent": 27
+   },
+   "price": 626,
+   "type": "Round trip",
+   "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LX.png",
+   "booking_token": "WyJDalJJVEd0NVIyTjVZakZyWW05QlEzaG1PVkZDUnkwdExTMHRMUzB0TFMxd2FuWmtOMEZCUVVGQlIzTlBZelpqUTA1eGFEQkJFZzFNV0RJd01qZDhURmcwTUNNeEdnc0k4K2dERUFJYUExVlRSRGdjY1BQb0F3PT0iLFtbIkxBWCIsIjIwMjctMDItMTAiLCJZVUwiLG51bGwsIkFDIiwiNzc0Il0sWyJZVUwiLCIyMDI3LTAyLTEwIiwiTUFEIixudWxsLCJBQyIsIjgzNCJdXSxbWyJNQUQiLCIyMDI3LTAyLTIwIiwiWlJIIixudWxsLCJMWCIsIjIwMjciXSxbIlpSSCIsIjIwMjctMDItMjAiLCJMQVgiLG51bGwsIkxYIiwiNDAiXV1d"
+  }
+ ],
+ "airports": [
+  {
+   "departure": [
+    {
+     "airport": {
+      "id": "LAX",
+      "name": "Los Angeles International Airport"
+     },
+     "city": "Los Angeles",
+     "country": "United States",
+     "country_code": "US",
+     "image": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTFuS2Y5_b7ZIl-g2Hm7jnG7zoi2uk0CQltF_DFbp6gIzfYznnOB6uJm9d6ePT5PJO5XM1j8vigwCNxRA",
+     "thumbnail": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcT4B0K7etaN3KgEgtU5dJajdcmLtB5QSDRYr4KqcwH1iWxMm7TIqwtcUTTHD5AmNyeeFIpVpTnbSDeuD_HVlkYzOam-TO9w1worRSGRTUo"
+    }
+   ],
+   "arrival": [
+    {
+     "airport": {
+      "id": "MAD",
+      "name": "Adolfo Su\u00e1rez Madrid-Barajas Airport"
+     },
+     "city": "Madrid",
+     "country": "Spain",
+     "country_code": "ES",
+     "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmeVXVi8Qf2opkC-xAX9Z8sqmXLNnCUyEBCH7lY9Du60ePIdqYcgUv_X08z5SxkepA5VBR3iRIMf2cRQ",
+     "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQE3EB-Tm8oy6YFOIxbhJY-zUj5c54BiVwOKamJRAcogeUidKas9ZrofZJVWQSiCADP_jfvrpPYRJ2PM3p1Sv_lzWcdo4ph1bLVdvASdA"
+    }
+   ]
+  },
+  {
+   "departure": [
+    {
+     "airport": {
+      "id": "MAD",
+      "name": "Adolfo Su\u00e1rez Madrid-Barajas Airport"
+     },
+     "city": "Madrid",
+     "country": "Spain",
+     "country_code": "ES",
+     "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmeVXVi8Qf2opkC-xAX9Z8sqmXLNnCUyEBCH7lY9Du60ePIdqYcgUv_X08z5SxkepA5VBR3iRIMf2cRQ",
+     "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQE3EB-Tm8oy6YFOIxbhJY-zUj5c54BiVwOKamJRAcogeUidKas9ZrofZJVWQSiCADP_jfvrpPYRJ2PM3p1Sv_lzWcdo4ph1bLVdvASdA"
+    }
+   ],
+   "arrival": [
+    {
+     "airport": {
+      "id": "LAX",
+      "name": "Los Angeles International Airport"
+     },
+     "city": "Los Angeles",
+     "country": "United States",
+     "country_code": "US",
+     "image": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTFuS2Y5_b7ZIl-g2Hm7jnG7zoi2uk0CQltF_DFbp6gIzfYznnOB6uJm9d6ePT5PJO5XM1j8vigwCNxRA",
+     "thumbnail": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcT4B0K7etaN3KgEgtU5dJajdcmLtB5QSDRYr4KqcwH1iWxMm7TIqwtcUTTHD5AmNyeeFIpVpTnbSDeuD_HVlkYzOam-TO9w1worRSGRTUo"
+    }
+   ]
+  }
+ ]
+}
