@@ -10,7 +10,7 @@ The full product plan lives in the project files (`Flywise_Product_Implementatio
 
 ## What works today
 
-- **Price service** (`price_service/`): give it a trip and it returns normalized prices plus every place to buy. It covers one-way, return and multi-city searches, seller lists with bag fees, tracked trips with price-drop events, and a search budget with caching. It refuses bad trips with a question to ask the traveller, and treats text from web pages as data only (instruction-like text is flagged, never followed). It is available as an HTTP API and a command line tool. Quick start for callers: [docs/price-service-quickstart.md](docs/price-service-quickstart.md). Full contract: [docs/price-service.md](docs/price-service.md).
+- **Price service** (`price_service/`): give it a trip and it returns normalized prices plus every place to buy. It covers one-way, return and multi-city searches, a one-call comparison of every way to fly (nonstop baseline, one ticket with stops, nearby dates, separate tickets through hub cities, with the cheapest returned and combos shown only when they win), seller lists with bag fees, tracked trips with price-drop events, and a search budget with caching. It refuses bad trips with a question to ask the traveller, and treats text from web pages as data only (instruction-like text is flagged, never followed). It is available as an HTTP API and a command line tool. Quick start for callers: [docs/price-service-quickstart.md](docs/price-service-quickstart.md). Full contract: [docs/price-service.md](docs/price-service.md).
 - **Agent prototype** (`agents/`): an orchestrator agent calls the search tools and a deal analyst returns a structured report. Code then checks every price and seller in the report against the price data and refuses to alert if anything does not match.
 - **Feasibility study** (`feasibility/`, `tracking/`, `docs/stage*-results.md`): the tests that decided which data sources the product is built on.
 
@@ -83,7 +83,7 @@ Building starts only after we confirm we can reliably get real prices from at le
 
 ### Product build (after GO)
 - [ ] Phase 0: source capability matrix, schemas, env template, architecture, backlog
-- [ ] Phase 1: reliable quote acquisition (two sources). Price service v1 built on SerpApi + Firecrawl/Crawl4AI (`price_service/`); second independent price source still to add
+- [ ] Phase 1: reliable quote acquisition (two sources). Price service built on SerpApi + Firecrawl/Crawl4AI (`price_service/`), including `/v1/compare`, `/v1/combos`, `/v1/sellers`, `/v1/sites` and `/v1/pages/read`; second independent price source still to add
 - [ ] Phase 2: route comparison and agent coordination. Stage 1 agents built (`agents/`, D31): Orchestrator, Trip explorer, Risk and cost checker, Recommendation, combo tool, grounding check; tested with a scripted model and sample data. First real-model run waits on `ANTHROPIC_API_KEY`
 - [ ] Phase 3: promotions and monitoring
 - [ ] Phase 4: visual website integration

@@ -1,11 +1,11 @@
 # Flywise price service
 
-The price service is the part of Flywise that gets real flight prices. You give it a trip, and it returns normalized prices plus every place to buy. Everything else (agents, website, WhatsApp) calls it. **You do not need to read its code to use it.** This page is the whole contract.
+The price service is the part of Flywise that gets real flight prices. You give it a trip, and it returns normalized prices plus every place to buy. Everything else (agents, the Flywise app) calls it. **You do not need to read its code to use it.** This page is the whole contract.
 
 - Code: `price_service/` (Python package `feiwise_prices`)
 - Sources: Google Flights data through SerpApi (prices, sellers, bag fees, fare types), and airline sale pages read with Firecrawl or Crawl4AI (promotion leads). Decided in D12; Duffel can be added later.
 - Flywise never books (D14). Each price comes with links to the sellers.
-- WhatsApp is **not** in here. The service produces *events* (price drop, target reached, …); the agents/website send the messages.
+- Alerts are **not** sent from here. The service produces *events* (price drop, target reached, …); the agents and the Flywise app turn them into in-app alerts (D35).
 
 ## 1. Run it
 
@@ -184,8 +184,108 @@ Raising `sellers_for_top` to 3 roughly triples the cost of a return or multi-cit
 
 ### Links (where to buy)
 
-- **`google_flights_url`** (on the itinerary, else on the result): a plain link to Google Flights showing that itinerary with all sellers. **Use this in WhatsApp messages.**
+- **`google_flights_url`** (on the itinerary, else on the result): a plain link to Google Flights showing that itinerary with all sellers. **Use this in in-app alerts and anywhere a plain link is needed.**
 - **`sellers[].link`**: `PUBLIC_BASE_URL/go/<id>`. Google's seller links are form posts, so this page re-posts the form and the user lands on the seller's page for that flight. Use these on the website. They depend on Google's token and may stop working after a while; search again if one fails (`/go/` returns 404 for unknown ids). `sellers[].booking_request` is the raw form if you want to build it yourself.
+
+## 3b. Compare every way to fly (the cheapest way, with the baseline)
+
+**HTTP:** `POST /v1/compare` · **Python:** `svc.compare({...})` · **CLI:** `python -m feiwise_prices compare --from LAX --to MAD --date 2027-02-10 [--bags 1] [--plan]`
+
+This is the call for "find me the cheapest way". It runs the comparison in `docs/system-design.md` section 7 in plain code (no AI) and returns the cheapest option that passes every rule, with the nonstop **baseline** beside it (D20, D21):
+
+1. **One ticket, any stops** (way A + B; nearby airports too if you pass `"LAX,BUR,SNA"`): 1 search.
+2. **Baseline:** the cheapest nonstop. If Google's list has none, 1 more search with nonstop only. If the route has no nonstop, the baseline is the cheapest one-ticket trip and `baseline_kind` is `cheapest_one_ticket`.
+3. **Nearby dates** you ask for: 1 search each (at most 2).
+4. **Separate tickets through hubs** (way E, D26): for each hub group (up to 4 hubs on the origin side, up to 4 on the destination side), one grouped search into the hubs and one out of them, on the day most flights land. Then the best `follow_up_hubs` (default 2) are searched one by one, because a grouped search only lists Google's top flights.
+5. **Pairing** under the connection rules (R12, same as `/v1/combos` below). Every pairing tried is logged (D30).
+6. **Seller lists** for the finalists: the best one-ticket option, the baseline and the best combo's two tickets. Prices are updated from the sellers, and bag fees are added when the traveller has bags.
+7. **Choosing:** a combo wins only if it beats the best one-ticket option by at least $50 **and** 10% (R10) and, with bags, has confirmed bag fees on both tickets (R13). Otherwise only one-ticket options are returned.
+
+Budget: at most `COMPARE_MAX_SEARCHES` (default 18, R11; lower it per call with `max_searches`). The comparison keeps 4 searches in reserve for seller lists and skips hub steps it cannot afford (it says so in `notes`). A typical full run is 11 to 14 searches. Repeating the same comparison within an hour is free. `"plan_only": true` returns the plan and its maximum cost without searching.
+
+### Request
+
+```json
+{
+  "from": "LAX",
+  "to": "MAD",
+  "date": "2027-02-10",
+  "adults": 1,
+  "cabin": "economy",
+  "checked_bags": 1,
+  "currency": "USD",
+  "hubs": null,
+  "nearby_dates": [],
+  "stopover_ok": false,
+  "include_combos": true,
+  "follow_up_hubs": 2,
+  "max_searches": null,
+  "plan_only": false
+}
+```
+
+| Field | Notes |
+|---|---|
+| `from` / `to` | Airport codes; several allowed (`"LAX,BUR,SNA"`). One-way only: for a return trip, compare each direction |
+| `hubs` | Hubs to try. `null` = default gateways for the route (US to Europe: JFK, EWR, BOS, IAD and LHR, DUB, LIS, CDG). An agent can choose its own, e.g. `["JFK","BOS","LHR","DUB"]`. Routes outside North America, Europe, East Asia and the Gulf have no defaults: pass hubs |
+| `nearby_dates` | Up to 2 extra departure dates, 1 search each |
+| `stopover_ok` | Allow separate-ticket gaps of 24 hours or more (flagged `stopover`) |
+| `follow_up_hubs` | 0 to 3 hubs searched on their own after the grouped search |
+
+Bad trips get the same 422 `needs_clarification` answer as `/v1/search`, before any search.
+
+### Response (shortened; made-up numbers from the offline test routes)
+
+```json
+{
+  "status": "success",
+  "run_id": "cmp_hQTZUzVdpYcW",
+  "best": {
+    "kind": "separate_tickets", "label": "Separate tickets via JFK", "date": "2027-02-10",
+    "true_total": "440.00", "cost_complete": true, "currency": "USD", "verified": true,
+    "combo": {
+      "tickets": ["<itinerary LAX-JFK with sellers and buy links>", "<itinerary JFK-MAD with sellers and buy links>"],
+      "ticket_costs": ["160.00", "280.00"], "transfer_cost": "0.00", "true_total": "440.00",
+      "connection": {"hub_in": "JFK", "hub_out": "JFK", "gap_min": 300, "min_gap": 240},
+      "flags": ["separate_tickets"]
+    },
+    "flags": ["separate_tickets"],
+    "warnings": ["Separate tickets: if your first flight is late and you miss the second, the second airline does not have to rebook or refund you. Collect and re-check bags at the hub."]
+  },
+  "baseline": {"kind": "nonstop", "label": "Nonstop", "true_total": "900.00", "itinerary": {"...": "..."}},
+  "baseline_kind": "nonstop",
+  "saving_vs_baseline": "460.00",
+  "options": ["best, the best one-ticket option, the baseline; combos only when they win; cheapest first"],
+  "combo_summary": {"pairs_tried": 12, "valid": 2, "rejected": {"different_cities": 8, "connection_too_short": 2},
+                    "hubs_tried": ["JFK","EWR","BOS","IAD","LHR","DUB","LIS","CDG"], "best_combo_total": "440.00",
+                    "combo_won": true, "why_not": ""},
+  "work_summary": {"options_compared": 4, "pairs_tried": 12, "hubs_tried": 8, "dates_tried": 1,
+                   "searches_used": 13, "search_cap": 18},
+  "search_log": [{"step": "one_ticket", "query": "LAX to MAD on 2027-02-10", "status": "success", "searches": 1, "found": 2}],
+  "promotion_leads": [], "notes": [], "data_warnings": []
+}
+```
+
+How to use it:
+- Show `best`, and `baseline` next to it, always. `saving_vs_baseline` is empty when a bag fee is not confirmed (no savings badge then, R13).
+- `options` is the shortlist to show. Each has `kind` (`nonstop`, `one_ticket`, `separate_tickets`), `label`, `true_total` (tickets + requested bags + transfer), `cost_complete` (false: say "bag fee not confirmed") and `verified` (seller list fetched in this run, so buy links are there).
+- For `separate_tickets`, show both tickets with their own buy links, the `warnings`, and the flags: `entry_rules_check` (link to the official entry rules, D28), `airport_change` (+ `transfer_cost_estimated`, `AIRPORT_TRANSFER_USD`, default $50), `overnight_connection` (hotel not included), `stopover`.
+- `combo_summary` says why combos did or did not win. Losing combos are not shown to travellers (D20); they are for logs and "we compared N options". Every pairing tried: `GET /v1/combos/log/{run_id}`.
+- `status` follows the same rules as search: only `success` and `no_offers` mean finished. A hub step that failed is listed in `notes` as missing, not as "no flights".
+
+Live check on 2026-12-03 (LAX to MAD, 10 Feb 2027, hubs JFK/EWR/BOS/IAD, capped at 8): 5 searches; 9 one-ticket options, 702 pairings tried, 15 valid; best combo $510 via Boston did not beat the $353 nonstop, so the nonstop was returned (F18).
+
+## 3c. Building blocks for agents (no or little quota)
+
+| Call | What | Cost |
+|---|---|---|
+| `POST /v1/combos` | Body `{"first": [itineraries to the hub], "second": [itineraries from the hub], "checked_bags": 1, "stopover_ok": false}` (itineraries as `/v1/search` returns them). Pairs every first with every second at the same hub or city under R12, adds bag fees and any transfer, returns `{run_id, combos (cheapest first), summary, rules}` and logs every pair | 0 |
+| `GET /v1/combos/log/{run_id}` | Every pairing tried in a compare or combos run, with `reason` (`connection_too_short`, `different_cities`, `gap_over_24h_no_stopover`, …) | 0 |
+| `POST /v1/sellers` | Body `{"trip": <one-way trip the itinerary came from>, "booking_token": "<itinerary.booking_token>"}`. Seller list, bag fees, fare rules and buy links for any itinerary from an earlier search, without searching again. Cached for an hour | 1 |
+
+Connection rules (R12, settings `GAP_*` in `.env.example`): 3 hours at the same airport with no checked bag on a domestic connection; 4 hours with a checked bag, an international second flight, or when arriving from abroad (also flags `entry_rules_check`); 6 hours when changing airports in one city (flags `airport_change`). Gaps are computed in UTC when both airports are in the airport table (`feiwise_prices/airports.py`), otherwise from local times at the same city.
+
+Every segment now carries `departs_utc` / `arrives_utc` (`"2027-02-10T16:30Z"`) when the airport's time zone is known, and every itinerary carries `booking_token` for `/v1/sellers`.
 
 ## 4. Track a trip (monitoring)
 
@@ -212,13 +312,13 @@ Rules the service applies (plan Section 4.7):
 
 ## 5. Events and the scheduled job
 
-The service never sends messages. It stores events; the agent/WhatsApp side reads them, sends the message and acknowledges.
+The service never sends messages. It stores events; the agent/app side reads them, shows the in-app alert and acknowledges.
 
 | Call | What |
 |---|---|
 | `POST /v1/jobs/run-due` | **The scheduled job.** Checks every active trip whose `next_check_at` has passed, refreshes stale promotion pages, returns `{"checked": n, "events": [...], "promotions": [...]}` |
 | `GET /v1/events?pending=true&tracking_id=…` | Events not yet acknowledged |
-| `POST /v1/events/{id}/ack` | Mark as handled (after the WhatsApp message is sent) |
+| `POST /v1/events/{id}/ack` | Mark as handled (after the in-app alert is saved) |
 
 Event shape:
 
@@ -251,8 +351,10 @@ Budget: one tracked one-way trip checked every 6 hours uses about 8 SerpApi sear
 |---|---|
 | `GET /v1/promotions?places=MAD,Madrid,Paris` | Saved leads, optionally only those mentioning these airport codes or city names |
 | `POST /v1/promotions/refresh?force=false` | Read due pages now (also part of `run-due`) |
+| `GET /v1/sites?country=ES` | The approved pages (D27), optionally only those useful for a destination country, with each page's last read time, status and lead count |
+| `POST /v1/pages/read` | Body `{"site_id": "vueling", "places": ["MAD","BCN"], "force": false}`. Reads one approved page (ids from `/v1/sites` only; any other id gets 404) with Crawl4AI or Firecrawl, inside the site limits, and returns `{report, leads}`. A page read within `PROMO_REFRESH_HOURS` is not fetched again unless `force` |
 
-Pages (in `feiwise_prices/sources/promos.py`, list `PAGES`): Iberia offers from Los Angeles, British Airways offers, Air France deals, Secret Flying. Vueling (no working offers URL yet) and Norse Atlantic (site says all flights are cancelled from 27 Nov 2026) are switched off. On 2026-12-01 all four active pages gave fares (7 to 29 each).
+Pages (in `feiwise_prices/sources/promos.py`, list `PAGES`): Iberia offers from Los Angeles, British Airways offers, Air France deals, Secret Flying, and Vueling cheap flights (switched back on 2026-12-03 after it gave fares with both tools in Stage 3 rounds 4 to 9; fares in EUR). Norse Atlantic stays off (site says all flights are cancelled from 27 Nov 2026). Each page lists the destination countries it is useful for. Adding a page: add a `Page(...)` row, test it once, then enable it (D27). Ryanair is not on the list (held for legal review).
 
 A lead looks like `{"page_id": "iberia", "page_name": "…", "url": "…", "text": "Los Angeles - Madrid 562 $", "price": "562", "currency": "USD", "matched_places": ["madrid"], "fetched_at": "…", "via": "firecrawl", "suspicious": false, "flags": []}`. **A lead is a hint, not a price.** Before telling a user, run a search for that route and dates and quote the search result.
 
@@ -273,6 +375,7 @@ Limits: each page at most once a day by default, at least 10 seconds between vis
 ## 8. Limits and known gaps
 
 - One price source today (Google Flights through SerpApi). Sellers that do not list on Google (Kayak, Trip.com, some budget airlines) are missing. Scraped aggregators and Duffel are possible later additions; the result already has a `sources` list for them.
+- `/v1/compare` is one-way only. For a return trip, compare each direction (two one-ways can also be cheaper than a return ticket), or use `/v1/search` for the return ticket. Tracking re-checks use `/v1/search`, not the full comparison (a comparison costs up to 18 searches).
 - Only the cheapest options are followed to complete return/multi-city itineraries, to save searches. Ask for `sellers_for_top: 2` or `3` for more.
 - No tax breakdown. Fare rules only when an airline sells directly.
 - Trains are not covered (nice to have, D16).

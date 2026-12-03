@@ -24,6 +24,7 @@ CREATE TABLE IF NOT EXISTS observations (id INTEGER PRIMARY KEY AUTOINCREMENT, t
     status TEXT, total TEXT, currency TEXT, itinerary_key TEXT, seller TEXT, google_flights_url TEXT);
 CREATE TABLE IF NOT EXISTS events (id TEXT PRIMARY KEY, tracking_id TEXT, ts REAL, type TEXT,
     payload TEXT, acked INTEGER DEFAULT 0);
+CREATE TABLE IF NOT EXISTS combo_log (id INTEGER PRIMARY KEY AUTOINCREMENT, run_id TEXT, ts REAL, entry TEXT);
 CREATE TABLE IF NOT EXISTS promos (page_id TEXT PRIMARY KEY, fetched REAL, status TEXT, via TEXT, payload TEXT);
 """
 
@@ -155,3 +156,14 @@ class Store:
     def promos(self) -> list[dict]:
         with self.db() as c:
             return [dict(r) | {"payload": json.loads(r["payload"])} for r in c.execute("SELECT * FROM promos")]
+
+    # ---- combo log (D30: every pairing tried, kept or rejected, with the reason)
+    def log_combos(self, run_id: str, entries: list[dict]) -> None:
+        with self.db() as c:
+            c.executemany("INSERT INTO combo_log (run_id, ts, entry) VALUES (?,?,?)",
+                          [(run_id, self.clock(), json.dumps(e)) for e in entries])
+
+    def combo_log(self, run_id: str) -> list[dict]:
+        with self.db() as c:
+            rows = c.execute("SELECT entry FROM combo_log WHERE run_id=? ORDER BY id", (run_id,)).fetchall()
+        return [json.loads(r["entry"]) for r in rows]

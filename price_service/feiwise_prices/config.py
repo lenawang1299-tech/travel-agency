@@ -54,6 +54,16 @@ class Settings:
     promo_min_gap_s: float = 10.0           # politeness limits for scraped pages (decision log R3)
     promo_max_per_day: int = 30
     http_timeout_s: float = 60.0
+
+    # Comparing every way to travel (POST /v1/compare, /v1/combos). All decided in docs/decision-log.md.
+    compare_max_searches: int = 18          # R11: hard cap per comparison
+    combo_min_usd: float = 50.0             # R10: a separate-ticket combo wins only if cheaper than the best
+    combo_min_pct: float = 10.0             #      one-ticket option by at least $50 AND 10%
+    gap_domestic_no_bag_min: int = 180      # R12: minimum connection gaps for separate tickets
+    gap_bag_or_intl_min: int = 240
+    gap_airport_change_min: int = 360
+    stopover_min: int = 24 * 60             # gaps this long count as a stopover
+    airport_transfer_usd: float = 50.0      # estimate added when the hub airports differ (JFK -> EWR)
     extra: dict = field(default_factory=dict)
 
     @classmethod
@@ -75,4 +85,11 @@ class Settings:
             min_drop_usd=_f("ALERT_MIN_DROP_USD", 50.0),
             min_drop_pct=_f("ALERT_MIN_DROP_PCT", 5.0),
             promo_refresh_hours=_f("PROMO_REFRESH_HOURS", 24.0),
+            compare_max_searches=_i("COMPARE_MAX_SEARCHES", 18),
+            combo_min_usd=_f("COMBO_MIN_USD", 50.0),
+            combo_min_pct=_f("COMBO_MIN_PCT", 10.0),
+            gap_domestic_no_bag_min=_i("GAP_DOMESTIC_NO_BAG_MIN", 180),
+            gap_bag_or_intl_min=_i("GAP_BAG_OR_INTL_MIN", 240),
+            gap_airport_change_min=_i("GAP_AIRPORT_CHANGE_MIN", 360),
+            airport_transfer_usd=_f("AIRPORT_TRANSFER_USD", 50.0),
         )

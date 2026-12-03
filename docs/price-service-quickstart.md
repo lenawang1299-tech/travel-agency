@@ -83,8 +83,26 @@ How to use it:
 
 - Only `status` `success` or `no_offers` means the search finished. Anything else (`rate_limited`, `blocked`, `timeout`, `error`) means "could not check right now", never "no flights".
 - Money is a string in `currency`. Quote prices exactly as given; never compute or invent one.
-- **Buy links:** `sellers[].link` opens that seller's page for the flight (through `/go/...` on this service, so the service must be reachable at `PUBLIC_BASE_URL`). `google_flights_url` is a plain link that lists every seller; use it in WhatsApp.
+- **Buy links:** `sellers[].link` opens that seller's page for the flight (through `/go/...` on this service, so the service must be reachable at `PUBLIC_BASE_URL`). `google_flights_url` is a plain link that lists every seller; use it in in-app alerts.
 - `promotion_leads` are sale-page hints, not prices. `data_warnings` lists outside text that tried to instruct an AI (section 5).
+
+## 3b. The cheapest way, every way compared
+
+`POST /v1/compare` does the whole comparison in one call: nonstop, one ticket with stops, nearby dates you ask for, and separate tickets through hub cities. It returns `best`, the nonstop `baseline` beside it, a short `options` list with buy links, and why combos did or did not win.
+
+```bash
+curl -s -X POST http://localhost:3000/v1/compare -H 'content-type: application/json' \
+  -d '{"from":"LAX","to":"MAD","date":"2027-02-10","checked_bags":1}'
+# free: see the plan and its maximum cost first
+curl -s -X POST http://localhost:3000/v1/compare -H 'content-type: application/json' \
+  -d '{"from":"LAX","to":"MAD","date":"2027-02-10","plan_only":true}'
+```
+
+- Up to 18 SerpApi searches per comparison (usually 11 to 14); repeating within an hour is free. Lower it with `"max_searches": 8`.
+- Always show `baseline` next to `best`. A separate-ticket option appears only when it wins by $50 and 10%; show its `warnings` (missed connection not protected) and its two tickets' buy links.
+- `cost_complete: false` means a bag fee is not confirmed: say so and show no saving.
+- One-way only; for a return trip, compare each direction.
+- Sample mode has only LAX to Madrid data, so combos appear only with live prices. Full details: [price-service.md](price-service.md) section 3b.
 
 ## 4. Bad input (422): ask the traveller
 
@@ -117,7 +135,7 @@ python -m feiwise_prices scan-page examples/sale_page_with_hidden_instruction.md
 
 ## 6. Monitoring (later)
 
-`POST /v1/tracking` with `{"trip": <same body as search>, "target_price": 400}` starts checking a trip every 6 hours (`CHECK_INTERVAL_HOURS`). A scheduler calls `POST /v1/jobs/run-due` every 15 to 60 minutes; `GET /v1/events` lists price drops and "still travelling?" check-ins for the agents to turn into WhatsApp messages. Details: [price-service.md](price-service.md) sections 4 and 5.
+`POST /v1/tracking` with `{"trip": <same body as search>, "target_price": 400}` starts checking a trip every 6 hours (`CHECK_INTERVAL_HOURS`). A scheduler calls `POST /v1/jobs/run-due` every 15 to 60 minutes; `GET /v1/events` lists price drops and "still travelling?" check-ins for the agents to turn into in-app alerts. Details: [price-service.md](price-service.md) sections 4 and 5.
 
 ## 7. Security when it is online
 
