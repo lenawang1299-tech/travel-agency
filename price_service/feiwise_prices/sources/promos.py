@@ -29,19 +29,23 @@ class Page:
     wait_s: float = 0.0
     enabled: bool = True
     note: str = ""
+    countries: tuple[str, ...] = ("*",)   # destination countries the page is useful for; "*" = anywhere
 
 
 PAGES = [
     Page("iberia", "Iberia offers from Los Angeles", "https://www.iberia.com/us/cheap-flights/from-Los-Angeles",
-         ("crawl4ai", "firecrawl"), wait_s=8),
+         ("crawl4ai", "firecrawl"), wait_s=8, countries=("ES", "PT", "FR", "IT", "GB", "DE", "NL")),
     Page("british_airways", "British Airways offers", "https://www.britishairways.com/en-us/offers",
-         ("firecrawl",), note="Crawl4AI hits a waiting room here"),
-    Page("air_france", "Air France deals", "https://wwws.airfrance.us/en/deals", ("crawl4ai", "firecrawl"), wait_s=8),
+         ("firecrawl", "crawl4ai"), note="Crawl4AI sometimes hits a waiting room here",
+         countries=("GB", "IE", "ES", "FR", "IT", "PT", "DE", "NL")),
+    Page("air_france", "Air France deals", "https://wwws.airfrance.us/en/deals", ("crawl4ai", "firecrawl"), wait_s=8,
+         countries=("FR", "ES", "IT", "PT", "DE", "NL", "GB")),
     Page("secret_flying", "Secret Flying", "https://www.secretflying.com", ("crawl4ai", "firecrawl")),
-    Page("vueling", "Vueling cheap flights", "https://www.vueling.com/en/cheap-flights", ("firecrawl",), wait_s=8,
-         enabled=False, note="no offers URL that yields fares yet"),
+    Page("vueling", "Vueling cheap flights", "https://www.vueling.com/en/cheap-flights", ("firecrawl", "crawl4ai"),
+         wait_s=8, note="fares in EUR; worked with both tools in Stage 3 rounds 4 to 9",
+         countries=("ES", "FR", "IT", "PT", "GB", "NL", "DE")),
     Page("norse", "Norse Atlantic deals", "https://flynorse.com/en-US/deals", ("firecrawl",), enabled=False,
-         note="site says all flights cancelled from 27 Nov 2026"),
+         note="site says all flights cancelled from 27 Nov 2026", countries=()),
 ]
 
 

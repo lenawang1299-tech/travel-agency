@@ -96,6 +96,8 @@ class Segment(BaseModel):
     flight_number: str
     duration_min: Optional[int] = None
     overnight: bool = False
+    departs_utc: Optional[str] = Field(None, description="UTC time 'YYYY-MM-DDTHH:MMZ' when the airport's time zone is known")
+    arrives_utc: Optional[str] = None
 
 
 class Seller(BaseModel):
@@ -136,7 +138,10 @@ class Itinerary(BaseModel):
         None, description="Cheapest seller price including the requested checked bags, when the fees are stated")
     sellers: list[Seller] = Field(default_factory=list, description="Cheapest first; empty if not looked up")
     sellers_checked: bool = False
-    google_flights_url: Optional[str] = Field(None, description="Plain link to Google Flights listing every seller; safe for WhatsApp")
+    google_flights_url: Optional[str] = Field(None, description="Plain link to Google Flights listing every seller")
+    booking_token: Optional[str] = Field(
+        None, description="Google's token for this exact itinerary. POST it to /v1/sellers to get the seller list later "
+        "(1 search). Tokens go stale after a while")
     source: str = "serpapi_google_flights"
 
 

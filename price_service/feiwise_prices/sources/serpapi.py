@@ -23,6 +23,7 @@ from typing import Callable, Optional
 
 import httpx
 
+from .. import airports
 from ..limits import LimitReached, QuotaGuard
 from ..models import Itinerary, PriceInsights, Segment, Seller, SourceReport, Status, TripRequest
 
@@ -112,7 +113,9 @@ def _segments(option: dict) -> list[Segment]:
         out.append(Segment(origin=dep.get("id", ""), destination=arr.get("id", ""),
                            departs_local=dep.get("time", ""), arrives_local=arr.get("time", ""),
                            carrier=f.get("airline", ""), flight_number=f.get("flight_number", ""),
-                           duration_min=f.get("duration"), overnight=bool(f.get("overnight"))))
+                           duration_min=f.get("duration"), overnight=bool(f.get("overnight")),
+                           departs_utc=airports.to_utc(dep.get("time", ""), dep.get("id", "")),
+                           arrives_utc=airports.to_utc(arr.get("time", ""), arr.get("id", ""))))
     return out
 
 
@@ -265,21 +268,9 @@ def search(trip: TripRequest, fetch: Fetcher, quota: QuotaGuard, max_calls: int,
         if rep.status is not Status.SUCCESS:
             run.notes.append(f"seller list for {it.key} not available: {rep.note or rep.status.value}")
             continue
-        it.sellers = parse_sellers(rep.data, trip, link_maker)
-        it.sellers_checked = True
-        it.google_flights_url = (rep.data.get("search_metadata") or {}).get("google_flights_url")
-        whole = [s for s in it.sellers if s.covers == "whole_trip"]
-        parts = _cheapest_per_part([s for s in it.sellers if s.covers != "whole_trip"])
-        if whole:
-            it.checked_bag = whole[0].checked_bag
-            it.total = whole[0].price
-            with_bags = [Decimal(s.price_with_bags) for s in whole if s.price_with_bags]
-            it.total_with_bags = money(min(with_bags)) if with_bags else None
-        if parts and len(parts) > 1:
-            split = money(sum(Decimal(s.price) for s in parts))
-            if not whole or Decimal(split) < Decimal(it.total):
-                it.total, it.separate_tickets = split, True
-                run.notes.append(f"{it.key}: cheapest as separate tickets ({split}); a missed connection is not protected")
+        apply_sellers(it, rep.data, trip, link_maker, run.notes)
+    for it, token in built:
+        it.booking_token = token
     itins = [b[0] for b in built]
     itins.sort(key=lambda it: (not it.complete, Decimal(it.total)))
     for n, it in enumerate(itins, 1):
@@ -290,6 +281,47 @@ def search(trip: TripRequest, fetch: Fetcher, quota: QuotaGuard, max_calls: int,
     if run.worst and run.worst.status is Status.RATE_LIMITED:
         note = (note + "; " if note else "") + run.worst.note
     return itins, SourceReport(source=SOURCE, status=status, calls=run.calls, note=note), extras
+
+
+def apply_sellers(it: Itinerary, data: dict, trip: TripRequest, link_maker: Callable[[str, str, str], str],
+                  notes: list[str]) -> None:
+    """Fill an itinerary's seller list from a booking_token reply and update its total and bag facts."""
+    it.sellers = parse_sellers(data, trip, link_maker)
+    it.sellers_checked = True
+    it.google_flights_url = (data.get("search_metadata") or {}).get("google_flights_url") or it.google_flights_url
+    whole = [s for s in it.sellers if s.covers == "whole_trip"]
+    parts = _cheapest_per_part([s for s in it.sellers if s.covers != "whole_trip"])
+    if whole:
+        it.checked_bag = whole[0].checked_bag
+        it.total = whole[0].price
+        with_bags = [Decimal(s.price_with_bags) for s in whole if s.price_with_bags]
+        it.total_with_bags = money(min(with_bags)) if with_bags else None
+    if parts and len(parts) > 1:
+        split = money(sum(Decimal(s.price) for s in parts))
+        if not whole or Decimal(split) < Decimal(it.total):
+            it.total, it.separate_tickets = split, True
+            notes.append(f"{it.key}: cheapest as separate tickets ({split}); a missed connection is not protected")
+
+
+def sellers_for_token(trip: TripRequest, token: str, fetch: Fetcher, quota: QuotaGuard,
+                      link_maker: Callable[[str, str, str], str], it: Optional[Itinerary] = None
+                      ) -> tuple[Optional[Itinerary], SourceReport]:
+    """One seller-list call for a booking_token. Updates `it` in place when given (1 search)."""
+    run = _Run(trip, fetch, quota, 1)
+    rep = run.call(base_params(trip) | {"booking_token": token})
+    if rep.status is not Status.SUCCESS:
+        return it, SourceReport(source=SOURCE, status=rep.status, calls=run.calls, note=rep.note)
+    if it is None:
+        sel = rep.data.get("selected_flights") or []
+        segs = [s for f in sel for s in _segments(f)]
+        it = _itin(trip, "0.00", [segs], True, None)
+        it.id, it.booking_token = "S1", token
+    apply_sellers(it, rep.data, trip, link_maker, run.notes)
+    if not it.sellers:
+        return it, SourceReport(source=SOURCE, status=Status.NO_OFFERS, calls=run.calls, note="no sellers listed")
+    if Decimal(it.total) == 0:
+        it.total = it.sellers[0].price
+    return it, SourceReport(source=SOURCE, status=Status.SUCCESS, calls=run.calls, note="; ".join(run.notes))
 
 
 def _cheapest_per_part(sellers: list[Seller]) -> list[Seller]:

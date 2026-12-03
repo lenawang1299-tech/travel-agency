@@ -14,7 +14,8 @@ from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel, Field
 
 from .checks import Clarification, NeedsClarification, from_validation_error
-from .models import PriceResult, PromotionLead, PromotionReport, TripRequest
+from .compare import CompareRequest, CompareResult
+from .models import Itinerary, PriceResult, PromotionLead, PromotionReport, TripRequest
 from .service import PriceService
 
 app = FastAPI(title="Flywise price service", version="1.0.0",
@@ -94,6 +95,47 @@ def check_trip(trip: TripRequest) -> dict:
     return {"status": "ok", "trip": t.model_dump(mode="json", by_alias=True)}
 
 
+@app.post("/v1/compare", response_model=CompareResult, responses=CLARIFY, dependencies=[Depends(auth)])
+def compare(body: CompareRequest):
+    """Compare every way to fly a one-way trip (nonstop, one ticket with stops, nearby dates, separate tickets
+    through hubs) and return the cheapest, with the nonstop baseline beside it. Up to COMPARE_MAX_SEARCHES (18)
+    searches; `plan_only: true` shows the plan for free."""
+    return svc().compare(body)
+
+
+class CombosRequest(BaseModel):
+    first: list[Itinerary] = Field(description="Itineraries to the hub (from /v1/search results)", max_length=60)
+    second: list[Itinerary] = Field(description="Itineraries from the hub", max_length=60)
+    checked_bags: int = Field(0, ge=0, le=2)
+    stopover_ok: bool = False
+
+
+@app.post("/v1/combos", dependencies=[Depends(auth)])
+def build_combos(body: CombosRequest) -> dict:
+    """Pair every first-leg itinerary with every second-leg one under the connection rules (R12). No quota.
+    Returns valid combos cheapest first and logs every pair tried (GET /v1/combos/log/{run_id})."""
+    return svc().build_combos(body.first, body.second, body.checked_bags, body.stopover_ok)
+
+
+@app.get("/v1/combos/log/{run_id}", dependencies=[Depends(auth)])
+def combo_log(run_id: str) -> list[dict]:
+    """Every pairing tried in a /v1/compare or /v1/combos run, kept or rejected, with the reason."""
+    return svc().store.combo_log(run_id)
+
+
+class SellersRequest(BaseModel):
+    trip: TripRequest = Field(description="The one-way trip the itinerary came from (same as its search)")
+    booking_token: str = Field(min_length=10, max_length=4000)
+
+
+@app.post("/v1/sellers", dependencies=[Depends(auth)])
+def sellers(body: SellersRequest) -> dict:
+    """Seller list (prices, bag fees, fare rules, buy links) for one itinerary's booking_token. 1 search."""
+    it, rep = svc().sellers(body.trip, body.booking_token)
+    return {"status": rep.status.value, "note": rep.note, "searches_used": rep.calls,
+            "itinerary": it.model_dump(mode="json") if it else None}
+
+
 @app.get("/v1/promotions", response_model=list[PromotionLead], dependencies=[Depends(auth)])
 def promotions(places: Optional[str] = Query(None, description="Comma-separated airport codes or city names")):
     return svc().promotions([p.strip() for p in places.split(",") if p.strip()] if places else None)
@@ -109,6 +151,27 @@ class ScanRequest(BaseModel):
 def scan(body: ScanRequest) -> dict:
     """Extract fare leads from text you already have; flags instruction-like text (prompt injection). No quota."""
     return svc().scan_page(body.text, body.places, body.name)
+
+
+@app.get("/v1/sites", dependencies=[Depends(auth)])
+def sites(country: Optional[str] = Query(None, description="Destination country code, e.g. ES")) -> list[dict]:
+    """Approved sale and deal pages, optionally only those useful for a destination country (D27)."""
+    return svc().approved_sites(country)
+
+
+class ReadPageRequest(BaseModel):
+    site_id: str = Field(description="An id from GET /v1/sites. Other URLs are refused")
+    places: Optional[list[str]] = Field(None, description="Keep only leads naming these airport codes or cities")
+    force: bool = Field(False, description="Read again even if read within PROMO_REFRESH_HOURS (site limits still apply)")
+
+
+@app.post("/v1/pages/read", dependencies=[Depends(auth)])
+def read_page(body: ReadPageRequest) -> dict:
+    """Read one approved page with Crawl4AI or Firecrawl and return fare leads, with instruction-like text flagged."""
+    try:
+        return svc().read_page(body.site_id, body.places, body.force)
+    except KeyError:
+        raise HTTPException(404, "not an approved site; see GET /v1/sites")
 
 
 @app.post("/v1/promotions/refresh", response_model=list[PromotionReport], dependencies=[Depends(auth)])

@@ -1,6 +1,7 @@
 """Command line.
 
     python -m feiwise_prices search --from LAX --to MAD --date 2027-02-10 [--return 2027-02-20]
+    python -m feiwise_prices compare --from LAX --to MAD --date 2027-02-10 [--bags 1] [--plan]
     python -m feiwise_prices run-due            # the scheduled job: check tracked trips that are due
     python -m feiwise_prices promotions --refresh
     python -m feiwise_prices usage              # SerpApi searches used vs budget
@@ -29,6 +30,18 @@ def main(argv=None) -> int:
     s.add_argument("--no-sellers", action="store_true")
     s.add_argument("--fresh", action="store_true", help="ignore the cache")
     s.add_argument("--json", action="store_true", help="print the full result")
+    c = sub.add_parser("compare", help="every way to fly a one-way trip; cheapest first, baseline beside it")
+    c.add_argument("--from", dest="origin", required=True)
+    c.add_argument("--to", required=True)
+    c.add_argument("--date", required=True)
+    c.add_argument("--adults", type=int, default=1)
+    c.add_argument("--bags", type=int, default=0)
+    c.add_argument("--hubs", default="", help="comma-separated; default: gateways for the route")
+    c.add_argument("--nearby-dates", default="", help="comma-separated extra dates, 1 search each")
+    c.add_argument("--max-searches", type=int)
+    c.add_argument("--no-combos", action="store_true")
+    c.add_argument("--plan", action="store_true", help="show the plan and its cost; search nothing")
+    c.add_argument("--json", action="store_true")
     r = sub.add_parser("run-due")
     r.add_argument("--no-promotions", action="store_true")
     p = sub.add_parser("promotions")
@@ -63,6 +76,47 @@ def main(argv=None) -> int:
             for sl in it.sellers[:12]:
                 print(f"       {sl.price:>9} {sl.name} [{sl.covers}] bag={sl.checked_bag} {sl.link or ''}")
         for n in res.notes + [x.note for x in res.sources if x.note]:
+            print("  note:", n)
+        for w in res.data_warnings:
+            print("  WARNING:", w)
+        return 0 if res.status.value in ("success", "no_offers") else 1
+    if a.cmd == "compare":
+        req = {"from": a.origin, "to": a.to, "date": a.date, "adults": a.adults, "checked_bags": a.bags,
+               "include_combos": not a.no_combos, "plan_only": a.plan,
+               "nearby_dates": [x for x in a.nearby_dates.split(",") if x]}
+        if a.hubs:
+            req["hubs"] = a.hubs.split(",")
+        if a.max_searches:
+            req["max_searches"] = a.max_searches
+        try:
+            res = svc.compare(req)
+        except NeedsClarification as e:
+            print(e.body().model_dump_json(indent=2))
+            return 3
+        if a.json or a.plan:
+            print(res.model_dump_json(indent=2, exclude={"request"}) if a.json else json.dumps(res.plan, indent=2))
+            return 0
+        print(f"status={res.status.value} searches_used={res.work_summary.get('searches_used')} "
+              f"sample={res.sample_data} run_id={res.run_id}")
+        for o in res.options:
+            tag = "BEST " if res.best and o.true_total == res.best.true_total and o.kind == res.best.kind else "     "
+            base = " (baseline)" if res.baseline and o.true_total == res.baseline.true_total and \
+                o.kind == res.baseline.kind else ""
+            tickets = [o.itinerary] if o.itinerary else (o.combo.tickets if o.combo else [])
+            fl = " + ".join(", ".join(f"{x.flight_number} {x.origin}-{x.destination} {x.departs_local}"
+                                      for x in t.segments) for t in tickets)
+            print(f"  {tag}{o.currency} {o.true_total:>9} {o.label}{base}{'' if o.cost_complete else ' (bag fee not confirmed)'}")
+            print(f"       {fl}")
+            for t in tickets:
+                for sl in t.sellers[:3]:
+                    print(f"       buy: {sl.price:>9} {sl.name} {sl.link or ''}")
+            for w in o.warnings:
+                print(f"       ! {w}")
+        if res.baseline and res.baseline not in res.options:
+            print(f"  baseline ({res.baseline_kind}): {res.baseline.true_total}")
+        print(f"  saving vs baseline: {res.saving_vs_baseline}   combos: {res.combo_summary.get('valid')} valid of "
+              f"{res.combo_summary.get('pairs_tried')} tried; {res.combo_summary.get('why_not') or 'combo won'}")
+        for n in res.notes:
             print("  note:", n)
         for w in res.data_warnings:
             print("  WARNING:", w)
